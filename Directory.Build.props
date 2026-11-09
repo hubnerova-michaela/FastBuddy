@@ -5,4 +5,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
+
+  <!--
+    The repo lives in ~/Documents, which syncs to iCloud Drive. iCloud adds extended
+    attributes to files, which codesign rejects for the iOS .app ("resource fork, Finder
+    information, or similar detritus not allowed"). So bin/ and obj/ go outside iCloud.
+    Override with: dotnet build -p:FastBuddyArtifactsRoot=...
+  -->
+  <PropertyGroup>
+    <FastBuddyArtifactsRoot Condition="'$(FastBuddyArtifactsRoot)' == ''">$(HOME)/Library/Caches/FastBuddy/</FastBuddyArtifactsRoot>
+    <BaseOutputPath>$(FastBuddyArtifactsRoot)bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(FastBuddyArtifactsRoot)obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+  </PropertyGroup>
 </Project>

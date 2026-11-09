@@ -49,6 +49,10 @@ dotnet build src/FastBuddy.App -t:Run -f net10.0-android
 
 (Android emulátor: `emulator -avd Pixel_8`.) V Rideru stačí otevřít `FastBuddy.slnx`.
 
+Výstupy buildu (`bin/`, `obj/`) jsou v `~/Library/Caches/FastBuddy/`, ne v repozitáři:
+`~/Documents` se synchronizuje s iCloudem a ten přidává souborům atributy, kvůli kterým
+`codesign` odmítne podepsat iOS aplikaci. Nastavení je v `Directory.Build.props`.
+
 ## Připraveno pro Supabase (offline-first)
 
 Co už je hotové:
