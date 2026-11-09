@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FastBuddy.App.ViewModels"
+             x:Class="FastBuddy.App.Views.EditFastPage"
+             x:DataType="vm:EditFastViewModel"
+             Style="{StaticResource AppPage}"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12,16,32" Spacing="12" IsVisible="{Binding IsLoaded}">
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Plán" Style="{StaticResource Caption}" />
+                    <Picker ItemsSource="{Binding Plans}" ItemDisplayBinding="{Binding Name, x:DataType=vm:PlanOption}"
+                            SelectedItem="{Binding SelectedPlan}" Title="Vyber plán" />
+                    <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding IsCustomSelected}">
+                        <Label Text="{Binding CustomHoursText}" FontSize="20" FontFamily="OpenSansSemibold" VerticalOptions="Center" />
+                        <Stepper Grid.Column="1" Minimum="1" Maximum="168" Increment="1" Value="{Binding CustomHours}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Začátek" Style="{StaticResource Caption}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <DatePicker Date="{Binding StartDate}" MaximumDate="{Binding MaxDate}" Format="d. M. yyyy" />
+                        <TimePicker Grid.Column="1" Time="{Binding StartTime}" Format="HH:mm" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Půst stále probíhá" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding IsRunning}" />
+                    </Grid>
+                    <Label Text="Konec" Style="{StaticResource Caption}" IsVisible="{Binding IsFinished}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" IsVisible="{Binding IsFinished}">
+                        <DatePicker Date="{Binding EndDate}" MaximumDate="{Binding MaxDate}" Format="d. M. yyyy" />
+                        <TimePicker Grid.Column="1" Time="{Binding EndTime}" Format="HH:mm" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Poznámka" Style="{StaticResource Caption}" />
+                    <Editor Text="{Binding Note}" Placeholder="Jak ses cítil(a)?" AutoSize="TextChanges" MinimumHeightRequest="80" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Uložit" Command="{Binding SaveCommand}" HeightRequest="50" />
+            <Button Text="Zrušit" Command="{Binding CancelCommand}" Style="{StaticResource SecondaryButton}" />
+            <Button Text="Smazat půst" Command="{Binding DeleteCommand}" Style="{StaticResource DangerButton}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

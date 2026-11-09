@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FastBuddy.App.ViewModels"
+             x:Class="FastBuddy.App.Views.StatsPage"
+             x:DataType="vm:StatsViewModel"
+             Style="{StaticResource AppPage}"
+             Title="Statistiky">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12,16,32" Spacing="12">
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout>
+                        <Label Text="🔥 Aktuální série" Style="{StaticResource Caption}" />
+                        <Label Text="{Binding CurrentStreak}" Style="{StaticResource StatValue}" FontSize="28" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}">
+                    <VerticalStackLayout>
+                        <Label Text="🏆 Nejdelší série" Style="{StaticResource Caption}" />
+                        <Label Text="{Binding LongestStreak}" Style="{StaticResource StatValue}" FontSize="28" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Posledních 7 dní (hodiny)" Style="{StaticResource Caption}" />
+                    <FlexLayout BindableLayout.ItemsSource="{Binding LastWeek}" HeightRequest="170"
+                                JustifyContent="SpaceBetween" AlignItems="End">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DayBar">
+                                <VerticalStackLayout WidthRequest="36" Spacing="4">
+                                    <Label Text="{Binding HoursText}" FontSize="11" HorizontalOptions="Center" Style="{StaticResource Caption}" />
+                                    <BoxView HeightRequest="{Binding BarHeight}" CornerRadius="6"
+                                             Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}">
+                                        <BoxView.Triggers>
+                                            <DataTrigger TargetType="BoxView" Binding="{Binding Completed}" Value="True">
+                                                <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                            </DataTrigger>
+                                        </BoxView.Triggers>
+                                    </BoxView>
+                                    <Label Text="{Binding DayLabel}" FontSize="12" HorizontalOptions="Center" Style="{StaticResource Caption}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout>
+                        <Label Text="Průměrná délka" Style="{StaticResource Caption}" />
+                        <Label Text="{Binding AverageDuration}" Style="{StaticResource StatValue}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}">
+                    <VerticalStackLayout>
+                        <Label Text="Nejdelší půst" Style="{StaticResource Caption}" />
+                        <Label Text="{Binding LongestFast}" Style="{StaticResource StatValue}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Style="{StaticResource Card}">
+                    <VerticalStackLayout>
+                        <Label Text="Úspěšnost" Style="{StaticResource Caption}" />
+                        <Label Text="{Binding SuccessRate}" Style="{StaticResource StatValue}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}">
+                    <VerticalStackLayout>
+                        <Label Text="Celkem" Style="{StaticResource Caption}" />
+                        <Label Text="{Binding TotalTime}" Style="{StaticResource StatValue}" />
+                        <Label Text="{Binding TotalFasts}" Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="Série = po sobě jdoucí dny se splněným půstem." Style="{StaticResource Caption}"
+                   HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
