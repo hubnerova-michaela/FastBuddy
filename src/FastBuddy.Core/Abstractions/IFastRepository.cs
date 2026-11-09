@@ -1,0 +1,25 @@
+using FastBuddy.Core.Models;
+
+namespace FastBuddy.Core.Abstractions;
+
+/// <summary>
+/// Lokální úložiště půstů (jediný zdroj pravdy pro UI – offline-first).
+/// Sync engine čte <see cref="GetPendingSyncAsync"/> a zapisuje přes <see cref="UpsertFromRemoteAsync"/>.
+/// </summary>
+public interface IFastRepository
+{
+    Task<Fast?> GetAsync(Guid id);
+    Task<Fast?> GetActiveAsync(string ownerId);
+    /// <summary>Ukončené, nesmazané půsty, od nejnovějšího.</summary>
+    Task<IReadOnlyList<Fast>> GetHistoryAsync(string ownerId, int? limit = null);
+    Task InsertAsync(Fast fast);
+    Task UpdateAsync(Fast fast);
+    /// <summary>Fyzické odstranění (jen pro úklid synchronizovaných tombstonů).</summary>
+    Task PurgeAsync(Guid id);
+
+    // --- pro synchronizaci ---
+    Task<IReadOnlyList<Fast>> GetPendingSyncAsync();
+    Task MarkSyncedAsync(Guid id, DateTimeOffset updatedAt);
+    /// <summary>Zapíše vzdálenou verzi, pokud je novější (last-write-wins podle UpdatedAt).</summary>
+    Task<bool> UpsertFromRemoteAsync(Fast remote);
+}

@@ -1,0 +1,91 @@
+using FastBuddy.Core.Abstractions;
+using FastBuddy.Core.Models;
+
+namespace FastBuddy.Data;
+
+public sealed class SqliteFastRepository(AppDatabase database) : IFastRepository
+{
+    public async Task<Fast?> GetAsync(Guid id)
+    {
+        var db = await database.GetAsync();
+        var row = await db.FindAsync<FastRow>(id);
+        return row?.ToModel();
+    }
+
+    public async Task<Fast?> GetActiveAsync(string ownerId)
+    {
+        var db = await database.GetAsync();
+        var row = await db.Table<FastRow>()
+            .Where(r => r.OwnerId == ownerId && r.EndedAtUtc == null && !r.IsDeleted)
+            .OrderByDescending(r => r.StartedAtUtc)
+            .FirstOrDefaultAsync();
+        return row?.ToModel();
+    }
+
+    public async Task<IReadOnlyList<Fast>> GetHistoryAsync(string ownerId, int? limit = null)
+    {
+        var db = await database.GetAsync();
+        var query = db.Table<FastRow>()
+            .Where(r => r.OwnerId == ownerId && r.EndedAtUtc != null && !r.IsDeleted)
+            .OrderByDescending(r => r.StartedAtUtc);
+        if (limit is { } l)
+            query = query.Take(l);
+        var rows = await query.ToListAsync();
+        return rows.Select(r => r.ToModel()).ToList();
+    }
+
+    public async Task InsertAsync(Fast fast)
+    {
+        var db = await database.GetAsync();
+        await db.InsertAsync(FastRow.From(fast));
+    }
+
+    public async Task UpdateAsync(Fast fast)
+    {
+        var db = await database.GetAsync();
+        var n = await db.UpdateAsync(FastRow.From(fast));
+        if (n == 0)
+            throw new InvalidOperationException($"Půst {fast.Id} v databázi neexistuje.");
+    }
+
+    public async Task PurgeAsync(Guid id)
+    {
+        var db = await database.GetAsync();
+        await db.DeleteAsync<FastRow>(id);
+    }
+
+    public async Task<IReadOnlyList<Fast>> GetPendingSyncAsync()
+    {
+        var db = await database.GetAsync();
+        var pending = (int)SyncState.Pending;
+        var rows = await db.Table<FastRow>().Where(r => r.SyncState == pending).ToListAsync();
+        return rows.Select(r => r.ToModel()).ToList();
+    }
+
+    public async Task MarkSyncedAsync(Guid id, DateTimeOffset updatedAt)
+    {
+        var db = await database.GetAsync();
+        // Jen pokud se záznam mezitím lokálně nezměnil.
+        await db.ExecuteAsync(
+            "UPDATE fasts SET SyncState = ? WHERE Id = ? AND UpdatedAtUtc = ?",
+            (int)SyncState.Synced, id, updatedAt.UtcTicks);
+    }
+
+    public async Task<bool> UpsertFromRemoteAsync(Fast remote)
+    {
+        var db = await database.GetAsync();
+        var applied = false;
+        await db.RunInTransactionAsync(conn =>
+        {
+            var local = conn.Find<FastRow>(remote.Id);
+            if (local is not null && local.UpdatedAtUtc >= remote.UpdatedAt.UtcTicks)
+                return; // lokální verze je stejná nebo novější
+
+            var row = FastRow.From(remote);
+            row.SyncState = (int)SyncState.Synced;
+            conn.InsertOrReplace(row);
+            applied = true;
+        });
+        return applied;
+    }
+}

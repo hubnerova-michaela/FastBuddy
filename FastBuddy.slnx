@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FastBuddy.App/FastBuddy.App.csproj" />
+    <Project Path="src/FastBuddy.Core/FastBuddy.Core.csproj" />
+    <Project Path="src/FastBuddy.Data/FastBuddy.Data.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FastBuddy.Tests/FastBuddy.Tests.csproj" />
+  </Folder>
+</Solution>
