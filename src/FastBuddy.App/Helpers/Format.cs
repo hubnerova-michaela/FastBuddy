@@ -25,6 +25,12 @@ public static class Format
 	public static string LocalTime(DateTimeOffset t) =>
 		t.ToLocalTime().ToString("H:mm", CultureInfo.CurrentCulture);
 
+	/// <summary>„6:40 – 11:40“ ve stejný den, jinak „22:00 – út 10. 11. 14:00“.</summary>
+	public static string LocalRange(DateTimeOffset start, DateTimeOffset end) =>
+		start.ToLocalTime().Date == end.ToLocalTime().Date
+			? $"{LocalTime(start)} – {LocalTime(end)}"
+			: $"{LocalTime(start)} – {LocalDateTime(end)}";
+
 	public static string Days(int n) => n switch
 	{
 		1 => "1 den",

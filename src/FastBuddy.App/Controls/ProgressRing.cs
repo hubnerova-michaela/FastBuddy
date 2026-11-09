@@ -39,7 +39,7 @@ public sealed class ProgressRing : GraphicsView, IDrawable
 		canvas.StrokeSize = Thickness;
 
 		canvas.StrokeColor = TrackColor;
-		canvas.DrawEllipse(x, y, size, size);
+		canvas.DrawCircle(rect.Center.X, rect.Center.Y, size / 2);
 
 		var p = Math.Max(0, Progress);
 		DrawArc(canvas, x, y, size, Math.Min(p, 1), RingColor);
@@ -53,7 +53,7 @@ public sealed class ProgressRing : GraphicsView, IDrawable
 		canvas.StrokeColor = color;
 		if (fraction >= 0.999)
 		{
-			canvas.DrawEllipse(x, y, size, size);
+			canvas.DrawCircle(x + size / 2, y + size / 2, size / 2);
 			return;
 		}
 		// 0° = 3 hodiny, kladné úhly proti směru hodinových ručiček → začínáme nahoře (90°) a jdeme po směru.

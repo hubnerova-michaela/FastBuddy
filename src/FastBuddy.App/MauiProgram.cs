@@ -33,8 +33,13 @@ public static class MauiProgram
 		s.AddSingleton(_ => new AppDatabase(Path.Combine(FileSystem.AppDataDirectory, "fastbuddy.db3")));
 		s.AddSingleton<IFastRepository, SqliteFastRepository>();
 		s.AddSingleton<IClock, SystemClock>();
-		// Jednorázové malé čtení z DB při prvním použití; sqlite-net běží na pozadí, takže neblokuje UI vlákno dlouho.
-		s.AddSingleton<ICurrentUser>(sp => LocalUser.LoadOrCreateAsync(sp.GetRequiredService<AppDatabase>()).GetAwaiter().GetResult());
+		// Jednorázové malé čtení z DB při prvním použití. Task.Run = bez SynchronizationContextu UI vlákna,
+		// jinak by blokující čekání na hlavním vlákně způsobilo deadlock.
+		s.AddSingleton<ICurrentUser>(sp =>
+		{
+			var db = sp.GetRequiredService<AppDatabase>();
+			return Task.Run(() => LocalUser.LoadOrCreateAsync(db)).GetAwaiter().GetResult();
+		});
 
 		// --- synchronizace: zatím vypnutá; později SupabaseSyncService + SupabaseAuth + FriendsService ---
 		s.AddSingleton<ISyncService, NoOpSyncService>();

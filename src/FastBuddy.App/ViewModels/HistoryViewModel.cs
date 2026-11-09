@@ -23,7 +23,7 @@ public sealed record FastListItem(
 	public static FastListItem From(Fast f) => new(
 		f.Id,
 		f.StartedAt.ToLocalTime().ToString("dddd d. M. yyyy"),
-		$"{Format.LocalTime(f.StartedAt)} – {Format.LocalDateTime(f.EndedAt!.Value)}",
+		Format.LocalRange(f.StartedAt, f.EndedAt!.Value),
 		f.Plan.Name,
 		Format.Duration(f.EndedAt!.Value - f.StartedAt),
 		f.IsCompleted,

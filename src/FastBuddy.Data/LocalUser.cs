@@ -18,11 +18,11 @@ public sealed class LocalUser : ICurrentUser
 
     public static async Task<LocalUser> LoadOrCreateAsync(AppDatabase db)
     {
-        var id = await db.GetMetaAsync(Key);
+        var id = await db.GetMetaAsync(Key).ConfigureAwait(false);
         if (string.IsNullOrEmpty(id))
         {
             id = "local:" + Guid.NewGuid().ToString("N");
-            await db.SetMetaAsync(Key, id);
+            await db.SetMetaAsync(Key, id).ConfigureAwait(false);
         }
         return new LocalUser(id);
     }
