@@ -17,4 +17,14 @@
     <BaseOutputPath>$(FastBuddyArtifactsRoot)bin/$(MSBuildProjectName)/</BaseOutputPath>
     <BaseIntermediateOutputPath>$(FastBuddyArtifactsRoot)obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
   </PropertyGroup>
+
+  <!--
+    Android toolchain locations, so builds work from Rider/VS Code without JAVA_HOME.
+    Applied only when not set otherwise and the folder exists (other machines are unaffected).
+    .NET Android supports JDK 17/21; Android Studio's bundled JDK is newer and not supported.
+  -->
+  <PropertyGroup>
+    <JavaSdkDirectory Condition="'$(JavaSdkDirectory)' == '' And Exists('$(HOME)/Library/Developer/Java/microsoft-jdk-17')">$(HOME)/Library/Developer/Java/microsoft-jdk-17</JavaSdkDirectory>
+    <AndroidSdkDirectory Condition="'$(AndroidSdkDirectory)' == '' And Exists('$(HOME)/Library/Android/sdk')">$(HOME)/Library/Android/sdk</AndroidSdkDirectory>
+  </PropertyGroup>
 </Project>
