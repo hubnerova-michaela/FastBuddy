@@ -103,4 +103,19 @@
   <data name="Validation_StartInFuture" xml:space="preserve">
     <value>Začátek půstu nemůže být v budoucnosti.</value>
   </data>
+  <data name="Notif_GoalTitle" xml:space="preserve">
+    <value>Cíl splněn 🎉</value>
+  </data>
+  <data name="Notif_GoalBody" xml:space="preserve">
+    <value>Postíš se už {0}. Skvělá práce! Půst ukončíš v aplikaci, až budeš chtít.</value>
+  </data>
+  <data name="Notif_StageTitle" xml:space="preserve">
+    <value>{0} Nová fáze: {1}</value>
+  </data>
+  <data name="Notif_ReminderTitle" xml:space="preserve">
+    <value>Čas začít půst?</value>
+  </data>
+  <data name="Notif_ReminderBody" xml:space="preserve">
+    <value>Otevři FastBuddy a začni další půst.</value>
+  </data>
 </root>

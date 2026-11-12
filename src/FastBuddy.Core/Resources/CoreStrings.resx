@@ -103,4 +103,19 @@
   <data name="Validation_StartInFuture" xml:space="preserve">
     <value>The start of a fast can't be in the future.</value>
   </data>
+  <data name="Notif_GoalTitle" xml:space="preserve">
+    <value>Goal reached 🎉</value>
+  </data>
+  <data name="Notif_GoalBody" xml:space="preserve">
+    <value>You've fasted for {0}. Great job! End the fast in the app whenever you're ready.</value>
+  </data>
+  <data name="Notif_StageTitle" xml:space="preserve">
+    <value>{0} New stage: {1}</value>
+  </data>
+  <data name="Notif_ReminderTitle" xml:space="preserve">
+    <value>Time to start fasting?</value>
+  </data>
+  <data name="Notif_ReminderBody" xml:space="preserve">
+    <value>Open FastBuddy and start your next fast.</value>
+  </data>
 </root>
