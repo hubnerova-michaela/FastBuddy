@@ -50,6 +50,29 @@
                 </VerticalStackLayout>
             </Border>
 
+            <Label Text="{x:Static res:AppResources.Settings_Notifications}" Style="{StaticResource Caption}" Margin="4,0" />
+            <Border Style="{StaticResource Card}" Padding="16,6">
+                <VerticalStackLayout>
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                        <Label Text="{x:Static res:AppResources.Notif_Setting_Goal}" FontSize="17" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding NotifyGoal}" AutomationId="NotifyGoal" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                        <Label Text="{x:Static res:AppResources.Notif_Setting_Stages}" FontSize="17" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding NotifyStages}" AutomationId="NotifyStages" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                        <Label Text="{x:Static res:AppResources.Notif_Setting_Reminder}" FontSize="17" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding RemindStart}" AutomationId="RemindStart" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,0,0,8" IsVisible="{Binding RemindStart}">
+                        <Label Text="{x:Static res:AppResources.Notif_Setting_ReminderTime}" Style="{StaticResource Caption}" FontSize="15" VerticalOptions="Center" />
+                        <TimePicker Grid.Column="1" Time="{Binding ReminderTime}" Format="HH:mm" AutomationId="ReminderTime" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="{x:Static res:AppResources.Notif_Setting_Hint}" Style="{StaticResource Caption}" Margin="4,0,4,16" />
+
             <Label Text="{x:Static res:AppResources.Settings_About}" Style="{StaticResource Caption}" Margin="4,0" />
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="2">

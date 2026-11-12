@@ -82,6 +82,21 @@
   <data name="History_Footer" xml:space="preserve">
     <value>Tap to edit, swipe left to delete.</value>
   </data>
+  <data name="Notif_Setting_Goal" xml:space="preserve">
+    <value>Goal reached</value>
+  </data>
+  <data name="Notif_Setting_Hint" xml:space="preserve">
+    <value>Notifications only arrive if they're allowed for FastBuddy in your phone's settings.</value>
+  </data>
+  <data name="Notif_Setting_Reminder" xml:space="preserve">
+    <value>Remind me to start a fast</value>
+  </data>
+  <data name="Notif_Setting_ReminderTime" xml:space="preserve">
+    <value>Every day at</value>
+  </data>
+  <data name="Notif_Setting_Stages" xml:space="preserve">
+    <value>New fasting stage</value>
+  </data>
   <data name="Plan_16_8_Desc" xml:space="preserve">
     <value>16 h fast</value>
   </data>
@@ -129,6 +144,9 @@
   </data>
   <data name="Settings_LanguageSystem" xml:space="preserve">
     <value>Phone language ({0})</value>
+  </data>
+  <data name="Settings_Notifications" xml:space="preserve">
+    <value>Notifications</value>
   </data>
   <data name="Settings_Version" xml:space="preserve">
     <value>Version {0}</value>

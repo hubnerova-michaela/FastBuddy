@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using FastBuddy.App.Resources.Localization;
 using FastBuddy.App.Services;
 using FastBuddy.Core.Localization;
+using FastBuddy.Core.Notifications;
 
 namespace FastBuddy.App.ViewModels;
 
@@ -33,11 +34,15 @@ public sealed partial class SettingsViewModel : ObservableObject
 
 	private readonly ILocalizationService _localization;
 	private readonly IThemeService _theme;
+	private readonly IFastNotifications _notifications;
+	private bool _loadingNotifications;
 
-	public SettingsViewModel(ILocalizationService localization, IThemeService theme)
+	public SettingsViewModel(ILocalizationService localization, IThemeService theme, IFastNotifications notifications)
 	{
 		_localization = localization;
 		_theme = theme;
+		_notifications = notifications;
+		LoadNotificationPreferences();
 		Languages = new ObservableCollection<LanguageOption>(CreateOptions());
 		Themes = new ObservableCollection<ThemeOption>(CreateThemeOptions());
 	}
@@ -54,6 +59,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 		foreach (var option in CreateOptions()) Languages.Add(option);
 		Themes.Clear();
 		foreach (var option in CreateThemeOptions()) Themes.Add(option);
+		LoadNotificationPreferences();
 		OnPropertyChanged(nameof(VersionText));
 	}
 
@@ -62,6 +68,34 @@ public sealed partial class SettingsViewModel : ObservableObject
 	{
 		foreach (var o in Languages) o.IsSelected = o == option;
 		_localization.SetLanguage(option.Language); // vyvolá znovuvytvoření UI v novém jazyce
+	}
+
+	// ---------- upozornění ----------
+	[ObservableProperty] public partial bool NotifyGoal { get; set; }
+	[ObservableProperty] public partial bool NotifyStages { get; set; }
+	[ObservableProperty] public partial bool RemindStart { get; set; }
+	[ObservableProperty] public partial TimeSpan? ReminderTime { get; set; }
+
+	partial void OnNotifyGoalChanged(bool value) => SaveNotificationPreferences();
+	partial void OnNotifyStagesChanged(bool value) => SaveNotificationPreferences();
+	partial void OnRemindStartChanged(bool value) => SaveNotificationPreferences();
+	partial void OnReminderTimeChanged(TimeSpan? value) => SaveNotificationPreferences();
+
+	private void LoadNotificationPreferences()
+	{
+		_loadingNotifications = true;
+		var p = _notifications.Preferences;
+		NotifyGoal = p.GoalReached;
+		NotifyStages = p.StageChanges;
+		RemindStart = p.StartReminder;
+		ReminderTime = p.EffectiveReminderTime;
+		_loadingNotifications = false;
+	}
+
+	private void SaveNotificationPreferences()
+	{
+		if (_loadingNotifications) return;
+		_notifications.UpdatePreferences(new NotificationPreferences(NotifyGoal, NotifyStages, RemindStart, ReminderTime));
 	}
 
 	[RelayCommand]
