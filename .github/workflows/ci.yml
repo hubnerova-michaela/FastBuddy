@@ -64,9 +64,14 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      # GitHub runnery zatím nemají Xcode 27 (lokálně používáme 27.0 + workload set 10.0.402).
+      # V CI proto Xcode 26.5 + workload set 10.0.401, jehož iOS SDK (26.5) k němu patří.
+      # Až runnery dostanou Xcode 27, stačí nastavit 27.0 a pin v global.json nechat být.
       - uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: "27.0" # musí odpovídat workload setu v global.json
+          xcode-version: "26.5"
+      - name: Pin workload set matching Xcode 26.5
+        run: jq '.sdk.workloadVersion = "10.0.401"' global.json > global.tmp && mv global.tmp global.json
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
