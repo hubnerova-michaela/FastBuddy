@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Plan_CustomOutOfRange" xml:space="preserve">
+    <value>Vlastní půst musí trvat 1 h až 7 dní.</value>
+  </data>
+  <data name="Stage_Autophagy_Description" xml:space="preserve">
+    <value>Buňky ve zvýšené míře recyklují poškozené části. U zvířat je to dobře popsané, u lidí přesné načasování zatím známé není.</value>
+  </data>
+  <data name="Stage_Autophagy_Name" xml:space="preserve">
+    <value>Autofagie</value>
+  </data>
+  <data name="Stage_Autophagy_Tip" xml:space="preserve">
+    <value>Půsty delší než 24 hodin nejsou pro každého. Když nemáš zkušenost, nespěchej a prodlužuj postupně.</value>
+  </data>
+  <data name="Stage_DeepKetosis_Description" xml:space="preserve">
+    <value>Ketóza se prohlubuje a stoupá hladina růstového hormonu, který pomáhá šetřit svaly.</value>
+  </data>
+  <data name="Stage_DeepKetosis_Name" xml:space="preserve">
+    <value>Hluboká ketóza</value>
+  </data>
+  <data name="Stage_DeepKetosis_Tip" xml:space="preserve">
+    <value>Hlídej minerály (sodík, draslík, hořčík). Při závratích nebo bušení srdce půst ukonči.</value>
+  </data>
+  <data name="Stage_Digestion_Description" xml:space="preserve">
+    <value>Tělo zpracovává poslední jídlo. Cukr z jídla se dostává do krve a inzulin pomáhá ho uložit do zásob.</value>
+  </data>
+  <data name="Stage_Digestion_Name" xml:space="preserve">
+    <value>Trávení</value>
+  </data>
+  <data name="Stage_Digestion_Tip" xml:space="preserve">
+    <value>Začátek je nejsnazší. Napij se vody a naplánuj si, čím zaměstnáš hlavu ve chvíli, kdy obvykle jíš.</value>
+  </data>
+  <data name="Stage_Extended_Description" xml:space="preserve">
+    <value>Velmi dlouhý půst. Přínosy i rizika rostou a návrat k jídlu je potřeba dobře naplánovat.</value>
+  </data>
+  <data name="Stage_Extended_Name" xml:space="preserve">
+    <value>Dlouhý půst</value>
+  </data>
+  <data name="Stage_Extended_Tip" xml:space="preserve">
+    <value>Takhle dlouhé půsty dělej jen po poradě s lékařem. Jídlo po nich začni lehce a v malých porcích.</value>
+  </data>
+  <data name="Stage_FatBurning_Description" xml:space="preserve">
+    <value>Tuky se stávají hlavním zdrojem energie a játra začínají tvořit ketony. Hlad bývá v téhle fázi slabší.</value>
+  </data>
+  <data name="Stage_FatBurning_Name" xml:space="preserve">
+    <value>Spalování tuků</value>
+  </data>
+  <data name="Stage_FatBurning_Tip" xml:space="preserve">
+    <value>Tady končí plán 16:8. Pokud se cítíš dobře, můžeš zkusit pokračovat, ale nemusíš.</value>
+  </data>
+  <data name="Stage_Ketosis_Description" xml:space="preserve">
+    <value>Ketonů v krvi přibývá a mozek je začíná využívat jako palivo. Část lidí popisuje jasnější hlavu.</value>
+  </data>
+  <data name="Stage_Ketosis_Name" xml:space="preserve">
+    <value>Ketóza</value>
+  </data>
+  <data name="Stage_Ketosis_Tip" xml:space="preserve">
+    <value>Při ketóze se může objevit kovová pachuť v ústech nebo jiný dech. Je to běžné, pij dostatek vody.</value>
+  </data>
+  <data name="Stage_SugarDrop_Description" xml:space="preserve">
+    <value>Hladina cukru a inzulinu se vrací k normálu. Tělo začíná brát energii ze zásob glykogenu v játrech.</value>
+  </data>
+  <data name="Stage_SugarDrop_Name" xml:space="preserve">
+    <value>Pokles cukru</value>
+  </data>
+  <data name="Stage_SugarDrop_Tip" xml:space="preserve">
+    <value>Hlad teď často přichází ze zvyku, ne z potřeby. Obvykle odezní do 20 minut, pomůže sklenice vody nebo čaj.</value>
+  </data>
+  <data name="Stage_Transition_Description" xml:space="preserve">
+    <value>Zásoby glykogenu se zmenšují a tělo postupně víc využívá tuky. Někdo může cítit únavu nebo slabší soustředění.</value>
+  </data>
+  <data name="Stage_Transition_Name" xml:space="preserve">
+    <value>Přechod</value>
+  </data>
+  <data name="Stage_Transition_Tip" xml:space="preserve">
+    <value>Neslazená voda, čaj nebo černá káva jsou v pořádku. Na lehkou únavu často pomůže i špetka soli do vody.</value>
+  </data>
+  <data name="Stages_SafetyNote" xml:space="preserve">
+    <value>Časy fází jsou orientační a u každého se liší. Půst není vhodný v těhotenství a při kojení, pro lidi s poruchou příjmu potravy, cukrovkou nebo užívající léky, které vyžadují jídlo. Pokud se ti zatočí hlava, je ti špatně nebo cítíš výraznou slabost, půst ukonči.</value>
+  </data>
+  <data name="Validation_AlreadyEnded" xml:space="preserve">
+    <value>Tento půst už je ukončený.</value>
+  </data>
+  <data name="Validation_AlreadyRunning" xml:space="preserve">
+    <value>Už jeden půst běží. Nejdřív ho ukonči.</value>
+  </data>
+  <data name="Validation_CannotReopen" xml:space="preserve">
+    <value>Nelze znovu otevřít půst – jiný právě běží.</value>
+  </data>
+  <data name="Validation_EndBeforeStart" xml:space="preserve">
+    <value>Konec musí být po začátku.</value>
+  </data>
+  <data name="Validation_EndInFuture" xml:space="preserve">
+    <value>Konec půstu nemůže být v budoucnosti.</value>
+  </data>
+  <data name="Validation_NotFound" xml:space="preserve">
+    <value>Půst nebyl nalezen.</value>
+  </data>
+  <data name="Validation_StartInFuture" xml:space="preserve">
+    <value>Začátek půstu nemůže být v budoucnosti.</value>
+  </data>
+</root>

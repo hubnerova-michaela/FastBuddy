@@ -1,5 +1,6 @@
 using FastBuddy.Core.Abstractions;
 using FastBuddy.Core.Models;
+using FastBuddy.Core.Resources;
 using FastBuddy.Core.Sync;
 
 namespace FastBuddy.Core.Services;
@@ -22,12 +23,12 @@ public sealed class FastService(IFastRepository repo, IClock clock, ICurrentUser
     public async Task<Fast> StartAsync(FastPlan plan, DateTimeOffset? startedAt = null, string? note = null)
     {
         if (await repo.GetActiveAsync(user.UserId) is not null)
-            throw new FastValidationException("Už jeden půst běží. Nejdřív ho ukonči.");
+            throw new FastValidationException(CoreStrings.Validation_AlreadyRunning);
 
         var now = clock.UtcNow;
         var start = (startedAt ?? now).ToUniversalTime();
         if (start > now.AddMinutes(1))
-            throw new FastValidationException("Začátek půstu nemůže být v budoucnosti.");
+            throw new FastValidationException(CoreStrings.Validation_StartInFuture);
 
         var fast = new Fast
         {
@@ -49,7 +50,7 @@ public sealed class FastService(IFastRepository repo, IClock clock, ICurrentUser
     {
         var fast = await LoadOwnedAsync(id);
         if (!fast.IsActive)
-            throw new FastValidationException("Tento půst už je ukončený.");
+            throw new FastValidationException(CoreStrings.Validation_AlreadyEnded);
 
         var now = clock.UtcNow;
         fast.EndedAt = (endedAt ?? now).ToUniversalTime();
@@ -71,7 +72,7 @@ public sealed class FastService(IFastRepository repo, IClock clock, ICurrentUser
             // Znovuotevření ukončeného půstu je povolené jen pokud žádný jiný neběží.
             var active = await repo.GetActiveAsync(user.UserId);
             if (active is not null && active.Id != id)
-                throw new FastValidationException("Nelze znovu otevřít půst – jiný právě běží.");
+                throw new FastValidationException(CoreStrings.Validation_CannotReopen);
         }
 
         fast.PlanType = plan.Type;
@@ -99,20 +100,20 @@ public sealed class FastService(IFastRepository repo, IClock clock, ICurrentUser
     {
         var fast = await repo.GetAsync(id);
         if (fast is null || fast.IsDeleted || fast.OwnerId != user.UserId)
-            throw new FastValidationException("Půst nebyl nalezen.");
+            throw new FastValidationException(CoreStrings.Validation_NotFound);
         return fast;
     }
 
     private static void Validate(Fast fast, DateTimeOffset now)
     {
         if (fast.StartedAt > now.AddMinutes(1))
-            throw new FastValidationException("Začátek půstu nemůže být v budoucnosti.");
+            throw new FastValidationException(CoreStrings.Validation_StartInFuture);
         if (fast.EndedAt is { } end)
         {
             if (end <= fast.StartedAt)
-                throw new FastValidationException("Konec musí být po začátku.");
+                throw new FastValidationException(CoreStrings.Validation_EndBeforeStart);
             if (end > now.AddMinutes(1))
-                throw new FastValidationException("Konec půstu nemůže být v budoucnosti.");
+                throw new FastValidationException(CoreStrings.Validation_EndInFuture);
         }
     }
 

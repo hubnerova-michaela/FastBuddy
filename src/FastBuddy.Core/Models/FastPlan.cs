@@ -1,3 +1,5 @@
+using FastBuddy.Core.Resources;
+
 namespace FastBuddy.Core.Models;
 
 /// <summary>Typ půstového plánu.</summary>
@@ -24,7 +26,7 @@ public sealed record FastPlan(FastPlanType Type, string Name, int TargetMinutes)
     public static FastPlan Custom(int targetMinutes)
     {
         if (targetMinutes is < MinCustomMinutes or > MaxCustomMinutes)
-            throw new ArgumentOutOfRangeException(nameof(targetMinutes), "Vlastní půst musí trvat 1 h až 7 dní.");
+            throw new ArgumentOutOfRangeException(nameof(targetMinutes), CoreStrings.Plan_CustomOutOfRange);
         return new(FastPlanType.Custom, FormatHours(targetMinutes), targetMinutes);
     }
 

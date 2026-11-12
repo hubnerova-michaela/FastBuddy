@@ -3,4 +3,15 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>FastBuddy.Core</RootNamespace>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Strongly-typed accessor (CoreStrings.Key) generated at build time; English = neutral, *.cs.resx = Czech. -->
+    <EmbeddedResource Update="Resources\CoreStrings.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>FastBuddy.Core.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>CoreStrings</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)CoreStrings.Designer.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
 </Project>
