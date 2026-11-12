@@ -6,6 +6,7 @@ using FastBuddy.Core.Services;
 using FastBuddy.Core.Sync;
 using FastBuddy.Data;
 using Microsoft.Extensions.Logging;
+using Plugin.LocalNotification;
 
 namespace FastBuddy.App;
 
@@ -16,6 +17,7 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
+			.UseLocalNotification()
 			.ConfigureFonts(fonts =>
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -46,6 +48,7 @@ public static class MauiProgram
 		s.AddSingleton(Preferences.Default);
 		s.AddSingleton<ILocalizationService, LocalizationService>();
 		s.AddSingleton<IThemeService, ThemeService>();
+		s.AddSingleton<IFastNotifications, FastNotifications>();
 		s.AddSingleton<IDialogService, DialogService>();
 		s.AddSingleton<INavigationService, ShellNavigationService>();
 
