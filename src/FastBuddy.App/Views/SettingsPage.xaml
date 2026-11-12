@@ -23,13 +23,32 @@
                                 </Grid.GestureRecognizers>
                                 <Label Text="{Binding Label}" FontSize="17" VerticalOptions="Center" />
                                 <Label Grid.Column="1" Text="✓" FontSize="20" FontFamily="OpenSansSemibold" IsVisible="{Binding IsSelected}"
-                                       TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                       TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
                             </Grid>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
             </Border>
             <Label Text="{x:Static res:AppResources.Settings_LanguageHint}" Style="{StaticResource Caption}" Margin="4,0,4,16" />
+
+            <Label Text="{x:Static res:AppResources.Settings_Appearance}" Style="{StaticResource Caption}" Margin="4,0" />
+            <Border Style="{StaticResource Card}" Padding="0" Margin="0,0,0,16">
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Themes}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ThemeOption">
+                            <Grid ColumnDefinitions="*,Auto" Padding="16,14" AutomationId="{Binding Theme, StringFormat='Theme_{0}'}">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectThemeCommand, Source={RelativeSource AncestorType={x:Type vm:SettingsViewModel}}, x:DataType=vm:SettingsViewModel}"
+                                                          CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+                                <Label Text="{Binding Label}" FontSize="17" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="✓" FontSize="20" FontFamily="OpenSansSemibold" IsVisible="{Binding IsSelected}"
+                                       Style="{StaticResource PrimaryText}" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
 
             <Label Text="{x:Static res:AppResources.Settings_About}" Style="{StaticResource Caption}" Margin="4,0" />
             <Border Style="{StaticResource Card}">

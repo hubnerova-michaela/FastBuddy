@@ -22,10 +22,10 @@
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:FastListItem">
-                    <SwipeView BackgroundColor="{AppThemeBinding Light={StaticResource PageLight}, Dark={StaticResource PageDark}}">
+                    <SwipeView BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}">
                         <SwipeView.RightItems>
                             <SwipeItems Mode="Execute">
-                                <SwipeItem Text="{x:Static res:AppResources.Common_Delete}" BackgroundColor="#C62828"
+                                <SwipeItem Text="{x:Static res:AppResources.Common_Delete}" BackgroundColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}"
                                            Command="{Binding DeleteCommand, Source={RelativeSource AncestorType={x:Type vm:HistoryViewModel}}, x:DataType=vm:HistoryViewModel}"
                                            CommandParameter="{Binding .}" />
                             </SwipeItems>

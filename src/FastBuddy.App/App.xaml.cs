@@ -4,9 +4,10 @@ namespace FastBuddy.App;
 
 public partial class App : Application
 {
-	public App(ILocalizationService localization)
+	public App(ILocalizationService localization, IThemeService theme)
 	{
 		InitializeComponent();
+		theme.Apply(); // uložený světlý/tmavý režim (výchozí: podle telefonu)
 		// Po změně jazyka vytvoříme Shell znovu – všechny stránky se načtou s texty v novém jazyce.
 		localization.LanguageChanged += (_, _) => MainThread.BeginInvokeOnMainThread(() =>
 		{

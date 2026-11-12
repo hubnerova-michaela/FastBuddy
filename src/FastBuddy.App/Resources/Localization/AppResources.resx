@@ -118,6 +118,9 @@
   <data name="Settings_About" xml:space="preserve">
     <value>About</value>
   </data>
+  <data name="Settings_Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
   <data name="Settings_Language" xml:space="preserve">
     <value>Language</value>
   </data>
@@ -195,6 +198,15 @@
   </data>
   <data name="Tab_Timer" xml:space="preserve">
     <value>Fast</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Phone setting</value>
   </data>
   <data name="Timer_CannotStartTitle" xml:space="preserve">
     <value>Can't start</value>

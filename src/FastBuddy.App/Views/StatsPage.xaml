@@ -36,10 +36,10 @@
                                 <VerticalStackLayout WidthRequest="36" Spacing="4">
                                     <Label Text="{Binding HoursText}" FontSize="11" HorizontalOptions="Center" Style="{StaticResource Caption}" />
                                     <BoxView HeightRequest="{Binding BarHeight}" CornerRadius="6"
-                                             Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}">
+                                             Color="{AppThemeBinding Light={StaticResource TrackLight}, Dark={StaticResource TrackDark}}">
                                         <BoxView.Triggers>
                                             <DataTrigger TargetType="BoxView" Binding="{Binding Completed}" Value="True">
-                                                <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                                <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
                                             </DataTrigger>
                                         </BoxView.Triggers>
                                     </BoxView>

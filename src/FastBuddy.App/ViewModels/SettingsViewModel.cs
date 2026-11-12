@@ -16,6 +16,15 @@ public sealed partial class LanguageOption(AppLanguage language, string label) :
 	public partial bool IsSelected { get; set; }
 }
 
+public sealed partial class ThemeOption(ThemeChoice theme, string label) : ObservableObject
+{
+	public ThemeChoice Theme { get; } = theme;
+	public string Label { get; } = label;
+
+	[ObservableProperty]
+	public partial bool IsSelected { get; set; }
+}
+
 public sealed partial class SettingsViewModel : ObservableObject
 {
 	// Názvy jazyků se záměrně nepřekládají – každý jazyk je uvedený svým vlastním jménem.
@@ -23,14 +32,18 @@ public sealed partial class SettingsViewModel : ObservableObject
 	private const string EnglishName = "English";
 
 	private readonly ILocalizationService _localization;
+	private readonly IThemeService _theme;
 
-	public SettingsViewModel(ILocalizationService localization)
+	public SettingsViewModel(ILocalizationService localization, IThemeService theme)
 	{
 		_localization = localization;
+		_theme = theme;
 		Languages = new ObservableCollection<LanguageOption>(CreateOptions());
+		Themes = new ObservableCollection<ThemeOption>(CreateThemeOptions());
 	}
 
 	public ObservableCollection<LanguageOption> Languages { get; }
+	public ObservableCollection<ThemeOption> Themes { get; }
 
 	public string VersionText => string.Format(AppResources.Settings_Version, AppInfo.Current.VersionString);
 
@@ -39,6 +52,8 @@ public sealed partial class SettingsViewModel : ObservableObject
 	{
 		Languages.Clear();
 		foreach (var option in CreateOptions()) Languages.Add(option);
+		Themes.Clear();
+		foreach (var option in CreateThemeOptions()) Themes.Add(option);
 		OnPropertyChanged(nameof(VersionText));
 	}
 
@@ -47,6 +62,25 @@ public sealed partial class SettingsViewModel : ObservableObject
 	{
 		foreach (var o in Languages) o.IsSelected = o == option;
 		_localization.SetLanguage(option.Language); // vyvolá znovuvytvoření UI v novém jazyce
+	}
+
+	[RelayCommand]
+	private void SelectTheme(ThemeOption option)
+	{
+		foreach (var o in Themes) o.IsSelected = o == option;
+		_theme.SetTheme(option.Theme); // barvy se přepnou hned (AppThemeBinding)
+	}
+
+	private IEnumerable<ThemeOption> CreateThemeOptions()
+	{
+		var options = new[]
+		{
+			new ThemeOption(ThemeChoice.System, AppResources.Theme_System),
+			new ThemeOption(ThemeChoice.Light, AppResources.Theme_Light),
+			new ThemeOption(ThemeChoice.Dark, AppResources.Theme_Dark),
+		};
+		foreach (var o in options) o.IsSelected = o.Theme == _theme.Choice;
+		return options;
 	}
 
 	private IEnumerable<LanguageOption> CreateOptions()

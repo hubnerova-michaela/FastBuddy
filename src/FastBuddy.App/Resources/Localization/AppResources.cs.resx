@@ -118,6 +118,9 @@
   <data name="Settings_About" xml:space="preserve">
     <value>O aplikaci</value>
   </data>
+  <data name="Settings_Appearance" xml:space="preserve">
+    <value>Vzhled</value>
+  </data>
   <data name="Settings_Language" xml:space="preserve">
     <value>Jazyk</value>
   </data>
@@ -195,6 +198,15 @@
   </data>
   <data name="Tab_Timer" xml:space="preserve">
     <value>Půst</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Tmavý</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Světlý</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Podle telefonu</value>
   </data>
   <data name="Timer_CannotStartTitle" xml:space="preserve">
     <value>Nelze začít</value>

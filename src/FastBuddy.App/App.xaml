@@ -2,6 +2,7 @@
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:helpers="clr-namespace:FastBuddy.App.Helpers"
+             xmlns:controls="clr-namespace:FastBuddy.App.Controls"
              x:Class="FastBuddy.App.App">
     <Application.Resources>
         <ResourceDictionary>
@@ -13,12 +14,14 @@
             <helpers:InverseBoolConverter x:Key="Not" />
             <helpers:HasTextConverter x:Key="HasText" />
 
+            <!-- Stylové stavební kameny aplikace; barvy jen ze sémantických tokenů (Colors.xaml). -->
+
             <Style x:Key="AppPage" TargetType="ContentPage" ApplyToDerivedTypes="True">
-                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PageLight}, Dark={StaticResource PageDark}}" />
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}" />
             </Style>
 
             <Style x:Key="Card" TargetType="Border">
-                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}" />
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
                 <Setter Property="StrokeThickness" Value="0" />
                 <Setter Property="StrokeShape" Value="RoundRectangle 18" />
                 <Setter Property="Padding" Value="16" />
@@ -27,9 +30,17 @@
                 </Setter>
             </Style>
 
+            <!-- Tónovaný box (tip u fáze půstu) -->
+            <Style x:Key="SoftBox" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceSoftLight}, Dark={StaticResource SurfaceSoftDark}}" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+                <Setter Property="Padding" Value="12,10" />
+            </Style>
+
             <Style x:Key="Caption" TargetType="Label">
                 <Setter Property="FontSize" Value="13" />
-                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
             </Style>
 
             <Style x:Key="Title" TargetType="Label">
@@ -37,20 +48,43 @@
                 <Setter Property="FontFamily" Value="OpenSansSemibold" />
             </Style>
 
-            <Style x:Key="StatValue" TargetType="Label">
+            <!-- Text v hlavní barvě (stav fáze, zaškrtnutí) -->
+            <Style x:Key="PrimaryText" TargetType="Label">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+            </Style>
+
+            <Style x:Key="StatValue" TargetType="Label" BasedOn="{StaticResource PrimaryText}">
                 <Setter Property="FontSize" Value="22" />
                 <Setter Property="FontFamily" Value="OpenSansSemibold" />
-                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+            </Style>
+
+            <Style x:Key="Chevron" TargetType="Label">
+                <Setter Property="Text" Value="›" />
+                <Setter Property="FontSize" Value="28" />
+                <Setter Property="VerticalOptions" Value="Center" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
             </Style>
 
             <Style x:Key="SecondaryButton" TargetType="Button">
-                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource CardDark}}" />
-                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceSoftLight}, Dark={StaticResource SurfaceSoftDark}}" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+            </Style>
+
+            <Style x:Key="LinkButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="FontSize" Value="15" />
             </Style>
 
             <Style x:Key="DangerButton" TargetType="Button">
                 <Setter Property="BackgroundColor" Value="Transparent" />
-                <Setter Property="TextColor" Value="#C62828" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}" />
+            </Style>
+
+            <!-- Kruh časovače -->
+            <Style TargetType="controls:ProgressRing">
+                <Setter Property="RingColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                <Setter Property="OverflowColor" Value="{AppThemeBinding Light={StaticResource AccentLight}, Dark={StaticResource AccentDark}}" />
+                <Setter Property="TrackColor" Value="{AppThemeBinding Light={StaticResource TrackLight}, Dark={StaticResource TrackDark}}" />
             </Style>
         </ResourceDictionary>
     </Application.Resources>

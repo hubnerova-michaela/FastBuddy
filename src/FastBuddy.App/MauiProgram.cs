@@ -45,6 +45,7 @@ public static class MauiProgram
 		// --- UI služby ---
 		s.AddSingleton(Preferences.Default);
 		s.AddSingleton<ILocalizationService, LocalizationService>();
+		s.AddSingleton<IThemeService, ThemeService>();
 		s.AddSingleton<IDialogService, DialogService>();
 		s.AddSingleton<INavigationService, ShellNavigationService>();
 

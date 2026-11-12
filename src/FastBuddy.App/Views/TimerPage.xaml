@@ -21,10 +21,7 @@
                 <Label Text="{Binding HeadlineText}" Style="{StaticResource Title}" HorizontalOptions="Center" />
 
                 <Grid HeightRequest="280" WidthRequest="280" HorizontalOptions="Center">
-                    <controls:ProgressRing Progress="{Binding Progress}" Thickness="20"
-                                           RingColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
-                                           OverflowColor="{StaticResource Accent}"
-                                           TrackColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}" />
+                    <controls:ProgressRing Progress="{Binding Progress}" Thickness="20" />
                     <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="4">
                         <Label Text="{Binding ActivePlanName}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
                         <Label Text="{Binding ElapsedText}" FontSize="44" FontFamily="OpenSansSemibold"
@@ -42,11 +39,10 @@
                         <Label Grid.RowSpan="2" Text="{Binding StageEmoji}" FontSize="32" VerticalOptions="Center" />
                         <Label Grid.Column="1" Text="{x:Static res:AppResources.Timer_StageLabel}" Style="{StaticResource Caption}" />
                         <Label Grid.Column="1" Grid.Row="1" Text="{Binding StageName}" FontSize="20" FontFamily="OpenSansSemibold" />
-                        <Label Grid.Column="2" Grid.RowSpan="2" Text="›" FontSize="28" VerticalOptions="Center"
-                               TextColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray300}}" />
+                        <Label Grid.Column="2" Grid.RowSpan="2" Style="{StaticResource Chevron}" />
                         <VerticalStackLayout Grid.Row="2" Grid.ColumnSpan="3" Spacing="6" Margin="0,10,0,0">
                             <ProgressBar Progress="{Binding StageProgress}"
-                                         ProgressColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                         ProgressColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
                             <Label Text="{Binding StageHint}" Style="{StaticResource Caption}" />
                         </VerticalStackLayout>
                     </Grid>
@@ -83,12 +79,12 @@
                                     AutomationId="{Binding Name, StringFormat='Plan_{0}'}">
                                 <Border.Triggers>
                                     <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
-                                        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
-                                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Tertiary}}" />
+                                        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceSoftLight}, Dark={StaticResource SurfaceSoftDark}}" />
                                     </DataTrigger>
                                     <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="False">
                                         <Setter Property="Stroke" Value="Transparent" />
-                                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}" />
+                                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
                                     </DataTrigger>
                                 </Border.Triggers>
                                 <Border.GestureRecognizers>
@@ -132,7 +128,7 @@
                 <Button Text="{x:Static res:AppResources.Timer_StartFast}" Command="{Binding StartCommand}" FontSize="18" HeightRequest="54"
                         CornerRadius="27" AutomationId="StartButton" />
                 <Button Text="{x:Static res:AppResources.Timer_WhatHappens}" Command="{Binding OpenStagesCommand}"
-                        Style="{StaticResource SecondaryButton}" BackgroundColor="Transparent" FontSize="15" />
+                        Style="{StaticResource LinkButton}" />
             </VerticalStackLayout>
 
         </VerticalStackLayout>

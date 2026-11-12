@@ -26,7 +26,7 @@
                     <Border.Triggers>
                         <DataTrigger TargetType="Border" Binding="{Binding IsCurrent}" Value="True">
                             <Setter Property="StrokeThickness" Value="2" />
-                            <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                            <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
                         </DataTrigger>
                     </Border.Triggers>
                     <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="6">
@@ -36,13 +36,12 @@
                             <Label Grid.Column="1" Text="{Binding RangeText}" Style="{StaticResource Caption}" VerticalOptions="Center" />
                         </Grid>
                         <Label Grid.Column="1" Grid.Row="1" Text="{Binding StatusText}" FontSize="14"
-                               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                               TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
                                IsVisible="{Binding StatusText, Converter={StaticResource HasText}}" />
                         <ProgressBar Grid.Row="2" Grid.ColumnSpan="2" Progress="{Binding Progress}" IsVisible="{Binding IsCurrent}"
-                                     ProgressColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                     ProgressColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
                         <Label Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding Description}" FontSize="15" />
-                        <Border Grid.Row="4" Grid.ColumnSpan="2" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,10"
-                                BackgroundColor="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Tertiary}}">
+                        <Border Grid.Row="4" Grid.ColumnSpan="2" Style="{StaticResource SoftBox}">
                             <Label FontSize="14">
                                 <Label.FormattedText>
                                     <FormattedString>
