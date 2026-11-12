@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:FastBuddy.App.Resources.Localization"
              xmlns:vm="clr-namespace:FastBuddy.App.ViewModels"
              x:Class="FastBuddy.App.Views.HistoryPage"
              x:DataType="vm:HistoryViewModel"
              Style="{StaticResource AppPage}"
-             Title="Historie">
+             Title="{x:Static res:AppResources.Tab_History}">
 
     <RefreshView IsRefreshing="{Binding IsRefreshing}" Command="{Binding LoadCommand}">
         <CollectionView ItemsSource="{Binding Items}" SelectionMode="None" Margin="16,8,16,0">
             <CollectionView.EmptyView>
                 <VerticalStackLayout Padding="24,80" Spacing="8">
                     <Label Text="🕒" FontSize="48" HorizontalOptions="Center" />
-                    <Label Text="Zatím žádné ukončené půsty" FontSize="18" HorizontalOptions="Center" />
-                    <Label Text="Začni první na záložce Půst." Style="{StaticResource Caption}" HorizontalOptions="Center" />
+                    <Label Text="{x:Static res:AppResources.History_EmptyTitle}" FontSize="18" HorizontalOptions="Center" />
+                    <Label Text="{x:Static res:AppResources.History_EmptyHint}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
             <CollectionView.ItemsLayout>
@@ -24,7 +25,7 @@
                     <SwipeView BackgroundColor="{AppThemeBinding Light={StaticResource PageLight}, Dark={StaticResource PageDark}}">
                         <SwipeView.RightItems>
                             <SwipeItems Mode="Execute">
-                                <SwipeItem Text="Smazat" BackgroundColor="#C62828"
+                                <SwipeItem Text="{x:Static res:AppResources.Common_Delete}" BackgroundColor="#C62828"
                                            Command="{Binding DeleteCommand, Source={RelativeSource AncestorType={x:Type vm:HistoryViewModel}}, x:DataType=vm:HistoryViewModel}"
                                            CommandParameter="{Binding .}" />
                             </SwipeItems>
@@ -50,7 +51,7 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
             <CollectionView.Footer>
-                <Label Text="Klepni pro úpravu, potáhni doleva pro smazání." Style="{StaticResource Caption}"
+                <Label Text="{x:Static res:AppResources.History_Footer}" Style="{StaticResource Caption}"
                        HorizontalOptions="Center" Margin="0,12,0,24" />
             </CollectionView.Footer>
         </CollectionView>

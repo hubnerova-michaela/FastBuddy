@@ -1,6 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FastBuddy.App.Helpers;
+using FastBuddy.App.Resources.Localization;
+using FastBuddy.Core.Resources;
 using FastBuddy.App.Services;
 using FastBuddy.Core.Models;
 using FastBuddy.Core.Services;
@@ -35,7 +37,7 @@ public sealed partial class EditFastViewModel(FastService fasts, IDialogService 
 	[ObservableProperty] public partial DateTime? EndDate { get; set; }
 	[ObservableProperty] public partial TimeSpan? EndTime { get; set; }
 	[ObservableProperty] public partial string? Note { get; set; }
-	[ObservableProperty] public partial string Title { get; set; } = "Upravit půst";
+	[ObservableProperty] public partial string Title { get; set; } = AppResources.Edit_Title;
 	[ObservableProperty] public partial bool IsLoaded { get; set; }
 
 	public DateTime MaxDate => DateTime.Today;
@@ -51,7 +53,7 @@ public sealed partial class EditFastViewModel(FastService fasts, IDialogService 
 		var f = await fasts.GetAsync(id);
 		if (f is null)
 		{
-			await dialogs.AlertAsync("Chyba", "Půst nebyl nalezen.");
+			await dialogs.AlertAsync(AppResources.Common_Error, CoreStrings.Validation_NotFound);
 			await nav.GoBackAsync();
 			return;
 		}
@@ -64,7 +66,7 @@ public sealed partial class EditFastViewModel(FastService fasts, IDialogService 
 		var end = f.EndedAt ?? DateTimeOffset.Now;
 		(EndDate, EndTime) = DateTimeInput.Split(end);
 		Note = f.Note;
-		Title = IsRunning ? "Upravit běžící půst" : "Upravit půst";
+		Title = IsRunning ? AppResources.Edit_TitleRunning : AppResources.Edit_Title;
 		IsLoaded = true;
 	}
 
@@ -81,14 +83,14 @@ public sealed partial class EditFastViewModel(FastService fasts, IDialogService 
 		}
 		catch (Exception ex) when (ex is FastValidationException or ArgumentOutOfRangeException)
 		{
-			await dialogs.AlertAsync("Nelze uložit", ex.Message);
+			await dialogs.AlertAsync(AppResources.Edit_CannotSave, ex.Message);
 		}
 	}
 
 	[RelayCommand]
 	private async Task DeleteAsync()
 	{
-		if (!await dialogs.ConfirmAsync("Smazat půst", "Opravdu smazat tento půst? Akci nelze vrátit.", "Smazat"))
+		if (!await dialogs.ConfirmAsync(AppResources.Edit_Delete, AppResources.Edit_DeleteMessage, AppResources.Common_Delete))
 			return;
 		await fasts.DeleteAsync(_id);
 		await nav.GoBackAsync();

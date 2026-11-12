@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FastBuddy.App.Helpers;
+using FastBuddy.App.Resources.Localization;
 using FastBuddy.App.Services;
 using FastBuddy.Core.Abstractions;
 using FastBuddy.Core.Models;
@@ -18,7 +19,7 @@ public sealed partial class TimerViewModel : ObservableObject
 	private IDispatcherTimer? _timer;
 	private bool _isVisible;
 
-	public TimerViewModel(FastService fasts, IClock clock, IDialogService dialogs, INavigationService nav)
+	public TimerViewModel(FastService fasts, IClock clock, IDialogService dialogs, INavigationService nav, ILocalizationService localization)
 	{
 		_fasts = fasts;
 		_clock = clock;
@@ -27,6 +28,11 @@ public sealed partial class TimerViewModel : ObservableObject
 		Plans = new ObservableCollection<PlanOption>(PlanOption.CreateAll());
 		SelectPlan(Plans[0]);
 		_fasts.Changed += async (_, _) => { if (_isVisible) await MainThread.InvokeOnMainThreadAsync(LoadAsync); };
+		localization.LanguageChanged += async (_, _) =>
+		{
+			OnPropertyChanged(nameof(SelectedTargetText));
+			await LoadAsync();
+		};
 	}
 
 	// ---------- stav: běžící půst ----------
@@ -64,7 +70,7 @@ public sealed partial class TimerViewModel : ObservableObject
 	public partial double CustomHours { get; set; } = 20;
 
 	public string CustomHoursText => $"{CustomHours:0} h";
-	public string SelectedTargetText => SelectedPlan is null ? "" : "Cíl: " + Format.Duration(SelectedPlan.ToPlan(CustomHours).Target);
+	public string SelectedTargetText => SelectedPlan is null ? "" : string.Format(AppResources.Timer_GoalText, Format.Duration(SelectedPlan.ToPlan(CustomHours).Target));
 
 	[ObservableProperty] public partial bool StartedEarlier { get; set; }
 	[ObservableProperty] public partial DateTime? StartDate { get; set; } = DateTime.Today;
@@ -101,7 +107,7 @@ public sealed partial class TimerViewModel : ObservableObject
 		ActiveFast = await _fasts.GetActiveAsync();
 		var history = await _fasts.GetHistoryAsync();
 		var stats = StatsCalculator.Calculate(history, _clock.UtcNow, _clock.LocalZone);
-		StreakText = stats.CurrentStreakDays > 0 ? $"🔥 Série: {Format.Days(stats.CurrentStreakDays)}" : "";
+		StreakText = stats.CurrentStreakDays > 0 ? string.Format(AppResources.Timer_Streak, Format.Days(stats.CurrentStreakDays)) : "";
 		if (ActiveFast is null)
 		{
 			StartedEarlier = false;
@@ -122,9 +128,9 @@ public sealed partial class TimerViewModel : ObservableObject
 		Progress = f.Progress(now);
 		IsGoalReached = elapsed >= f.Target;
 		RemainingText = IsGoalReached
-			? $"Cíl splněn! +{Format.Duration(elapsed - f.Target)} navíc"
-			: $"Zbývá {Format.Clock(remaining)}";
-		HeadlineText = IsGoalReached ? "Skvělá práce 🎉" : "Postíš se";
+			? string.Format(AppResources.Timer_GoalReached, Format.Duration(elapsed - f.Target))
+			: string.Format(AppResources.Timer_Remaining, Format.Clock(remaining));
+		HeadlineText = IsGoalReached ? AppResources.Timer_HeadlineDone : AppResources.Timer_HeadlineFasting;
 		ActivePlanName = f.Plan.Name;
 		StartedText = Format.LocalDateTime(f.StartedAt);
 		GoalText = Format.LocalDateTime(f.StartedAt + f.Target);
@@ -134,8 +140,8 @@ public sealed partial class TimerViewModel : ObservableObject
 		StageName = stage.Name;
 		StageProgress = stage.ProgressAt(elapsed);
 		StageHint = FastStages.Next(stage) is { } next
-			? $"Další: {next.Name} za {Format.Duration(next.Start - elapsed)}"
-			: "Nejdelší fáze, poslouchej své tělo";
+			? string.Format(AppResources.Timer_NextStage, next.Name, Format.Duration(next.Start - elapsed))
+			: AppResources.Timer_LastStage;
 	}
 
 	// ---------- příkazy ----------
@@ -159,7 +165,7 @@ public sealed partial class TimerViewModel : ObservableObject
 		}
 		catch (FastValidationException ex)
 		{
-			await _dialogs.AlertAsync("Nelze začít", ex.Message);
+			await _dialogs.AlertAsync(AppResources.Timer_CannotStartTitle, ex.Message);
 		}
 	}
 
@@ -169,9 +175,9 @@ public sealed partial class TimerViewModel : ObservableObject
 		if (ActiveFast is not { } f) return;
 		var now = _clock.UtcNow;
 		var message = f.Elapsed(now) >= f.Target
-			? $"Gratuluju! Postil(a) ses {Format.Duration(f.Elapsed(now))}."
-			: $"Do cíle zbývá ještě {Format.Duration(f.Remaining(now))}. Opravdu ukončit?";
-		if (!await _dialogs.ConfirmAsync("Ukončit půst", message, "Ukončit", "Pokračovat"))
+			? string.Format(AppResources.Timer_EndCongrats, Format.Duration(f.Elapsed(now)))
+			: string.Format(AppResources.Timer_EndEarly, Format.Duration(f.Remaining(now)));
+		if (!await _dialogs.ConfirmAsync(AppResources.Timer_EndFast, message, AppResources.Timer_EndConfirm, AppResources.Timer_KeepGoing))
 			return;
 		try
 		{
@@ -180,7 +186,7 @@ public sealed partial class TimerViewModel : ObservableObject
 		}
 		catch (FastValidationException ex)
 		{
-			await _dialogs.AlertAsync("Chyba", ex.Message);
+			await _dialogs.AlertAsync(AppResources.Common_Error, ex.Message);
 		}
 	}
 

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:FastBuddy.App.Resources.Localization"
              xmlns:vm="clr-namespace:FastBuddy.App.ViewModels"
              x:Class="FastBuddy.App.Views.EditFastPage"
              x:DataType="vm:EditFastViewModel"
@@ -12,9 +13,9 @@
 
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Plán" Style="{StaticResource Caption}" />
+                    <Label Text="{x:Static res:AppResources.Edit_Plan}" Style="{StaticResource Caption}" />
                     <Picker ItemsSource="{Binding Plans}" ItemDisplayBinding="{Binding Name, x:DataType=vm:PlanOption}"
-                            SelectedItem="{Binding SelectedPlan}" Title="Vyber plán" />
+                            SelectedItem="{Binding SelectedPlan}" Title="{x:Static res:AppResources.Edit_PickPlan}" />
                     <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding IsCustomSelected}">
                         <Label Text="{Binding CustomHoursText}" FontSize="20" FontFamily="OpenSansSemibold" VerticalOptions="Center" />
                         <Stepper Grid.Column="1" Minimum="1" Maximum="168" Increment="1" Value="{Binding CustomHours}" />
@@ -24,9 +25,9 @@
 
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Začátek" Style="{StaticResource Caption}" />
+                    <Label Text="{x:Static res:AppResources.Common_Start}" Style="{StaticResource Caption}" />
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                        <DatePicker Date="{Binding StartDate}" MaximumDate="{Binding MaxDate}" Format="d. M. yyyy" />
+                        <DatePicker Date="{Binding StartDate}" MaximumDate="{Binding MaxDate}" Format="{x:Static res:AppResources.Format_PickerDate}" />
                         <TimePicker Grid.Column="1" Time="{Binding StartTime}" Format="HH:mm" />
                     </Grid>
                 </VerticalStackLayout>
@@ -35,12 +36,12 @@
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="Půst stále probíhá" VerticalOptions="Center" />
+                        <Label Text="{x:Static res:AppResources.Edit_StillRunning}" VerticalOptions="Center" />
                         <Switch Grid.Column="1" IsToggled="{Binding IsRunning}" />
                     </Grid>
-                    <Label Text="Konec" Style="{StaticResource Caption}" IsVisible="{Binding IsFinished}" />
+                    <Label Text="{x:Static res:AppResources.Common_End}" Style="{StaticResource Caption}" IsVisible="{Binding IsFinished}" />
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="12" IsVisible="{Binding IsFinished}">
-                        <DatePicker Date="{Binding EndDate}" MaximumDate="{Binding MaxDate}" Format="d. M. yyyy" />
+                        <DatePicker Date="{Binding EndDate}" MaximumDate="{Binding MaxDate}" Format="{x:Static res:AppResources.Format_PickerDate}" />
                         <TimePicker Grid.Column="1" Time="{Binding EndTime}" Format="HH:mm" />
                     </Grid>
                 </VerticalStackLayout>
@@ -48,14 +49,14 @@
 
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Poznámka" Style="{StaticResource Caption}" />
-                    <Editor Text="{Binding Note}" Placeholder="Jak ses cítil(a)?" AutoSize="TextChanges" MinimumHeightRequest="80" />
+                    <Label Text="{x:Static res:AppResources.Common_Note}" Style="{StaticResource Caption}" />
+                    <Editor Text="{Binding Note}" Placeholder="{x:Static res:AppResources.Edit_NotePlaceholder}" AutoSize="TextChanges" MinimumHeightRequest="80" />
                 </VerticalStackLayout>
             </Border>
 
-            <Button Text="Uložit" Command="{Binding SaveCommand}" HeightRequest="50" />
-            <Button Text="Zrušit" Command="{Binding CancelCommand}" Style="{StaticResource SecondaryButton}" />
-            <Button Text="Smazat půst" Command="{Binding DeleteCommand}" Style="{StaticResource DangerButton}" />
+            <Button Text="{x:Static res:AppResources.Common_Save}" Command="{Binding SaveCommand}" HeightRequest="50" />
+            <Button Text="{x:Static res:AppResources.Common_Cancel}" Command="{Binding CancelCommand}" Style="{StaticResource SecondaryButton}" />
+            <Button Text="{x:Static res:AppResources.Edit_Delete}" Command="{Binding DeleteCommand}" Style="{StaticResource DangerButton}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

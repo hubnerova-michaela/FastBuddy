@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FastBuddy.App.Helpers;
+using FastBuddy.App.Resources.Localization;
 using FastBuddy.App.Services;
 using FastBuddy.Core.Models;
 using FastBuddy.Core.Services;
@@ -22,7 +23,7 @@ public sealed record FastListItem(
 
 	public static FastListItem From(Fast f) => new(
 		f.Id,
-		f.StartedAt.ToLocalTime().ToString("dddd d. M. yyyy"),
+		Format.LongDate(f.StartedAt),
 		Format.LocalRange(f.StartedAt, f.EndedAt!.Value),
 		f.Plan.Name,
 		Format.Duration(f.EndedAt!.Value - f.StartedAt),
@@ -37,12 +38,13 @@ public sealed partial class HistoryViewModel : ObservableObject
 	private readonly INavigationService _nav;
 	private bool _dirty = true;
 
-	public HistoryViewModel(FastService fasts, IDialogService dialogs, INavigationService nav)
+	public HistoryViewModel(FastService fasts, IDialogService dialogs, INavigationService nav, ILocalizationService localization)
 	{
 		_fasts = fasts;
 		_dialogs = dialogs;
 		_nav = nav;
 		_fasts.Changed += (_, _) => _dirty = true;
+		localization.LanguageChanged += (_, _) => _dirty = true;
 	}
 
 	public ObservableCollection<FastListItem> Items { get; } = [];
@@ -78,7 +80,7 @@ public sealed partial class HistoryViewModel : ObservableObject
 	[RelayCommand]
 	private async Task DeleteAsync(FastListItem item)
 	{
-		if (!await _dialogs.ConfirmAsync("Smazat půst", $"Smazat půst z {item.DateText}?", "Smazat"))
+		if (!await _dialogs.ConfirmAsync(AppResources.History_DeleteTitle, string.Format(AppResources.History_DeleteMessage, item.DateText), AppResources.Common_Delete))
 			return;
 		await _fasts.DeleteAsync(item.Id);
 		Items.Remove(item);

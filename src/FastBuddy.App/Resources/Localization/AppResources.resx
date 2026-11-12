@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common_End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Common_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Common_Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Common_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Edit_CannotSave" xml:space="preserve">
+    <value>Can't save</value>
+  </data>
+  <data name="Edit_Delete" xml:space="preserve">
+    <value>Delete fast</value>
+  </data>
+  <data name="Edit_DeleteMessage" xml:space="preserve">
+    <value>Really delete this fast? This can't be undone.</value>
+  </data>
+  <data name="Edit_NotePlaceholder" xml:space="preserve">
+    <value>How did you feel?</value>
+  </data>
+  <data name="Edit_PickPlan" xml:space="preserve">
+    <value>Choose a plan</value>
+  </data>
+  <data name="Edit_Plan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="Edit_StillRunning" xml:space="preserve">
+    <value>Still fasting</value>
+  </data>
+  <data name="Edit_Title" xml:space="preserve">
+    <value>Edit fast</value>
+  </data>
+  <data name="Edit_TitleRunning" xml:space="preserve">
+    <value>Edit running fast</value>
+  </data>
+  <data name="Format_DayDateTime" xml:space="preserve">
+    <value>ddd d MMM, HH:mm</value>
+  </data>
+  <data name="Format_LongDate" xml:space="preserve">
+    <value>dddd, d MMMM yyyy</value>
+  </data>
+  <data name="Format_PickerDate" xml:space="preserve">
+    <value>d MMM yyyy</value>
+  </data>
+  <data name="Format_Time" xml:space="preserve">
+    <value>HH:mm</value>
+  </data>
+  <data name="History_DeleteMessage" xml:space="preserve">
+    <value>Delete the fast from {0}?</value>
+  </data>
+  <data name="History_DeleteTitle" xml:space="preserve">
+    <value>Delete fast</value>
+  </data>
+  <data name="History_EmptyHint" xml:space="preserve">
+    <value>Start your first one on the Fast tab.</value>
+  </data>
+  <data name="History_EmptyTitle" xml:space="preserve">
+    <value>No finished fasts yet</value>
+  </data>
+  <data name="History_Footer" xml:space="preserve">
+    <value>Tap to edit, swipe left to delete.</value>
+  </data>
+  <data name="Plan_16_8_Desc" xml:space="preserve">
+    <value>16 h fast</value>
+  </data>
+  <data name="Plan_18_6_Desc" xml:space="preserve">
+    <value>18 h fast</value>
+  </data>
+  <data name="Plan_24_Desc" xml:space="preserve">
+    <value>full day</value>
+  </data>
+  <data name="Plan_Custom_Desc" xml:space="preserve">
+    <value>set the length</value>
+  </data>
+  <data name="Plan_Custom_Name" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Plural_Days_Few" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Plural_Days_Many" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Plural_Days_One" xml:space="preserve">
+    <value>{0} day</value>
+  </data>
+  <data name="Plural_Fasts_Few" xml:space="preserve">
+    <value>{0} fasts</value>
+  </data>
+  <data name="Plural_Fasts_Many" xml:space="preserve">
+    <value>{0} fasts</value>
+  </data>
+  <data name="Plural_Fasts_One" xml:space="preserve">
+    <value>{0} fast</value>
+  </data>
+  <data name="Stages_CurrentlyIn" xml:space="preserve">
+    <value>Current stage: {0}</value>
+  </data>
+  <data name="Stages_Done" xml:space="preserve">
+    <value>Behind you ✓</value>
+  </data>
+  <data name="Stages_Fasting" xml:space="preserve">
+    <value>Fasting for {0}</value>
+  </data>
+  <data name="Stages_In" xml:space="preserve">
+    <value>In {0}</value>
+  </data>
+  <data name="Stages_NoFast" xml:space="preserve">
+    <value>No fast is running yet. Once you start, you'll see which stage you're in.</value>
+  </data>
+  <data name="Stages_Now" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="Stages_NowWithNext" xml:space="preserve">
+    <value>Now · next stage in {0}</value>
+  </data>
+  <data name="Stages_Safety" xml:space="preserve">
+    <value>⚠️ Safety</value>
+  </data>
+  <data name="Stages_TipLabel" xml:space="preserve">
+    <value>💡 Tip: </value>
+  </data>
+  <data name="Stages_Title" xml:space="preserve">
+    <value>Fasting stages</value>
+  </data>
+  <data name="Stats_Average" xml:space="preserve">
+    <value>Average length</value>
+  </data>
+  <data name="Stats_CurrentStreak" xml:space="preserve">
+    <value>🔥 Current streak</value>
+  </data>
+  <data name="Stats_Last7Days" xml:space="preserve">
+    <value>Last 7 days (hours)</value>
+  </data>
+  <data name="Stats_LongestFast" xml:space="preserve">
+    <value>Longest fast</value>
+  </data>
+  <data name="Stats_LongestStreak" xml:space="preserve">
+    <value>🏆 Longest streak</value>
+  </data>
+  <data name="Stats_StreakExplanation" xml:space="preserve">
+    <value>Streak = consecutive days with a completed fast.</value>
+  </data>
+  <data name="Stats_SuccessRate" xml:space="preserve">
+    <value>Success rate</value>
+  </data>
+  <data name="Stats_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Tab_History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Tab_Stats" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="Tab_Timer" xml:space="preserve">
+    <value>Fast</value>
+  </data>
+  <data name="Timer_CannotStartTitle" xml:space="preserve">
+    <value>Can't start</value>
+  </data>
+  <data name="Timer_ChoosePlan" xml:space="preserve">
+    <value>Choose a plan</value>
+  </data>
+  <data name="Timer_CustomLength" xml:space="preserve">
+    <value>Fast length</value>
+  </data>
+  <data name="Timer_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Timer_EndConfirm" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Timer_EndCongrats" xml:space="preserve">
+    <value>Well done! You fasted for {0}.</value>
+  </data>
+  <data name="Timer_EndEarly" xml:space="preserve">
+    <value>{0} left to your goal. End anyway?</value>
+  </data>
+  <data name="Timer_EndFast" xml:space="preserve">
+    <value>End fast</value>
+  </data>
+  <data name="Timer_Goal" xml:space="preserve">
+    <value>Goal</value>
+  </data>
+  <data name="Timer_GoalReached" xml:space="preserve">
+    <value>Goal reached! +{0} extra</value>
+  </data>
+  <data name="Timer_GoalText" xml:space="preserve">
+    <value>Goal: {0}</value>
+  </data>
+  <data name="Timer_HeadlineDone" xml:space="preserve">
+    <value>Great job 🎉</value>
+  </data>
+  <data name="Timer_HeadlineFasting" xml:space="preserve">
+    <value>You're fasting</value>
+  </data>
+  <data name="Timer_KeepGoing" xml:space="preserve">
+    <value>Keep going</value>
+  </data>
+  <data name="Timer_LastStage" xml:space="preserve">
+    <value>The longest stage – listen to your body</value>
+  </data>
+  <data name="Timer_NextStage" xml:space="preserve">
+    <value>Next: {0} in {1}</value>
+  </data>
+  <data name="Timer_NotePlaceholder" xml:space="preserve">
+    <value>Note (optional)</value>
+  </data>
+  <data name="Timer_ReadyTitle" xml:space="preserve">
+    <value>Ready to fast?</value>
+  </data>
+  <data name="Timer_Remaining" xml:space="preserve">
+    <value>{0} to go</value>
+  </data>
+  <data name="Timer_StageLabel" xml:space="preserve">
+    <value>Fasting stage</value>
+  </data>
+  <data name="Timer_StartFast" xml:space="preserve">
+    <value>Start fast</value>
+  </data>
+  <data name="Timer_StartedEarlier" xml:space="preserve">
+    <value>I started earlier</value>
+  </data>
+  <data name="Timer_Streak" xml:space="preserve">
+    <value>🔥 Streak: {0}</value>
+  </data>
+  <data name="Timer_WhatHappens" xml:space="preserve">
+    <value>What happens in your body while fasting? ›</value>
+  </data>
+</root>

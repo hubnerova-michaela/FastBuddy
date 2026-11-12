@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Smazat</value>
+  </data>
+  <data name="Common_End" xml:space="preserve">
+    <value>Konec</value>
+  </data>
+  <data name="Common_Error" xml:space="preserve">
+    <value>Chyba</value>
+  </data>
+  <data name="Common_Note" xml:space="preserve">
+    <value>Poznámka</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Uložit</value>
+  </data>
+  <data name="Common_Start" xml:space="preserve">
+    <value>Začátek</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Ano</value>
+  </data>
+  <data name="Edit_CannotSave" xml:space="preserve">
+    <value>Nelze uložit</value>
+  </data>
+  <data name="Edit_Delete" xml:space="preserve">
+    <value>Smazat půst</value>
+  </data>
+  <data name="Edit_DeleteMessage" xml:space="preserve">
+    <value>Opravdu smazat tento půst? Akci nelze vrátit.</value>
+  </data>
+  <data name="Edit_NotePlaceholder" xml:space="preserve">
+    <value>Jak ses cítil(a)?</value>
+  </data>
+  <data name="Edit_PickPlan" xml:space="preserve">
+    <value>Vyber plán</value>
+  </data>
+  <data name="Edit_Plan" xml:space="preserve">
+    <value>Plán</value>
+  </data>
+  <data name="Edit_StillRunning" xml:space="preserve">
+    <value>Půst stále probíhá</value>
+  </data>
+  <data name="Edit_Title" xml:space="preserve">
+    <value>Upravit půst</value>
+  </data>
+  <data name="Edit_TitleRunning" xml:space="preserve">
+    <value>Upravit běžící půst</value>
+  </data>
+  <data name="Format_DayDateTime" xml:space="preserve">
+    <value>ddd d. M. H:mm</value>
+  </data>
+  <data name="Format_LongDate" xml:space="preserve">
+    <value>dddd d. M. yyyy</value>
+  </data>
+  <data name="Format_PickerDate" xml:space="preserve">
+    <value>d. M. yyyy</value>
+  </data>
+  <data name="Format_Time" xml:space="preserve">
+    <value>H:mm</value>
+  </data>
+  <data name="History_DeleteMessage" xml:space="preserve">
+    <value>Smazat půst z {0}?</value>
+  </data>
+  <data name="History_DeleteTitle" xml:space="preserve">
+    <value>Smazat půst</value>
+  </data>
+  <data name="History_EmptyHint" xml:space="preserve">
+    <value>Začni první na záložce Půst.</value>
+  </data>
+  <data name="History_EmptyTitle" xml:space="preserve">
+    <value>Zatím žádné ukončené půsty</value>
+  </data>
+  <data name="History_Footer" xml:space="preserve">
+    <value>Klepni pro úpravu, potáhni doleva pro smazání.</value>
+  </data>
+  <data name="Plan_16_8_Desc" xml:space="preserve">
+    <value>16 h půst</value>
+  </data>
+  <data name="Plan_18_6_Desc" xml:space="preserve">
+    <value>18 h půst</value>
+  </data>
+  <data name="Plan_24_Desc" xml:space="preserve">
+    <value>celý den</value>
+  </data>
+  <data name="Plan_Custom_Desc" xml:space="preserve">
+    <value>nastav délku</value>
+  </data>
+  <data name="Plan_Custom_Name" xml:space="preserve">
+    <value>Vlastní</value>
+  </data>
+  <data name="Plural_Days_Few" xml:space="preserve">
+    <value>{0} dny</value>
+  </data>
+  <data name="Plural_Days_Many" xml:space="preserve">
+    <value>{0} dní</value>
+  </data>
+  <data name="Plural_Days_One" xml:space="preserve">
+    <value>{0} den</value>
+  </data>
+  <data name="Plural_Fasts_Few" xml:space="preserve">
+    <value>{0} půsty</value>
+  </data>
+  <data name="Plural_Fasts_Many" xml:space="preserve">
+    <value>{0} půstů</value>
+  </data>
+  <data name="Plural_Fasts_One" xml:space="preserve">
+    <value>{0} půst</value>
+  </data>
+  <data name="Stages_CurrentlyIn" xml:space="preserve">
+    <value>Právě jsi ve fázi {0}.</value>
+  </data>
+  <data name="Stages_Done" xml:space="preserve">
+    <value>Za tebou ✓</value>
+  </data>
+  <data name="Stages_Fasting" xml:space="preserve">
+    <value>Postíš se {0}</value>
+  </data>
+  <data name="Stages_In" xml:space="preserve">
+    <value>Za {0}</value>
+  </data>
+  <data name="Stages_NoFast" xml:space="preserve">
+    <value>Zatím neběží žádný půst. Až začneš, uvidíš tady, ve které fázi právě jsi.</value>
+  </data>
+  <data name="Stages_Now" xml:space="preserve">
+    <value>Právě teď</value>
+  </data>
+  <data name="Stages_NowWithNext" xml:space="preserve">
+    <value>Právě teď · do další fáze {0}</value>
+  </data>
+  <data name="Stages_Safety" xml:space="preserve">
+    <value>⚠️ Bezpečnost</value>
+  </data>
+  <data name="Stages_TipLabel" xml:space="preserve">
+    <value>💡 Tip: </value>
+  </data>
+  <data name="Stages_Title" xml:space="preserve">
+    <value>Fáze půstu</value>
+  </data>
+  <data name="Stats_Average" xml:space="preserve">
+    <value>Průměrná délka</value>
+  </data>
+  <data name="Stats_CurrentStreak" xml:space="preserve">
+    <value>🔥 Aktuální série</value>
+  </data>
+  <data name="Stats_Last7Days" xml:space="preserve">
+    <value>Posledních 7 dní (hodiny)</value>
+  </data>
+  <data name="Stats_LongestFast" xml:space="preserve">
+    <value>Nejdelší půst</value>
+  </data>
+  <data name="Stats_LongestStreak" xml:space="preserve">
+    <value>🏆 Nejdelší série</value>
+  </data>
+  <data name="Stats_StreakExplanation" xml:space="preserve">
+    <value>Série = po sobě jdoucí dny se splněným půstem.</value>
+  </data>
+  <data name="Stats_SuccessRate" xml:space="preserve">
+    <value>Úspěšnost</value>
+  </data>
+  <data name="Stats_Total" xml:space="preserve">
+    <value>Celkem</value>
+  </data>
+  <data name="Tab_History" xml:space="preserve">
+    <value>Historie</value>
+  </data>
+  <data name="Tab_Stats" xml:space="preserve">
+    <value>Statistiky</value>
+  </data>
+  <data name="Tab_Timer" xml:space="preserve">
+    <value>Půst</value>
+  </data>
+  <data name="Timer_CannotStartTitle" xml:space="preserve">
+    <value>Nelze začít</value>
+  </data>
+  <data name="Timer_ChoosePlan" xml:space="preserve">
+    <value>Vyber si plán</value>
+  </data>
+  <data name="Timer_CustomLength" xml:space="preserve">
+    <value>Délka půstu</value>
+  </data>
+  <data name="Timer_Edit" xml:space="preserve">
+    <value>Upravit</value>
+  </data>
+  <data name="Timer_EndConfirm" xml:space="preserve">
+    <value>Ukončit</value>
+  </data>
+  <data name="Timer_EndCongrats" xml:space="preserve">
+    <value>Gratuluju! Postil(a) ses {0}.</value>
+  </data>
+  <data name="Timer_EndEarly" xml:space="preserve">
+    <value>Do cíle zbývá ještě {0}. Opravdu ukončit?</value>
+  </data>
+  <data name="Timer_EndFast" xml:space="preserve">
+    <value>Ukončit půst</value>
+  </data>
+  <data name="Timer_Goal" xml:space="preserve">
+    <value>Cíl</value>
+  </data>
+  <data name="Timer_GoalReached" xml:space="preserve">
+    <value>Cíl splněn! +{0} navíc</value>
+  </data>
+  <data name="Timer_GoalText" xml:space="preserve">
+    <value>Cíl: {0}</value>
+  </data>
+  <data name="Timer_HeadlineDone" xml:space="preserve">
+    <value>Skvělá práce 🎉</value>
+  </data>
+  <data name="Timer_HeadlineFasting" xml:space="preserve">
+    <value>Postíš se</value>
+  </data>
+  <data name="Timer_KeepGoing" xml:space="preserve">
+    <value>Pokračovat</value>
+  </data>
+  <data name="Timer_LastStage" xml:space="preserve">
+    <value>Nejdelší fáze, poslouchej své tělo</value>
+  </data>
+  <data name="Timer_NextStage" xml:space="preserve">
+    <value>Další: {0} za {1}</value>
+  </data>
+  <data name="Timer_NotePlaceholder" xml:space="preserve">
+    <value>Poznámka (nepovinné)</value>
+  </data>
+  <data name="Timer_ReadyTitle" xml:space="preserve">
+    <value>Připraven(a) na půst?</value>
+  </data>
+  <data name="Timer_Remaining" xml:space="preserve">
+    <value>Zbývá {0}</value>
+  </data>
+  <data name="Timer_StageLabel" xml:space="preserve">
+    <value>Fáze půstu</value>
+  </data>
+  <data name="Timer_StartFast" xml:space="preserve">
+    <value>Začít půst</value>
+  </data>
+  <data name="Timer_StartedEarlier" xml:space="preserve">
+    <value>Začal(a) jsem už dříve</value>
+  </data>
+  <data name="Timer_Streak" xml:space="preserve">
+    <value>🔥 Série: {0}</value>
+  </data>
+  <data name="Timer_WhatHappens" xml:space="preserve">
+    <value>Co se v těle děje během půstu? ›</value>
+  </data>
+</root>

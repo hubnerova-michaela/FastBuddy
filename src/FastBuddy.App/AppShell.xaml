@@ -3,16 +3,17 @@
     x:Class="FastBuddy.App.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:res="clr-namespace:FastBuddy.App.Resources.Localization"
     xmlns:views="clr-namespace:FastBuddy.App.Views"
     Title="FastBuddy"
     Shell.FlyoutBehavior="Disabled">
 
     <TabBar>
-        <ShellContent Title="Půst" Icon="tab_timer.png" Route="timer"
+        <ShellContent Title="{x:Static res:AppResources.Tab_Timer}" Icon="tab_timer.png" Route="timer"
                       ContentTemplate="{DataTemplate views:TimerPage}" />
-        <ShellContent Title="Historie" Icon="tab_history.png" Route="history"
+        <ShellContent Title="{x:Static res:AppResources.Tab_History}" Icon="tab_history.png" Route="history"
                       ContentTemplate="{DataTemplate views:HistoryPage}" />
-        <ShellContent Title="Statistiky" Icon="tab_stats.png" Route="stats"
+        <ShellContent Title="{x:Static res:AppResources.Tab_Stats}" Icon="tab_stats.png" Route="stats"
                       ContentTemplate="{DataTemplate views:StatsPage}" />
     </TabBar>
 

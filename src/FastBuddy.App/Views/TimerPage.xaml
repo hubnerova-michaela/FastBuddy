@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:FastBuddy.App.Resources.Localization"
              xmlns:vm="clr-namespace:FastBuddy.App.ViewModels"
              xmlns:controls="clr-namespace:FastBuddy.App.Controls"
              x:Class="FastBuddy.App.Views.TimerPage"
              x:DataType="vm:TimerViewModel"
              Style="{StaticResource AppPage}"
-             Title="Půst">
+             Title="{x:Static res:AppResources.Tab_Timer}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20,12,20,32" Spacing="16">
@@ -39,7 +40,7 @@
                     </Border.GestureRecognizers>
                     <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="2">
                         <Label Grid.RowSpan="2" Text="{Binding StageEmoji}" FontSize="32" VerticalOptions="Center" />
-                        <Label Grid.Column="1" Text="Fáze půstu" Style="{StaticResource Caption}" />
+                        <Label Grid.Column="1" Text="{x:Static res:AppResources.Timer_StageLabel}" Style="{StaticResource Caption}" />
                         <Label Grid.Column="1" Grid.Row="1" Text="{Binding StageName}" FontSize="20" FontFamily="OpenSansSemibold" />
                         <Label Grid.Column="2" Grid.RowSpan="2" Text="›" FontSize="28" VerticalOptions="Center"
                                TextColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray300}}" />
@@ -53,8 +54,8 @@
 
                 <Border Style="{StaticResource Card}">
                     <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12">
-                        <Label Text="Začátek" Style="{StaticResource Caption}" />
-                        <Label Grid.Column="1" Text="Cíl" Style="{StaticResource Caption}" />
+                        <Label Text="{x:Static res:AppResources.Common_Start}" Style="{StaticResource Caption}" />
+                        <Label Grid.Column="1" Text="{x:Static res:AppResources.Timer_Goal}" Style="{StaticResource Caption}" />
                         <Label Grid.Row="1" Text="{Binding StartedText}" FontSize="16" />
                         <Label Grid.Row="1" Grid.Column="1" Text="{Binding GoalText}" FontSize="16" />
                     </Grid>
@@ -64,14 +65,14 @@
                     <Label Text="{Binding ActiveFast.Note}" FontAttributes="Italic" />
                 </Border>
 
-                <Button Text="Ukončit půst" Command="{Binding EndCommand}" AutomationId="EndButton" />
-                <Button Text="Upravit" Command="{Binding EditCommand}" Style="{StaticResource SecondaryButton}" />
+                <Button Text="{x:Static res:AppResources.Timer_EndFast}" Command="{Binding EndCommand}" AutomationId="EndButton" />
+                <Button Text="{x:Static res:AppResources.Timer_Edit}" Command="{Binding EditCommand}" Style="{StaticResource SecondaryButton}" />
             </VerticalStackLayout>
 
             <!-- ============ NOVÝ PŮST ============ -->
             <VerticalStackLayout IsVisible="{Binding IsIdle}" Spacing="16">
-                <Label Text="Připraven(a) na půst?" Style="{StaticResource Title}" HorizontalOptions="Center" Margin="0,8,0,0" />
-                <Label Text="Vyber si plán" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+                <Label Text="{x:Static res:AppResources.Timer_ReadyTitle}" Style="{StaticResource Title}" HorizontalOptions="Center" Margin="0,8,0,0" />
+                <Label Text="{x:Static res:AppResources.Timer_ChoosePlan}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
 
                 <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween"
                             BindableLayout.ItemsSource="{Binding Plans}">
@@ -106,7 +107,7 @@
                 <Border Style="{StaticResource Card}" IsVisible="{Binding IsCustomSelected}">
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                         <VerticalStackLayout VerticalOptions="Center">
-                            <Label Text="Délka půstu" Style="{StaticResource Caption}" />
+                            <Label Text="{x:Static res:AppResources.Timer_CustomLength}" Style="{StaticResource Caption}" />
                             <Label Text="{Binding CustomHoursText}" FontSize="22" FontFamily="OpenSansSemibold" />
                         </VerticalStackLayout>
                         <Stepper Grid.Column="1" Minimum="1" Maximum="168" Increment="1" Value="{Binding CustomHours}" VerticalOptions="Center" />
@@ -116,21 +117,21 @@
                 <Border Style="{StaticResource Card}">
                     <VerticalStackLayout Spacing="10">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Začal(a) jsem už dříve" VerticalOptions="Center" />
+                            <Label Text="{x:Static res:AppResources.Timer_StartedEarlier}" VerticalOptions="Center" />
                             <Switch Grid.Column="1" IsToggled="{Binding StartedEarlier}" />
                         </Grid>
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="12" IsVisible="{Binding StartedEarlier}">
-                            <DatePicker Date="{Binding StartDate}" MaximumDate="{Binding MaxDate}" Format="d. M. yyyy" />
+                            <DatePicker Date="{Binding StartDate}" MaximumDate="{Binding MaxDate}" Format="{x:Static res:AppResources.Format_PickerDate}" />
                             <TimePicker Grid.Column="1" Time="{Binding StartTime}" Format="HH:mm" />
                         </Grid>
-                        <Entry Placeholder="Poznámka (nepovinné)" Text="{Binding NewNote}" ReturnType="Done" />
+                        <Entry Placeholder="{x:Static res:AppResources.Timer_NotePlaceholder}" Text="{Binding NewNote}" ReturnType="Done" />
                     </VerticalStackLayout>
                 </Border>
 
                 <Label Text="{Binding SelectedTargetText}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
-                <Button Text="Začít půst" Command="{Binding StartCommand}" FontSize="18" HeightRequest="54"
+                <Button Text="{x:Static res:AppResources.Timer_StartFast}" Command="{Binding StartCommand}" FontSize="18" HeightRequest="54"
                         CornerRadius="27" AutomationId="StartButton" />
-                <Button Text="Co se v těle děje během půstu? ›" Command="{Binding OpenStagesCommand}"
+                <Button Text="{x:Static res:AppResources.Timer_WhatHappens}" Command="{Binding OpenStagesCommand}"
                         Style="{StaticResource SecondaryButton}" BackgroundColor="Transparent" FontSize="15" />
             </VerticalStackLayout>
 

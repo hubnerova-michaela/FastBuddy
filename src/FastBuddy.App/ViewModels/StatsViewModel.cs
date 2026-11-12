@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using FastBuddy.App.Helpers;
+using FastBuddy.App.Services;
 using FastBuddy.Core.Abstractions;
 using FastBuddy.Core.Services;
 
@@ -17,11 +18,12 @@ public sealed partial class StatsViewModel : ObservableObject
 	private readonly IClock _clock;
 	private bool _dirty = true;
 
-	public StatsViewModel(FastService fasts, IClock clock)
+	public StatsViewModel(FastService fasts, IClock clock, ILocalizationService localization)
 	{
 		_fasts = fasts;
 		_clock = clock;
 		_fasts.Changed += (_, _) => _dirty = true;
+		localization.LanguageChanged += (_, _) => _dirty = true;
 	}
 
 	[ObservableProperty] public partial string CurrentStreak { get; set; } = "–";

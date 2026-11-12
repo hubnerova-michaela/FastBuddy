@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:FastBuddy.App.Resources.Localization"
              xmlns:vm="clr-namespace:FastBuddy.App.ViewModels"
              x:Class="FastBuddy.App.Views.StagesPage"
              x:DataType="vm:StagesViewModel"
              Style="{StaticResource AppPage}"
-             Title="Fáze půstu">
+             Title="{x:Static res:AppResources.Stages_Title}">
 
     <CollectionView x:Name="StageList" ItemsSource="{Binding Stages}" SelectionMode="None" Margin="16,0">
         <CollectionView.Header>
@@ -45,7 +46,7 @@
                             <Label FontSize="14">
                                 <Label.FormattedText>
                                     <FormattedString>
-                                        <Span Text="💡 Tip: " FontFamily="OpenSansSemibold" />
+                                        <Span Text="{x:Static res:AppResources.Stages_TipLabel}" FontFamily="OpenSansSemibold" />
                                         <Span Text="{Binding Tip}" />
                                     </FormattedString>
                                 </Label.FormattedText>
@@ -58,7 +59,7 @@
 
         <CollectionView.Footer>
             <VerticalStackLayout Padding="4,16,4,32" Spacing="6">
-                <Label Text="⚠️ Bezpečnost" FontFamily="OpenSansSemibold" FontSize="16" />
+                <Label Text="{x:Static res:AppResources.Stages_Safety}" FontFamily="OpenSansSemibold" FontSize="16" />
                 <Label Text="{Binding SafetyNote}" Style="{StaticResource Caption}" FontSize="14" />
             </VerticalStackLayout>
         </CollectionView.Footer>

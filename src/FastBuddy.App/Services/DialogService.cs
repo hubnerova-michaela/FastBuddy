@@ -1,9 +1,13 @@
+using FastBuddy.App.Resources.Localization;
+
 namespace FastBuddy.App.Services;
 
 public interface IDialogService
 {
 	Task AlertAsync(string title, string message);
-	Task<bool> ConfirmAsync(string title, string message, string accept = "Ano", string cancel = "Zrušit");
+
+	/// <summary>Potvrzovací dialog; bez textů tlačítek použije „Ano“ / „Zrušit“ v aktuálním jazyce.</summary>
+	Task<bool> ConfirmAsync(string title, string message, string? accept = null, string? cancel = null);
 }
 
 public sealed class DialogService : IDialogService
@@ -13,6 +17,7 @@ public sealed class DialogService : IDialogService
 	public Task AlertAsync(string title, string message) =>
 		MainThread.InvokeOnMainThreadAsync(() => Page.DisplayAlertAsync(title, message, "OK"));
 
-	public Task<bool> ConfirmAsync(string title, string message, string accept = "Ano", string cancel = "Zrušit") =>
-		MainThread.InvokeOnMainThreadAsync(() => Page.DisplayAlertAsync(title, message, accept, cancel));
+	public Task<bool> ConfirmAsync(string title, string message, string? accept = null, string? cancel = null) =>
+		MainThread.InvokeOnMainThreadAsync(() => Page.DisplayAlertAsync(
+			title, message, accept ?? AppResources.Common_Yes, cancel ?? AppResources.Common_Cancel));
 }

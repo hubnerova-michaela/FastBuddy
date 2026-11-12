@@ -1,4 +1,3 @@
-using System.Globalization;
 using FastBuddy.App.Services;
 using FastBuddy.App.ViewModels;
 using FastBuddy.App.Views;
@@ -14,10 +13,6 @@ public static class MauiProgram
 {
 	public static MauiApp CreateMauiApp()
 	{
-		var cz = new CultureInfo("cs-CZ");
-		CultureInfo.DefaultThreadCurrentCulture = cz;
-		CultureInfo.DefaultThreadCurrentUICulture = cz;
-
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
@@ -48,6 +43,8 @@ public static class MauiProgram
 		s.AddSingleton<FastService>();
 
 		// --- UI služby ---
+		s.AddSingleton(Preferences.Default);
+		s.AddSingleton<ILocalizationService, LocalizationService>();
 		s.AddSingleton<IDialogService, DialogService>();
 		s.AddSingleton<INavigationService, ShellNavigationService>();
 
@@ -58,9 +55,10 @@ public static class MauiProgram
 		s.AddTransient<EditFastViewModel>();
 		s.AddSingleton<StagesViewModel>();
 
-		s.AddSingleton<TimerPage>();
-		s.AddSingleton<HistoryPage>();
-		s.AddSingleton<StatsPage>();
+		// Stránky jsou transient: po změně jazyka se Shell vytvoří znovu a stránky s novými texty.
+		s.AddTransient<TimerPage>();
+		s.AddTransient<HistoryPage>();
+		s.AddTransient<StatsPage>();
 		s.AddTransient<EditFastPage>();
 		s.AddTransient<StagesPage>();
 
@@ -68,6 +66,9 @@ public static class MauiProgram
 		builder.Logging.AddDebug();
 #endif
 
-		return builder.Build();
+		var app = builder.Build();
+		// Nastaví jazyk (podle telefonu nebo volby uživatele) dřív, než se vytvoří první stránka.
+		app.Services.GetRequiredService<ILocalizationService>();
+		return app;
 	}
 }

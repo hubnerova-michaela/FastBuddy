@@ -31,6 +31,17 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<!-- UI texty: AppResources.Key (angličtina = výchozí, *.cs.resx = čeština), třída se generuje při buildu. -->
+		<EmbeddedResource Update="Resources\Localization\AppResources.resx">
+			<StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+			<StronglyTypedNamespace>FastBuddy.App.Resources.Localization</StronglyTypedNamespace>
+			<StronglyTypedClassName>AppResources</StronglyTypedClassName>
+			<StronglyTypedFileName>$(IntermediateOutputPath)AppResources.Designer.cs</StronglyTypedFileName>
+			<PublicClass>true</PublicClass>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:FastBuddy.App.Resources.Localization"
              xmlns:vm="clr-namespace:FastBuddy.App.ViewModels"
              x:Class="FastBuddy.App.Views.StatsPage"
              x:DataType="vm:StatsViewModel"
              Style="{StaticResource AppPage}"
-             Title="Statistiky">
+             Title="{x:Static res:AppResources.Tab_Stats}">
 
     <ScrollView>
         <VerticalStackLayout Padding="16,12,16,32" Spacing="12">
@@ -13,13 +14,13 @@
             <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                 <Border Style="{StaticResource Card}">
                     <VerticalStackLayout>
-                        <Label Text="🔥 Aktuální série" Style="{StaticResource Caption}" />
+                        <Label Text="{x:Static res:AppResources.Stats_CurrentStreak}" Style="{StaticResource Caption}" />
                         <Label Text="{Binding CurrentStreak}" Style="{StaticResource StatValue}" FontSize="28" />
                     </VerticalStackLayout>
                 </Border>
                 <Border Grid.Column="1" Style="{StaticResource Card}">
                     <VerticalStackLayout>
-                        <Label Text="🏆 Nejdelší série" Style="{StaticResource Caption}" />
+                        <Label Text="{x:Static res:AppResources.Stats_LongestStreak}" Style="{StaticResource Caption}" />
                         <Label Text="{Binding LongestStreak}" Style="{StaticResource StatValue}" FontSize="28" />
                     </VerticalStackLayout>
                 </Border>
@@ -27,7 +28,7 @@
 
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Posledních 7 dní (hodiny)" Style="{StaticResource Caption}" />
+                    <Label Text="{x:Static res:AppResources.Stats_Last7Days}" Style="{StaticResource Caption}" />
                     <FlexLayout BindableLayout.ItemsSource="{Binding LastWeek}" HeightRequest="170"
                                 JustifyContent="SpaceBetween" AlignItems="End">
                         <BindableLayout.ItemTemplate>
@@ -53,32 +54,32 @@
             <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
                 <Border Style="{StaticResource Card}">
                     <VerticalStackLayout>
-                        <Label Text="Průměrná délka" Style="{StaticResource Caption}" />
+                        <Label Text="{x:Static res:AppResources.Stats_Average}" Style="{StaticResource Caption}" />
                         <Label Text="{Binding AverageDuration}" Style="{StaticResource StatValue}" />
                     </VerticalStackLayout>
                 </Border>
                 <Border Grid.Column="1" Style="{StaticResource Card}">
                     <VerticalStackLayout>
-                        <Label Text="Nejdelší půst" Style="{StaticResource Caption}" />
+                        <Label Text="{x:Static res:AppResources.Stats_LongestFast}" Style="{StaticResource Caption}" />
                         <Label Text="{Binding LongestFast}" Style="{StaticResource StatValue}" />
                     </VerticalStackLayout>
                 </Border>
                 <Border Grid.Row="1" Style="{StaticResource Card}">
                     <VerticalStackLayout>
-                        <Label Text="Úspěšnost" Style="{StaticResource Caption}" />
+                        <Label Text="{x:Static res:AppResources.Stats_SuccessRate}" Style="{StaticResource Caption}" />
                         <Label Text="{Binding SuccessRate}" Style="{StaticResource StatValue}" />
                     </VerticalStackLayout>
                 </Border>
                 <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}">
                     <VerticalStackLayout>
-                        <Label Text="Celkem" Style="{StaticResource Caption}" />
+                        <Label Text="{x:Static res:AppResources.Stats_Total}" Style="{StaticResource Caption}" />
                         <Label Text="{Binding TotalTime}" Style="{StaticResource StatValue}" />
                         <Label Text="{Binding TotalFasts}" Style="{StaticResource Caption}" />
                     </VerticalStackLayout>
                 </Border>
             </Grid>
 
-            <Label Text="Série = po sobě jdoucí dny se splněným půstem." Style="{StaticResource Caption}"
+            <Label Text="{x:Static res:AppResources.Stats_StreakExplanation}" Style="{StaticResource Caption}"
                    HorizontalOptions="Center" HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
     </ScrollView>

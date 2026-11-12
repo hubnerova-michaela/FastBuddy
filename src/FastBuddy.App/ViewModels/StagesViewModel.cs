@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using FastBuddy.App.Helpers;
+using FastBuddy.App.Resources.Localization;
+using FastBuddy.App.Services;
 using FastBuddy.Core.Abstractions;
 using FastBuddy.Core.Models;
 using FastBuddy.Core.Services;
@@ -37,11 +39,19 @@ public sealed partial class StagesViewModel : ObservableObject
 	private IDispatcherTimer? _timer;
 	private Fast? _active;
 
-	public StagesViewModel(FastService fasts, IClock clock)
+	public StagesViewModel(FastService fasts, IClock clock, ILocalizationService localization)
 	{
 		_fasts = fasts;
 		_clock = clock;
 		Stages = new ObservableCollection<StageItem>(FastStages.All.Select(s => new StageItem(s)));
+		localization.LanguageChanged += (_, _) =>
+		{
+			// Texty fází se čtou z resources – nové položky = nové texty.
+			Stages.Clear();
+			foreach (var s in FastStages.All) Stages.Add(new StageItem(s));
+			OnPropertyChanged(nameof(SafetyNote));
+			Update();
+		};
 	}
 
 	public ObservableCollection<StageItem> Stages { get; }
@@ -76,8 +86,8 @@ public sealed partial class StagesViewModel : ObservableObject
 		if (_active is null)
 		{
 			CurrentIndex = -1;
-			HeaderText = "Fáze půstu";
-			SubheaderText = "Zatím neběží žádný půst. Až začneš, uvidíš tady, ve které fázi právě jsi.";
+			HeaderText = AppResources.Stages_Title;
+			SubheaderText = AppResources.Stages_NoFast;
 			foreach (var item in Stages)
 			{
 				item.State = StageState.None;
@@ -90,8 +100,8 @@ public sealed partial class StagesViewModel : ObservableObject
 		var elapsed = _active.Elapsed(_clock.UtcNow);
 		var current = FastStages.Current(elapsed);
 		CurrentIndex = current.Index;
-		HeaderText = $"Postíš se {Format.Duration(elapsed)}";
-		SubheaderText = $"Právě jsi ve fázi {current.Emoji} {current.Name}.";
+		HeaderText = string.Format(AppResources.Stages_Fasting, Format.Duration(elapsed));
+		SubheaderText = string.Format(AppResources.Stages_CurrentlyIn, $"{current.Emoji} {current.Name}");
 
 		foreach (var item in Stages)
 		{
@@ -99,7 +109,7 @@ public sealed partial class StagesViewModel : ObservableObject
 			if (s.Index < current.Index)
 			{
 				item.State = StageState.Done;
-				item.StatusText = "Za tebou ✓";
+				item.StatusText = AppResources.Stages_Done;
 				item.Progress = 1;
 			}
 			else if (s.Index == current.Index)
@@ -107,14 +117,14 @@ public sealed partial class StagesViewModel : ObservableObject
 				item.State = StageState.Current;
 				item.Progress = s.ProgressAt(elapsed);
 				item.StatusText = s.End is { } end
-					? $"Právě teď · do další fáze {Format.Duration(end - elapsed)}"
-					: "Právě teď";
+					? string.Format(AppResources.Stages_NowWithNext, Format.Duration(end - elapsed))
+					: AppResources.Stages_Now;
 			}
 			else
 			{
 				item.State = StageState.Upcoming;
 				item.Progress = 0;
-				item.StatusText = $"Za {Format.Duration(s.Start - elapsed)}";
+				item.StatusText = string.Format(AppResources.Stages_In, Format.Duration(s.Start - elapsed));
 			}
 		}
 	}
