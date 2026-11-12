@@ -39,7 +39,7 @@
                                TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
                                IsVisible="{Binding StatusText, Converter={StaticResource HasText}}" />
                         <ProgressBar Grid.Row="2" Grid.ColumnSpan="2" Progress="{Binding Progress}" IsVisible="{Binding IsCurrent}"
-                                     ProgressColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                     ProgressColor="{AppThemeBinding Light={StaticResource AccentLight}, Dark={StaticResource AccentDark}}" />
                         <Label Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding Description}" FontSize="15" />
                         <Border Grid.Row="4" Grid.ColumnSpan="2" Style="{StaticResource SoftBox}">
                             <Label FontSize="14">

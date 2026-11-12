@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <!--
-    Barevná identita aplikace = sémantické tokeny, každý ve variantě Light a Dark.
+    Barevná identita „Půlnoc a korál“ (indigo + korálová) = sémantické tokeny, každý ve variantě Light a Dark.
     Používají se přes {AppThemeBinding Light={StaticResource XxxLight}, Dark={StaticResource XxxDark}}
     hlavně ve Styles.xaml a App.xaml. Změna palety = změna hodnot jen v tomto souboru.
     (Android: barva systémové lišty je ještě v Platforms/Android/Resources/values/colors.xml.)
@@ -10,42 +10,42 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
     <!-- Pozadí stránky -->
-    <Color x:Key="BackgroundLight">#F4F7F6</Color>
-    <Color x:Key="BackgroundDark">#111715</Color>
+    <Color x:Key="BackgroundLight">#F4F6FC</Color>
+    <Color x:Key="BackgroundDark">#0E1222</Color>
 
     <!-- Karty, lišty -->
     <Color x:Key="SurfaceLight">#FFFFFF</Color>
-    <Color x:Key="SurfaceDark">#1E2624</Color>
+    <Color x:Key="SurfaceDark">#1A2036</Color>
 
     <!-- Jemně tónované plochy: vybraný plán, tip, vedlejší tlačítko -->
-    <Color x:Key="SurfaceSoftLight">#D7EFE8</Color>
-    <Color x:Key="SurfaceSoftDark">#0F4A3C</Color>
+    <Color x:Key="SurfaceSoftLight">#E3E7FB</Color>
+    <Color x:Key="SurfaceSoftDark">#262E52</Color>
 
     <!-- Text -->
-    <Color x:Key="TextPrimaryLight">#1F1F1F</Color>
-    <Color x:Key="TextPrimaryDark">#F2F2F2</Color>
-    <Color x:Key="TextSecondaryLight">#6E6E6E</Color>
-    <Color x:Key="TextSecondaryDark">#ACACAC</Color>
+    <Color x:Key="TextPrimaryLight">#151B33</Color>
+    <Color x:Key="TextPrimaryDark">#E9ECFA</Color>
+    <Color x:Key="TextSecondaryLight">#6B7393</Color>
+    <Color x:Key="TextSecondaryDark">#9AA2C4</Color>
 
     <!-- Hlavní barva (tlačítka, kruh, zvýraznění) a text na ní -->
-    <Color x:Key="PrimaryLight">#1F6F5C</Color>
-    <Color x:Key="PrimaryDark">#6FD3B8</Color>
+    <Color x:Key="PrimaryLight">#3D4FC4</Color>
+    <Color x:Key="PrimaryDark">#8C9BFF</Color>
     <Color x:Key="OnPrimaryLight">#FFFFFF</Color>
-    <Color x:Key="OnPrimaryDark">#0F2A24</Color>
+    <Color x:Key="OnPrimaryDark">#10142A</Color>
 
     <!-- Doplňková barva (překročený cíl, fáze půstu) -->
-    <Color x:Key="AccentLight">#F2A541</Color>
-    <Color x:Key="AccentDark">#F2A541</Color>
+    <Color x:Key="AccentLight">#FF7A59</Color>
+    <Color x:Key="AccentDark">#FF9478</Color>
 
     <!-- Prázdná část kruhu, progress barů a sloupců grafu -->
-    <Color x:Key="TrackLight">#E1E1E1</Color>
-    <Color x:Key="TrackDark">#404040</Color>
+    <Color x:Key="TrackLight">#E1E5F5</Color>
+    <Color x:Key="TrackDark">#2A3150</Color>
 
     <!-- Tenké linky a okraje -->
-    <Color x:Key="DividerLight">#E1E1E1</Color>
-    <Color x:Key="DividerDark">#333333</Color>
+    <Color x:Key="DividerLight">#E1E5F5</Color>
+    <Color x:Key="DividerDark">#2A3150</Color>
 
     <!-- Mazání / chyby -->
-    <Color x:Key="DangerLight">#C62828</Color>
-    <Color x:Key="DangerDark">#EF5350</Color>
+    <Color x:Key="DangerLight">#D93636</Color>
+    <Color x:Key="DangerDark">#FF6B6B</Color>
 </ResourceDictionary>
