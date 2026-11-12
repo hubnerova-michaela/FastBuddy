@@ -32,6 +32,10 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
+      # global.json připíná verzi MAUI workloadů (kvůli Xcode); .NET ji pak vyžaduje
+      # u každého projektu. Testy workloady nepotřebují, takže připnutí tady odebereme.
+      - name: Drop workload pin (not needed for tests)
+        run: jq 'del(.sdk.workloadVersion)' global.json > global.tmp && mv global.tmp global.json
       - name: Test (Core + Data)
         run: dotnet test tests/FastBuddy.Tests --logger "console;verbosity=normal"
 
