@@ -107,8 +107,14 @@ public sealed class FastNotifications : IFastNotifications
 		Schedule = new NotificationRequestSchedule
 		{
 			NotifyTime = n.At.LocalDateTime,
-			// Pár minut zpoždění nevadí a nepotřebujeme oprávnění k „přesným alarmům“.
-			Android = new AndroidScheduleOptions { ScheduleMode = AndroidScheduleMode.InexactAllowWhileIdle },
+			Android = new AndroidScheduleOptions
+			{
+				// Přesně, pokud systém dovolí (SCHEDULE_EXACT_ALARM), jinak nepřesně – Android pak
+				// doručí s oknem až ~1 h. Plugin by notifikaci zpožděnou o víc než AllowedDelay
+				// (výchozí 1 min) tiše zahodil, proto toleranci zvyšujeme.
+				ScheduleMode = AndroidScheduleMode.Default,
+				AllowedDelay = TimeSpan.FromHours(2),
+			},
 		},
 		Apple = new AppleOptions { PresentAsBanner = true },
 		Android = new AndroidOptions { IconSmallName = new AndroidIcon("tab_timer") },

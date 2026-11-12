@@ -7,4 +7,6 @@
 	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 	<uses-permission android:name="android.permission.WAKE_LOCK" />
+	<!-- Přesný čas notifikací tam, kde to systém/uživatel povolí; jinak nepřesně (ne-povinné). -->
+	<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 </manifest>
