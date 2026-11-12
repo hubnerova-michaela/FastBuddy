@@ -53,6 +53,19 @@ Výstupy buildu (`bin/`, `obj/`) jsou v `~/Library/Caches/FastBuddy/`, ne v repo
 `~/Documents` se synchronizuje s iCloudem a ten přidává souborům atributy, kvůli kterým
 `codesign` odmítne podepsat iOS aplikaci. Nastavení je v `Directory.Build.props`.
 
+## Lokalizace (čeština / angličtina)
+
+- Texty jsou v `.resx`: `src/FastBuddy.App/Resources/Localization/AppResources.resx` (UI) a
+  `src/FastBuddy.Core/Resources/CoreStrings.resx` (fáze půstu, chybové hlášky).
+  Soubor bez přípony jazyka = **angličtina** (výchozí pro všechny ostatní jazyky), `*.cs.resx` = **čeština**.
+- Typovaná třída (`AppResources.Klic`, `CoreStrings.Klic`) se generuje při buildu, překlep v klíči je chyba kompilace.
+  V XAML: `Text="{x:Static res:AppResources.Klic}"`, v C#: `AppResources.Klic` / `string.Format(AppResources.Klic, …)`.
+- **Nový text:** přidej klíč do obou souborů (v Rideru: pravý klik na `.resx` → *Open in Localization Manager*).
+  Test `Resx_files_have_matching_czech_translations` ohlídá chybějící překlad i nesedící `{0}`.
+- Jazyk: výchozí podle telefonu (cs/sk → čeština, jinak angličtina), lze přepnout v *Nastavení*;
+  volba se ukládá do `Preferences`. Po změně se znovu vytvoří Shell (stránky jsou proto transient).
+- Data a tvary slov (1 den / 2 dny / 5 dní) jsou také v resources (`Format_*`, `Plural_*`).
+
 ## Připraveno pro Supabase (offline-first)
 
 Co už je hotové:

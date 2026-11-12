@@ -115,6 +115,21 @@
   <data name="Plural_Fasts_One" xml:space="preserve">
     <value>{0} fast</value>
   </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_LanguageHint" xml:space="preserve">
+    <value>The app follows your phone's language unless you pick one here.</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Phone language ({0})</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
   <data name="Stages_CurrentlyIn" xml:space="preserve">
     <value>Current stage: {0}</value>
   </data>
@@ -171,6 +186,9 @@
   </data>
   <data name="Tab_History" xml:space="preserve">
     <value>History</value>
+  </data>
+  <data name="Tab_Settings" xml:space="preserve">
+    <value>Settings</value>
   </data>
   <data name="Tab_Stats" xml:space="preserve">
     <value>Statistics</value>

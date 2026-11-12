@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:FastBuddy.App.Resources.Localization"
+             xmlns:vm="clr-namespace:FastBuddy.App.ViewModels"
+             x:Class="FastBuddy.App.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Style="{StaticResource AppPage}"
+             Title="{x:Static res:AppResources.Tab_Settings}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,16,16,32" Spacing="8">
+
+            <Label Text="{x:Static res:AppResources.Settings_Language}" Style="{StaticResource Caption}" Margin="4,0" />
+            <Border Style="{StaticResource Card}" Padding="0">
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Languages}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:LanguageOption">
+                            <Grid ColumnDefinitions="*,Auto" Padding="16,14" AutomationId="{Binding Language, StringFormat='Lang_{0}'}">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectLanguageCommand, Source={RelativeSource AncestorType={x:Type vm:SettingsViewModel}}, x:DataType=vm:SettingsViewModel}"
+                                                          CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+                                <Label Text="{Binding Label}" FontSize="17" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="✓" FontSize="20" FontFamily="OpenSansSemibold" IsVisible="{Binding IsSelected}"
+                                       TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="{x:Static res:AppResources.Settings_LanguageHint}" Style="{StaticResource Caption}" Margin="4,0,4,16" />
+
+            <Label Text="{x:Static res:AppResources.Settings_About}" Style="{StaticResource Caption}" Margin="4,0" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="FastBuddy" FontSize="17" FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding VersionText}" Style="{StaticResource Caption}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

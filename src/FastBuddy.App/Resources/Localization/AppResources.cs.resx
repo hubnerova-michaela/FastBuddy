@@ -115,6 +115,21 @@
   <data name="Plural_Fasts_One" xml:space="preserve">
     <value>{0} půst</value>
   </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>O aplikaci</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Settings_LanguageHint" xml:space="preserve">
+    <value>Aplikace se řídí jazykem telefonu, pokud tady nevybereš jiný.</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Podle telefonu ({0})</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Verze {0}</value>
+  </data>
   <data name="Stages_CurrentlyIn" xml:space="preserve">
     <value>Právě jsi ve fázi {0}.</value>
   </data>
@@ -171,6 +186,9 @@
   </data>
   <data name="Tab_History" xml:space="preserve">
     <value>Historie</value>
+  </data>
+  <data name="Tab_Settings" xml:space="preserve">
+    <value>Nastavení</value>
   </data>
   <data name="Tab_Stats" xml:space="preserve">
     <value>Statistiky</value>

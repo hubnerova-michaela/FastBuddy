@@ -54,6 +54,7 @@ public static class MauiProgram
 		s.AddSingleton<StatsViewModel>();
 		s.AddTransient<EditFastViewModel>();
 		s.AddSingleton<StagesViewModel>();
+		s.AddSingleton<SettingsViewModel>();
 
 		// Stránky jsou transient: po změně jazyka se Shell vytvoří znovu a stránky s novými texty.
 		s.AddTransient<TimerPage>();
@@ -61,6 +62,7 @@ public static class MauiProgram
 		s.AddTransient<StatsPage>();
 		s.AddTransient<EditFastPage>();
 		s.AddTransient<StagesPage>();
+		s.AddTransient<SettingsPage>();
 
 #if DEBUG
 		builder.Logging.AddDebug();
