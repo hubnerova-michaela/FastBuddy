@@ -4,6 +4,8 @@
 		<!-- iOS se dá sestavit jen na macOS; na Linuxu (CI) jen Android. -->
 		<TargetFrameworks>net10.0-android</TargetFrameworks>
 		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-ios</TargetFrameworks>
+		<!-- Volitelně jen jedna platforma (CI): dotnet build -p:FastBuddyTargetFramework=net10.0-ios -->
+		<TargetFrameworks Condition="'$(FastBuddyTargetFramework)' != ''">$(FastBuddyTargetFramework)</TargetFrameworks>
 
 		<OutputType>Exe</OutputType>
 		<RootNamespace>FastBuddy.App</RootNamespace>
