@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FastBuddy.App.ViewModels"
+             x:Class="FastBuddy.App.Views.StagesPage"
+             x:DataType="vm:StagesViewModel"
+             Style="{StaticResource AppPage}"
+             Title="Fáze půstu">
+
+    <CollectionView x:Name="StageList" ItemsSource="{Binding Stages}" SelectionMode="None" Margin="16,0">
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="4,16,4,12" Spacing="4">
+                <Label Text="{Binding HeaderText}" Style="{StaticResource Title}" />
+                <Label Text="{Binding SubheaderText}" Style="{StaticResource Caption}" FontSize="15" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+        </CollectionView.ItemsLayout>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="vm:StageItem">
+                <Border Style="{StaticResource Card}" Opacity="{Binding CardOpacity}" StrokeThickness="0">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsCurrent}" Value="True">
+                            <Setter Property="StrokeThickness" Value="2" />
+                            <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="6">
+                        <Label Grid.RowSpan="2" Text="{Binding Emoji}" FontSize="34" VerticalOptions="Start" />
+                        <Grid Grid.Column="1" ColumnDefinitions="*,Auto">
+                            <Label Text="{Binding Name}" FontSize="19" FontFamily="OpenSansSemibold" />
+                            <Label Grid.Column="1" Text="{Binding RangeText}" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                        </Grid>
+                        <Label Grid.Column="1" Grid.Row="1" Text="{Binding StatusText}" FontSize="14"
+                               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                               IsVisible="{Binding StatusText, Converter={StaticResource HasText}}" />
+                        <ProgressBar Grid.Row="2" Grid.ColumnSpan="2" Progress="{Binding Progress}" IsVisible="{Binding IsCurrent}"
+                                     ProgressColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        <Label Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding Description}" FontSize="15" />
+                        <Border Grid.Row="4" Grid.ColumnSpan="2" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,10"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Tertiary}}">
+                            <Label FontSize="14">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="💡 Tip: " FontFamily="OpenSansSemibold" />
+                                        <Span Text="{Binding Tip}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </Border>
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+        <CollectionView.Footer>
+            <VerticalStackLayout Padding="4,16,4,32" Spacing="6">
+                <Label Text="⚠️ Bezpečnost" FontFamily="OpenSansSemibold" FontSize="16" />
+                <Label Text="{Binding SafetyNote}" Style="{StaticResource Caption}" FontSize="14" />
+            </VerticalStackLayout>
+        </CollectionView.Footer>
+    </CollectionView>
+</ContentPage>

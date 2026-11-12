@@ -46,6 +46,12 @@ public sealed partial class TimerViewModel : ObservableObject
 	[ObservableProperty] public partial string ActivePlanName { get; set; } = "";
 	[ObservableProperty] public partial string StreakText { get; set; } = "";
 
+	// ---------- aktuální fáze půstu ----------
+	[ObservableProperty] public partial string StageEmoji { get; set; } = "";
+	[ObservableProperty] public partial string StageName { get; set; } = "";
+	[ObservableProperty] public partial string StageHint { get; set; } = "";
+	[ObservableProperty] public partial double StageProgress { get; set; }
+
 	// ---------- stav: nastavení nového půstu ----------
 	public ObservableCollection<PlanOption> Plans { get; }
 
@@ -122,6 +128,14 @@ public sealed partial class TimerViewModel : ObservableObject
 		ActivePlanName = f.Plan.Name;
 		StartedText = Format.LocalDateTime(f.StartedAt);
 		GoalText = Format.LocalDateTime(f.StartedAt + f.Target);
+
+		var stage = FastStages.Current(elapsed);
+		StageEmoji = stage.Emoji;
+		StageName = stage.Name;
+		StageProgress = stage.ProgressAt(elapsed);
+		StageHint = FastStages.Next(stage) is { } next
+			? $"Další: {next.Name} za {Format.Duration(next.Start - elapsed)}"
+			: "Nejdelší fáze, poslouchej své tělo";
 	}
 
 	// ---------- příkazy ----------
@@ -172,4 +186,7 @@ public sealed partial class TimerViewModel : ObservableObject
 
 	[RelayCommand]
 	private Task EditAsync() => ActiveFast is { } f ? _nav.GoToEditAsync(f.Id) : Task.CompletedTask;
+
+	[RelayCommand]
+	private Task OpenStagesAsync() => _nav.GoToStagesAsync();
 }

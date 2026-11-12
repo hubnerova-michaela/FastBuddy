@@ -56,11 +56,13 @@ public static class MauiProgram
 		s.AddSingleton<HistoryViewModel>();
 		s.AddSingleton<StatsViewModel>();
 		s.AddTransient<EditFastViewModel>();
+		s.AddSingleton<StagesViewModel>();
 
 		s.AddSingleton<TimerPage>();
 		s.AddSingleton<HistoryPage>();
 		s.AddSingleton<StatsPage>();
 		s.AddTransient<EditFastPage>();
+		s.AddTransient<StagesPage>();
 
 #if DEBUG
 		builder.Logging.AddDebug();
