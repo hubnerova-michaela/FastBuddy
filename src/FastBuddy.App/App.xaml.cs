@@ -9,12 +9,14 @@ public partial class App : Application
 {
 	private readonly IFastNotifications _notifications;
 	private readonly IAccountService _account;
+	private readonly ISyncService _sync;
 
 	public App(ILocalizationService localization, IThemeService theme, IFastNotifications notifications,
 		IAccountService account, FastService fasts, ISyncService sync)
 	{
 		_notifications = notifications;
 		_account = account;
+		_sync = sync;
 		// Po přihlášení/odhlášení: obnovit obrazovky, synchronizovat a přeplánovat notifikace.
 		account.SignedInChanged += (_, _) =>
 		{
@@ -37,11 +39,23 @@ public partial class App : Application
 
 	protected override Window CreateWindow(IActivationState? activationState) => new(new AppShell());
 
-	// Při startu a návratu do popředí naplánujeme notifikace znovu (posune se třeba okno připomínek).
+	// Při startu a návratu do popředí synchronizujeme a znovu naplánujeme notifikace
+	// (posune se třeba okno připomínek).
 	protected override void OnStart()
 	{
-		_ = _account.InitializeAsync(); // obnoví přihlášení na pozadí
+		_ = StartAsync();
 		_ = _notifications.RescheduleAsync();
 	}
-	protected override void OnResume() => _ = _notifications.RescheduleAsync();
+
+	private async Task StartAsync()
+	{
+		await _account.InitializeAsync(); // obnoví přihlášení na pozadí
+		_sync.RequestSync();
+	}
+
+	protected override void OnResume()
+	{
+		_sync.RequestSync();
+		_ = _notifications.RescheduleAsync();
+	}
 }

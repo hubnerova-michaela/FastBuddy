@@ -1,5 +1,6 @@
 using FastBuddy.App.Services;
 using FastBuddy.App.Services.Account;
+using FastBuddy.App.Services.Sync;
 using FastBuddy.App.ViewModels;
 using FastBuddy.App.Views;
 using FastBuddy.Core.Abstractions;
@@ -51,8 +52,11 @@ public static class MauiProgram
 		// Doména pracuje s účtem, pokud je přihlášen, jinak s lokálním id zařízení.
 		s.AddSingleton<ICurrentUser, AppUser>();
 
-		// --- synchronizace: zatím vypnutá; později SupabaseSyncService + SupabaseAuth + FriendsService ---
-		s.AddSingleton<ISyncService, NoOpSyncService>();
+		// --- synchronizace se Supabase (offline-first: SQLite zůstává zdrojem pravdy) ---
+		s.AddSingleton<IKeyValueStore>(sp => sp.GetRequiredService<AppDatabase>());
+		s.AddSingleton<IRemoteFastStore, SupabaseFastStore>();
+		s.AddSingleton<SyncEngine>();
+		s.AddSingleton<ISyncService, SupabaseSyncService>();
 
 		// --- doména ---
 		s.AddSingleton<FastService>();

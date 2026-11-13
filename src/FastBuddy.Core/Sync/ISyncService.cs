@@ -3,9 +3,8 @@ namespace FastBuddy.Core.Sync;
 public enum SyncStatus { Disabled, Idle, Syncing, Offline, Error }
 
 /// <summary>
-/// Synchronizace lokální DB se serverem. Teď <see cref="NoOpSyncService"/>;
-/// později SupabaseSyncService: push Pending záznamů → pull změn od posledního
-/// checkpointu → realtime odběr stavu kamaráda.
+/// Synchronizace lokální DB se serverem. V aplikaci SupabaseSyncService (spouští
+/// <see cref="SyncEngine"/>), v testech a bez serveru <see cref="NoOpSyncService"/>.
 /// </summary>
 public interface ISyncService
 {

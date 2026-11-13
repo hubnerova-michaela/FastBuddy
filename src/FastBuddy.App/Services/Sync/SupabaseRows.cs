@@ -1,0 +1,65 @@
+using System.Text.Json.Serialization;
+using FastBuddy.Core.Models;
+using Supabase.Postgrest.Attributes;
+using Supabase.Postgrest.Models;
+
+namespace FastBuddy.App.Services.Sync;
+
+/// <summary>Řádek tabulky <c>public.fasts</c> v Supabase.</summary>
+[Table("fasts")]
+public sealed class FastRemoteRow : BaseModel
+{
+	[PrimaryKey("id", true)] public Guid Id { get; set; }
+	[Column("owner_id")] public Guid OwnerId { get; set; }
+	[Column("plan_type")] public int PlanType { get; set; }
+	[Column("target_minutes")] public int TargetMinutes { get; set; }
+	[Column("started_at")] public DateTimeOffset StartedAt { get; set; }
+	[Column("ended_at", JsonIgnoreCondition.Never)] public DateTimeOffset? EndedAt { get; set; }
+	[Column("note", JsonIgnoreCondition.Never)] public string? Note { get; set; }
+	[Column("created_at")] public DateTimeOffset CreatedAt { get; set; }
+	[Column("updated_at")] public DateTimeOffset UpdatedAt { get; set; }
+	[Column("is_deleted")] public bool IsDeleted { get; set; }
+	// Nastavuje server (trigger) – klient ho nikdy neposílá.
+	[Column("server_updated_at", JsonIgnoreCondition.Never, true, true)] public DateTimeOffset ServerUpdatedAt { get; set; }
+
+	public static FastRemoteRow From(Fast f) => new()
+	{
+		Id = f.Id,
+		OwnerId = Guid.Parse(f.OwnerId),
+		PlanType = (int)f.PlanType,
+		TargetMinutes = f.TargetMinutes,
+		StartedAt = f.StartedAt.ToUniversalTime(),
+		EndedAt = f.EndedAt?.ToUniversalTime(),
+		Note = f.Note,
+		CreatedAt = f.CreatedAt.ToUniversalTime(),
+		UpdatedAt = f.UpdatedAt.ToUniversalTime(),
+		IsDeleted = f.IsDeleted,
+	};
+
+	public Fast ToFast() => new()
+	{
+		Id = Id,
+		OwnerId = OwnerId.ToString(),
+		PlanType = (FastPlanType)PlanType,
+		TargetMinutes = TargetMinutes,
+		StartedAt = StartedAt.ToUniversalTime(),
+		EndedAt = EndedAt?.ToUniversalTime(),
+		Note = Note,
+		CreatedAt = CreatedAt.ToUniversalTime(),
+		UpdatedAt = UpdatedAt.ToUniversalTime(),
+		IsDeleted = IsDeleted,
+		SyncState = SyncState.Synced,
+	};
+}
+
+/// <summary>Řádek tabulky <c>public.statuses</c> – co o mně vidí přátelé.</summary>
+[Table("statuses")]
+public sealed class StatusRemoteRow : BaseModel
+{
+	[PrimaryKey("user_id", true)] public Guid UserId { get; set; }
+	[Column("is_fasting")] public bool IsFasting { get; set; }
+	[Column("fast_started_at", JsonIgnoreCondition.Never)] public DateTimeOffset? FastStartedAt { get; set; }
+	[Column("target_minutes", JsonIgnoreCondition.Never)] public int? TargetMinutes { get; set; }
+	[Column("current_streak")] public int CurrentStreak { get; set; }
+	[Column("updated_at")] public DateTimeOffset UpdatedAt { get; set; }
+}
