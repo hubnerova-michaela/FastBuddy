@@ -71,6 +71,15 @@ public sealed class SqliteFastRepository(AppDatabase database) : IFastRepository
             (int)SyncState.Synced, id, updatedAt.UtcTicks);
     }
 
+    public async Task<int> AdoptAsync(string fromOwnerId, string toOwnerId)
+    {
+        if (fromOwnerId == toOwnerId) return 0;
+        var db = await database.GetAsync();
+        return await db.ExecuteAsync(
+            "UPDATE fasts SET OwnerId = ?, SyncState = ? WHERE OwnerId = ?",
+            toOwnerId, (int)SyncState.Pending, fromOwnerId);
+    }
+
     public async Task<bool> UpsertFromRemoteAsync(Fast remote)
     {
         var db = await database.GetAsync();

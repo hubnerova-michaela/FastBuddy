@@ -22,4 +22,10 @@ public interface IFastRepository
     Task MarkSyncedAsync(Guid id, DateTimeOffset updatedAt);
     /// <summary>Zapíše vzdálenou verzi, pokud je novější (last-write-wins podle UpdatedAt).</summary>
     Task<bool> UpsertFromRemoteAsync(Fast remote);
+
+    /// <summary>
+    /// Převede záznamy jednoho vlastníka na jiného a označí je k nahrání
+    /// (lokální uživatel → účet po přihlášení a zpět po odhlášení). Vrací počet záznamů.
+    /// </summary>
+    Task<int> AdoptAsync(string fromOwnerId, string toOwnerId);
 }

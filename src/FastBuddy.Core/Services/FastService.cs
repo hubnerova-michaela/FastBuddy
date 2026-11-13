@@ -125,6 +125,12 @@ public sealed class FastService(IFastRepository repo, IClock clock, ICurrentUser
 
     private static string? Normalize(string? note) => string.IsNullOrWhiteSpace(note) ? null : note.Trim();
 
+    /// <summary>
+    /// Data se změnila mimo tuto službu (stažení ze serveru) – obnoví UI,
+    /// ale nevyvolá další synchronizaci.
+    /// </summary>
+    public void NotifyChangedExternally() => Changed?.Invoke(this, EventArgs.Empty);
+
     private void OnChanged()
     {
         Changed?.Invoke(this, EventArgs.Empty);

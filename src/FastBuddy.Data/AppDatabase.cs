@@ -1,3 +1,4 @@
+using FastBuddy.Core.Sync;
 using SQLite;
 
 namespace FastBuddy.Data;
@@ -6,7 +7,7 @@ namespace FastBuddy.Data;
 /// Sdílené připojení k SQLite. Inicializace (vytvoření tabulek + migrace) proběhne
 /// líně při prvním použití a jen jednou.
 /// </summary>
-public sealed class AppDatabase : IAsyncDisposable
+public sealed class AppDatabase : IAsyncDisposable, IKeyValueStore
 {
     public const int SchemaVersion = 1;
 
@@ -49,6 +50,9 @@ public sealed class AppDatabase : IAsyncDisposable
         var db = await GetAsync().ConfigureAwait(false);
         await db.InsertOrReplaceAsync(new MetaRow { Key = key, Value = value }).ConfigureAwait(false);
     }
+
+    Task<string?> IKeyValueStore.GetAsync(string key) => GetMetaAsync(key);
+    Task IKeyValueStore.SetAsync(string key, string? value) => SetMetaAsync(key, value);
 
     public ValueTask DisposeAsync() => new(_db.CloseAsync());
 }
