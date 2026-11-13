@@ -11,6 +11,8 @@ public class FriendsTests
     [InlineData(" AB3 K7X ", "AB3K7X")]
     [InlineData("ab3-k7x", "AB3K7X")]
     [InlineData(null, "")]
+    [InlineData("qýíkař", "Q79KA5")]   // číslice z české klávesnice bez Shiftu
+    [InlineData("ĚŠČŘŽÝÁÍÉ", "234567890")]
     public void Normalize_cleans_input(string? input, string expected) =>
         Assert.Equal(expected, InviteCode.Normalize(input));
 

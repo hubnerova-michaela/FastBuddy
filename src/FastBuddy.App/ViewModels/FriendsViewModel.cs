@@ -70,7 +70,6 @@ public sealed partial class FriendsViewModel : ObservableObject
 	private readonly ISyncService _sync;
 	private IDispatcherTimer? _ticker;
 	private bool _visible;
-	private bool _dirty = true;
 
 	public FriendsViewModel(IFriendsService friends, IAccountService account, IClock clock,
 		INavigationService nav, IDialogService dialogs, ISyncService sync)
@@ -86,8 +85,7 @@ public sealed partial class FriendsViewModel : ObservableObject
 		// Živá změna (přítel začal/ukončil půst, nový přítel) → obnovit, pokud se na obrazovku zrovna díváš.
 		_friends.Changed += (_, _) => MainThread.BeginInvokeOnMainThread(() =>
 		{
-			_dirty = true;
-			if (_visible) _ = LoadAsync();
+			if (_visible) _ = LoadAsync(); // jinak se načte při příštím zobrazení
 		});
 		_friends.CheerReceived += (_, cheer) => MainThread.BeginInvokeOnMainThread(() =>
 		{
@@ -124,7 +122,8 @@ public sealed partial class FriendsViewModel : ObservableObject
 		if (!IsSignedIn) return;
 		_ = _friends.StartLiveAsync();
 		StartTicker();
-		if (_dirty) await LoadAsync();
+		// Vždy znovu načíst: odebrání přítele ani nové přátelství živě nepřijde (jen změny stavu).
+		await LoadAsync();
 	}
 
 	public void OnDisappearing()
@@ -146,6 +145,8 @@ public sealed partial class FriendsViewModel : ObservableObject
 		try
 		{
 			var list = await _friends.GetFriendsAsync();
+			// Někdo přijal můj kód → kód je spotřebovaný, nebudeme ho dál ukazovat.
+			if (IsLoaded && list.Count > Friends.Count) InviteCode = null;
 			var now = _clock.UtcNow;
 			Friends.Clear();
 			foreach (var f in list) Friends.Add(new FriendItem(f, now));
@@ -155,7 +156,6 @@ public sealed partial class FriendsViewModel : ObservableObject
 			foreach (var c in cheers) Cheers.Add(CheerItem.From(c));
 			HasCheers = Cheers.Count > 0;
 			if (string.IsNullOrEmpty(MyName)) MyName = await _friends.GetMyNameAsync();
-			_dirty = false;
 			Error = null;
 		}
 		catch (FriendsException ex) { Error = Text(ex); }
@@ -265,7 +265,6 @@ public sealed partial class FriendsViewModel : ObservableObject
 		MyName = "";
 		InviteCode = null;
 		Message = Error = null;
-		_dirty = true;
 		if (_visible && IsSignedIn) _ = OnAppearingAsync();
 	}
 

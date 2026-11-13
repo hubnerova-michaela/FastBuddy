@@ -47,9 +47,20 @@ public static class InviteCode
     public const int Length = 6;
     public const string Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
-    /// <summary>Velká písmena, bez mezer a pomlček („ab3 k-7x“ → „AB3K7X“).</summary>
+    // Česká klávesnice má v horní řadě místo číslic písmena s diakritikou (+ěščřžýáíé).
+    private const string CzechNumberRow = "ĚŠČŘŽÝÁÍÉ";
+    private const string CzechNumberRowDigits = "234567890";
+
+    /// <summary>
+    /// Velká písmena, bez mezer a pomlček („ab3 k-7x“ → „AB3K7X“); číslice napsané
+    /// na české klávesnici bez Shiftu („ř“ místo „5“) se převedou zpět na číslice.
+    /// </summary>
     public static string Normalize(string? input) =>
-        new((input ?? "").Where(c => !char.IsWhiteSpace(c) && c != '-').Select(char.ToUpperInvariant).ToArray());
+        new((input ?? "")
+            .Where(c => !char.IsWhiteSpace(c) && c != '-')
+            .Select(char.ToUpperInvariant)
+            .Select(c => CzechNumberRow.IndexOf(c) is >= 0 and var i ? CzechNumberRowDigits[i] : c)
+            .ToArray());
 
     public static bool IsValid(string? input)
     {

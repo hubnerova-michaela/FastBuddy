@@ -8,7 +8,7 @@
              Style="{StaticResource AppPage}"
              Title="{x:Static res:AppResources.Tab_Friends}">
 
-    <RefreshView IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}" IsEnabled="{Binding IsSignedIn}">
+    <RefreshView IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
         <ScrollView>
             <VerticalStackLayout Padding="16,12,16,32" Spacing="12">
 
