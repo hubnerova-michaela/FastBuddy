@@ -1,4 +1,5 @@
 using FastBuddy.App.Services;
+using FastBuddy.App.Services.Account;
 using FastBuddy.App.ViewModels;
 using FastBuddy.App.Views;
 using FastBuddy.Core.Abstractions;
@@ -32,11 +33,23 @@ public static class MauiProgram
 		s.AddSingleton<IClock, SystemClock>();
 		// Jednorázové malé čtení z DB při prvním použití. Task.Run = bez SynchronizationContextu UI vlákna,
 		// jinak by blokující čekání na hlavním vlákně způsobilo deadlock.
-		s.AddSingleton<ICurrentUser>(sp =>
+		s.AddSingleton(sp =>
 		{
 			var db = sp.GetRequiredService<AppDatabase>();
 			return Task.Run(() => LocalUser.LoadOrCreateAsync(db)).GetAwaiter().GetResult();
 		});
+
+		// --- účet (Supabase Auth) ---
+		s.AddSingleton<SecureSessionStore>();
+		s.AddSingleton(sp => new Supabase.Client(SupabaseConfig.Url, SupabaseConfig.PublishableKey, new Supabase.SupabaseOptions
+		{
+			AutoRefreshToken = true,
+			AutoConnectRealtime = false,
+			SessionHandler = sp.GetRequiredService<SecureSessionStore>(),
+		}));
+		s.AddSingleton<IAccountService, AccountService>();
+		// Doména pracuje s účtem, pokud je přihlášen, jinak s lokálním id zařízení.
+		s.AddSingleton<ICurrentUser, AppUser>();
 
 		// --- synchronizace: zatím vypnutá; později SupabaseSyncService + SupabaseAuth + FriendsService ---
 		s.AddSingleton<ISyncService, NoOpSyncService>();
@@ -57,6 +70,7 @@ public static class MauiProgram
 		s.AddSingleton<HistoryViewModel>();
 		s.AddSingleton<StatsViewModel>();
 		s.AddTransient<EditFastViewModel>();
+		s.AddTransient<SignInViewModel>();
 		s.AddSingleton<StagesViewModel>();
 		s.AddSingleton<SettingsViewModel>();
 
@@ -65,6 +79,7 @@ public static class MauiProgram
 		s.AddTransient<HistoryPage>();
 		s.AddTransient<StatsPage>();
 		s.AddTransient<EditFastPage>();
+		s.AddTransient<SignInPage>();
 		s.AddTransient<StagesPage>();
 		s.AddTransient<SettingsPage>();
 

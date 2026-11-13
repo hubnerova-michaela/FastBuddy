@@ -10,5 +10,6 @@ public partial class AppShell : Shell
 		InitializeComponent();
 		Routing.RegisterRoute(ShellNavigationService.EditRoute, typeof(EditFastPage));
 		Routing.RegisterRoute(ShellNavigationService.StagesRoute, typeof(StagesPage));
+		Routing.RegisterRoute(ShellNavigationService.SignInRoute, typeof(SignInPage));
 	}
 }

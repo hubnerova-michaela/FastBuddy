@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FastBuddy.App.Resources.Localization;
 using FastBuddy.App.Services;
+using FastBuddy.App.Services.Account;
 using FastBuddy.Core.Localization;
 using FastBuddy.Core.Notifications;
 
@@ -35,13 +36,22 @@ public sealed partial class SettingsViewModel : ObservableObject
 	private readonly ILocalizationService _localization;
 	private readonly IThemeService _theme;
 	private readonly IFastNotifications _notifications;
+	private readonly IAccountService _account;
+	private readonly INavigationService _nav;
+	private readonly IDialogService _dialogs;
 	private bool _loadingNotifications;
 
-	public SettingsViewModel(ILocalizationService localization, IThemeService theme, IFastNotifications notifications)
+	public SettingsViewModel(ILocalizationService localization, IThemeService theme, IFastNotifications notifications,
+		IAccountService account, INavigationService nav, IDialogService dialogs)
 	{
 		_localization = localization;
 		_theme = theme;
 		_notifications = notifications;
+		_account = account;
+		_nav = nav;
+		_dialogs = dialogs;
+		_account.SignedInChanged += (_, _) => MainThread.BeginInvokeOnMainThread(RefreshAccount);
+		RefreshAccount();
 		LoadNotificationPreferences();
 		Languages = new ObservableCollection<LanguageOption>(CreateOptions());
 		Themes = new ObservableCollection<ThemeOption>(CreateThemeOptions());
@@ -60,6 +70,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 		Themes.Clear();
 		foreach (var option in CreateThemeOptions()) Themes.Add(option);
 		LoadNotificationPreferences();
+		RefreshAccount();
 		OnPropertyChanged(nameof(VersionText));
 	}
 
@@ -68,6 +79,31 @@ public sealed partial class SettingsViewModel : ObservableObject
 	{
 		foreach (var o in Languages) o.IsSelected = o == option;
 		_localization.SetLanguage(option.Language); // vyvolá znovuvytvoření UI v novém jazyce
+	}
+
+	// ---------- účet ----------
+	[ObservableProperty, NotifyPropertyChangedFor(nameof(IsSignedOut))]
+	public partial bool IsSignedIn { get; set; }
+
+	public bool IsSignedOut => !IsSignedIn;
+
+	[ObservableProperty] public partial string AccountText { get; set; } = "";
+
+	private void RefreshAccount()
+	{
+		IsSignedIn = _account.IsSignedIn;
+		AccountText = IsSignedIn ? string.Format(AppResources.Account_SignedInAs, _account.Email) : AppResources.Account_SignedOutHint;
+	}
+
+	[RelayCommand]
+	private Task SignInAsync() => _nav.GoToSignInAsync();
+
+	[RelayCommand]
+	private async Task SignOutAsync()
+	{
+		if (!await _dialogs.ConfirmAsync(AppResources.Account_SignOut, AppResources.Account_SignOutConfirm, AppResources.Account_SignOut))
+			return;
+		await _account.SignOutAsync();
 	}
 
 	// ---------- upozornění ----------

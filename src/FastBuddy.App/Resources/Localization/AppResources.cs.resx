@@ -4,6 +4,21 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Account_SignIn" xml:space="preserve">
+    <value>Přihlásit se</value>
+  </data>
+  <data name="Account_SignOut" xml:space="preserve">
+    <value>Odhlásit se</value>
+  </data>
+  <data name="Account_SignOutConfirm" xml:space="preserve">
+    <value>Odhlásit se? Půsty zůstanou v telefonu i v účtu.</value>
+  </data>
+  <data name="Account_SignedInAs" xml:space="preserve">
+    <value>Účet: {0}</value>
+  </data>
+  <data name="Account_SignedOutHint" xml:space="preserve">
+    <value>Přihlášení zálohuje tvoje půsty a propojí tě s přáteli.</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Zrušit</value>
   </data>
@@ -133,6 +148,9 @@
   <data name="Settings_About" xml:space="preserve">
     <value>O aplikaci</value>
   </data>
+  <data name="Settings_Account" xml:space="preserve">
+    <value>Účet</value>
+  </data>
   <data name="Settings_Appearance" xml:space="preserve">
     <value>Vzhled</value>
   </data>
@@ -150,6 +168,51 @@
   </data>
   <data name="Settings_Version" xml:space="preserve">
     <value>Verze {0}</value>
+  </data>
+  <data name="SignIn_ChangeEmail" xml:space="preserve">
+    <value>Jiný e-mail</value>
+  </data>
+  <data name="SignIn_CodePlaceholder" xml:space="preserve">
+    <value>6místný kód</value>
+  </data>
+  <data name="SignIn_CodeSent" xml:space="preserve">
+    <value>Kód jsme poslali na {0}. Může to chvilku trvat, mrkni i do spamu.</value>
+  </data>
+  <data name="SignIn_EmailPlaceholder" xml:space="preserve">
+    <value>tvuj@email.cz</value>
+  </data>
+  <data name="SignIn_ErrorCode" xml:space="preserve">
+    <value>Kód nesedí nebo už vypršel.</value>
+  </data>
+  <data name="SignIn_ErrorEmail" xml:space="preserve">
+    <value>Zadej platný e-mail.</value>
+  </data>
+  <data name="SignIn_ErrorGeneric" xml:space="preserve">
+    <value>Přihlášení se nepovedlo. Zkus to znovu.</value>
+  </data>
+  <data name="SignIn_ErrorNetwork" xml:space="preserve">
+    <value>Nejde se připojit. Zkontroluj internet.</value>
+  </data>
+  <data name="SignIn_ErrorTooMany" xml:space="preserve">
+    <value>Moc pokusů. Zkus to za minutu.</value>
+  </data>
+  <data name="SignIn_Intro" xml:space="preserve">
+    <value>Pošleme ti e-mailem 6místný kód. Žádné heslo není potřeba.</value>
+  </data>
+  <data name="SignIn_Resend" xml:space="preserve">
+    <value>Poslat znovu</value>
+  </data>
+  <data name="SignIn_ResendIn" xml:space="preserve">
+    <value>Znovu za {0} s</value>
+  </data>
+  <data name="SignIn_SendCode" xml:space="preserve">
+    <value>Poslat kód</value>
+  </data>
+  <data name="SignIn_Title" xml:space="preserve">
+    <value>Přihlášení</value>
+  </data>
+  <data name="SignIn_Verify" xml:space="preserve">
+    <value>Přihlásit se</value>
   </data>
   <data name="Stages_CurrentlyIn" xml:space="preserve">
     <value>Právě jsi ve fázi {0}.</value>

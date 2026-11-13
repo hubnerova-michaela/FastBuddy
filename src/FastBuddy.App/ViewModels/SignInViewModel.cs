@@ -1,0 +1,132 @@
+using System.Net.Mail;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using FastBuddy.App.Resources.Localization;
+using FastBuddy.App.Services;
+using FastBuddy.App.Services.Account;
+
+namespace FastBuddy.App.ViewModels;
+
+/// <summary>Přihlášení ve dvou krocích: e-mail → 6místný kód.</summary>
+public sealed partial class SignInViewModel(IAccountService account, INavigationService nav) : ObservableObject
+{
+	private const int ResendSeconds = 60;
+	private IDispatcherTimer? _timer;
+	private int _resendLeft;
+
+	[ObservableProperty, NotifyPropertyChangedFor(nameof(IsEmailStep))]
+	public partial bool IsCodeStep { get; set; }
+
+	public bool IsEmailStep => !IsCodeStep;
+
+	[ObservableProperty] public partial string? Email { get; set; }
+	[ObservableProperty] public partial string? Code { get; set; }
+	[ObservableProperty] public partial string? Error { get; set; }
+	[ObservableProperty] public partial string CodeSentText { get; set; } = "";
+
+	[ObservableProperty, NotifyCanExecuteChangedFor(nameof(SendCodeCommand), nameof(VerifyCommand), nameof(ResendCommand))]
+	public partial bool IsBusy { get; set; }
+
+	[ObservableProperty, NotifyCanExecuteChangedFor(nameof(ResendCommand))]
+	public partial string ResendText { get; set; } = AppResources.SignIn_Resend;
+
+	private bool CanResend => !IsBusy && _resendLeft <= 0;
+	private bool NotBusy => !IsBusy;
+
+	[RelayCommand(CanExecute = nameof(NotBusy))]
+	private async Task SendCodeAsync()
+	{
+		Error = null;
+		if (!IsValidEmail(Email))
+		{
+			Error = AppResources.SignIn_ErrorEmail;
+			return;
+		}
+		if (await RunAsync(() => account.SendCodeAsync(Email!)))
+		{
+			CodeSentText = string.Format(AppResources.SignIn_CodeSent, Email!.Trim());
+			Code = null;
+			IsCodeStep = true;
+			StartResendCountdown();
+		}
+	}
+
+	[RelayCommand(CanExecute = nameof(NotBusy))]
+	private async Task VerifyAsync()
+	{
+		Error = null;
+		var code = new string((Code ?? "").Where(char.IsDigit).ToArray());
+		if (code.Length != 6)
+		{
+			Error = AppResources.SignIn_ErrorCode;
+			return;
+		}
+		if (await RunAsync(() => account.VerifyCodeAsync(Email!, code)))
+			await nav.GoBackAsync();
+	}
+
+	[RelayCommand(CanExecute = nameof(CanResend))]
+	private Task ResendAsync() => SendCodeAsync();
+
+	[RelayCommand]
+	private void ChangeEmail()
+	{
+		Error = null;
+		IsCodeStep = false;
+	}
+
+	private async Task<bool> RunAsync(Func<Task> action)
+	{
+		IsBusy = true;
+		try
+		{
+			await action();
+			return true;
+		}
+		catch (SignInException ex)
+		{
+			Error = ex.Message;
+			return false;
+		}
+		catch (Exception)
+		{
+			Error = AppResources.SignIn_ErrorGeneric;
+			return false;
+		}
+		finally
+		{
+			IsBusy = false;
+		}
+	}
+
+	private void StartResendCountdown()
+	{
+		_resendLeft = ResendSeconds;
+		UpdateResendText();
+		_timer ??= CreateTimer();
+		_timer.Start();
+	}
+
+	private IDispatcherTimer CreateTimer()
+	{
+		var t = Application.Current!.Dispatcher.CreateTimer();
+		t.Interval = TimeSpan.FromSeconds(1);
+		t.Tick += (_, _) =>
+		{
+			_resendLeft--;
+			UpdateResendText();
+			if (_resendLeft <= 0) t.Stop();
+		};
+		return t;
+	}
+
+	private void UpdateResendText() =>
+		ResendText = _resendLeft > 0 ? string.Format(AppResources.SignIn_ResendIn, _resendLeft) : AppResources.SignIn_Resend;
+
+	private static bool IsValidEmail(string? email)
+	{
+		if (string.IsNullOrWhiteSpace(email)) return false;
+		try { return new MailAddress(email.Trim()).Address == email.Trim() && email.Contains('.'); }
+		catch (FormatException) { return false; }
+	}
+}
