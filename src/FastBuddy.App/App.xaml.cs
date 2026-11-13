@@ -1,6 +1,8 @@
 using FastBuddy.App.Services;
 using FastBuddy.App.Services.Account;
 using FastBuddy.App.Services.Friends;
+using FastBuddy.App.ViewModels;
+using FastBuddy.App.Views;
 using FastBuddy.Core.Friends;
 using FastBuddy.Core.Services;
 using FastBuddy.Core.Sync;
@@ -13,11 +15,14 @@ public partial class App : Application
 	private readonly IAccountService _account;
 	private readonly ISyncService _sync;
 	private readonly IFriendsService _friends;
+	private readonly IServiceProvider _services;
 
 	public App(ILocalizationService localization, IThemeService theme, IFastNotifications notifications,
 		IAccountService account, FastService fasts, ISyncService sync, IFriendsService friends,
-		CheerAlerts cheerAlerts) // vytvořením se napojí na příchozí povzbuzení
+		CheerAlerts cheerAlerts, // vytvořením se napojí na příchozí povzbuzení
+		IServiceProvider services)
 	{
+		_services = services;
 		_friends = friends;
 		_notifications = notifications;
 		_account = account;
@@ -42,7 +47,11 @@ public partial class App : Application
 		});
 	}
 
-	protected override Window CreateWindow(IActivationState? activationState) => new(new AppShell());
+	// Při úplně prvním spuštění (a bez účtu) nejdřív uvítání, jinak rovnou aplikace.
+	protected override Window CreateWindow(IActivationState? activationState) =>
+		WelcomeViewModel.ShouldShow(_services.GetRequiredService<IPreferences>(), _account.IsSignedIn)
+			? new(_services.GetRequiredService<WelcomePage>())
+			: new(new AppShell());
 
 	// Při startu a návratu do popředí synchronizujeme a znovu naplánujeme notifikace
 	// (posune se třeba okno připomínek).

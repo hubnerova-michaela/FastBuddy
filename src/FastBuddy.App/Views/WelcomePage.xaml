@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:FastBuddy.App.Resources.Localization"
+             xmlns:vm="clr-namespace:FastBuddy.App.ViewModels"
+             x:Class="FastBuddy.App.Views.WelcomePage"
+             x:DataType="vm:WelcomeViewModel"
+             Style="{StaticResource AppPage}">
+
+    <Grid RowDefinitions="*,Auto" Padding="24,48,24,32">
+        <ScrollView>
+            <VerticalStackLayout Spacing="20" VerticalOptions="Center">
+                <Border WidthRequest="104" HeightRequest="104" StrokeThickness="0" StrokeShape="Ellipse"
+                        HorizontalOptions="Center"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}">
+                    <Label Text="⏱️" FontSize="52" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="{x:Static res:AppResources.Welcome_Title}" Style="{StaticResource Title}"
+                       HorizontalTextAlignment="Center" />
+                <Label Text="{x:Static res:AppResources.Welcome_Subtitle}" FontSize="17"
+                       HorizontalTextAlignment="Center" Style="{StaticResource Caption}" />
+
+                <Border Style="{StaticResource Card}" Margin="0,8,0,0">
+                    <VerticalStackLayout Spacing="14">
+                        <Grid ColumnDefinitions="36,*">
+                            <Label Text="⏱️" FontSize="22" />
+                            <Label Grid.Column="1" Text="{x:Static res:AppResources.Welcome_PointLocal}" FontSize="16" />
+                        </Grid>
+                        <Grid ColumnDefinitions="36,*">
+                            <Label Text="☁️" FontSize="22" />
+                            <Label Grid.Column="1" Text="{x:Static res:AppResources.Welcome_PointBackup}" FontSize="16" />
+                        </Grid>
+                        <Grid ColumnDefinitions="36,*">
+                            <Label Text="👋" FontSize="22" />
+                            <Label Grid.Column="1" Text="{x:Static res:AppResources.Welcome_PointFriends}" FontSize="16" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="10" Margin="0,16,0,0">
+            <Button Text="{x:Static res:AppResources.Welcome_SignIn}" Command="{Binding SignInCommand}"
+                    HeightRequest="52" AutomationId="WelcomeSignIn" />
+            <Button Text="{x:Static res:AppResources.Welcome_Skip}" Command="{Binding SkipCommand}"
+                    Style="{StaticResource SecondaryButton}" HeightRequest="52" AutomationId="WelcomeSkip" />
+            <Label Text="{x:Static res:AppResources.Welcome_Hint}" Style="{StaticResource Caption}"
+                   HorizontalTextAlignment="Center" FontSize="13" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

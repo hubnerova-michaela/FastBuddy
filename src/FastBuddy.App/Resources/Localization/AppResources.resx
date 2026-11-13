@@ -487,4 +487,28 @@
   <data name="Timer_WhatHappens" xml:space="preserve">
     <value>What happens in your body while fasting? ›</value>
   </data>
+  <data name="Welcome_Hint" xml:space="preserve">
+    <value>You can sign in any time later in Settings.</value>
+  </data>
+  <data name="Welcome_PointBackup" xml:space="preserve">
+    <value>With an account, your fasts are safely backed up.</value>
+  </data>
+  <data name="Welcome_PointFriends" xml:space="preserve">
+    <value>You can connect with friends and cheer each other on.</value>
+  </data>
+  <data name="Welcome_PointLocal" xml:space="preserve">
+    <value>Timer, fasting stages and statistics work right away, no account needed.</value>
+  </data>
+  <data name="Welcome_SignIn" xml:space="preserve">
+    <value>Sign in or create an account</value>
+  </data>
+  <data name="Welcome_Skip" xml:space="preserve">
+    <value>Continue without an account</value>
+  </data>
+  <data name="Welcome_Subtitle" xml:space="preserve">
+    <value>Track your fasting and keep each other going.</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Welcome to FastBuddy</value>
+  </data>
 </root>

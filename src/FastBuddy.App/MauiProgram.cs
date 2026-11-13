@@ -82,12 +82,14 @@ public static class MauiProgram
 		s.AddSingleton<StagesViewModel>();
 		s.AddSingleton<SettingsViewModel>();
 		s.AddSingleton<FriendsViewModel>();
+		s.AddTransient<WelcomeViewModel>();
 
 		// Stránky jsou transient: po změně jazyka se Shell vytvoří znovu a stránky s novými texty.
 		s.AddTransient<TimerPage>();
 		s.AddTransient<HistoryPage>();
 		s.AddTransient<StatsPage>();
 		s.AddTransient<FriendsPage>();
+		s.AddTransient<WelcomePage>();
 		s.AddTransient<EditFastPage>();
 		s.AddTransient<SignInPage>();
 		s.AddTransient<StagesPage>();
