@@ -1,0 +1,249 @@
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using FastBuddy.App.Helpers;
+using FastBuddy.App.Resources.Localization;
+using FastBuddy.App.Services;
+using FastBuddy.App.Services.Account;
+using FastBuddy.Core.Abstractions;
+using FastBuddy.Core.Friends;
+using FastBuddy.Core.Sync;
+
+namespace FastBuddy.App.ViewModels;
+
+/// <summary>Jeden přítel v seznamu; texty se přepočítávají tikáním (čas půstu běží).</summary>
+public sealed partial class FriendItem : ObservableObject
+{
+	public FriendItem(Friend friend, DateTimeOffset now)
+	{
+		UserId = friend.UserId;
+		Name = string.IsNullOrWhiteSpace(friend.DisplayName) ? AppResources.Friends_NoName : friend.DisplayName;
+		Initial = Name[..1].ToUpperInvariant();
+		Status = friend.Status;
+		Refresh(now);
+	}
+
+	public string UserId { get; }
+	public string Name { get; }
+	public string Initial { get; }
+	public FriendStatus? Status { get; }
+
+	[ObservableProperty] public partial string StatusText { get; set; } = "";
+	[ObservableProperty] public partial double Progress { get; set; }
+	[ObservableProperty] public partial bool IsFasting { get; set; }
+	[ObservableProperty] public partial bool GoalReached { get; set; }
+	[ObservableProperty] public partial string StreakText { get; set; } = "";
+
+	public void Refresh(DateTimeOffset now)
+	{
+		IsFasting = Status?.IsFasting ?? false;
+		GoalReached = Status?.GoalReached(now) ?? false;
+		Progress = Status?.Progress(now) ?? 0;
+		StreakText = Status is { CurrentStreakDays: > 0 } st ? $"🔥 {st.CurrentStreakDays}" : "";
+		StatusText = Status switch
+		{
+			null => AppResources.Friends_StatusUnknown,
+			{ IsFasting: false } => AppResources.Friends_StatusNotFasting,
+			var s when GoalReached => string.Format(AppResources.Friends_StatusGoalReached, Format.Duration(s.Elapsed(now)!.Value)),
+			var s => string.Format(AppResources.Friends_StatusFasting, Format.Duration(s.Elapsed(now)!.Value),
+				Format.Duration(TimeSpan.FromMinutes(s.TargetMinutes ?? 0))),
+		};
+	}
+}
+
+public sealed partial class FriendsViewModel : ObservableObject
+{
+	private const int MaxNameLength = 40;
+
+	private readonly IFriendsService _friends;
+	private readonly IAccountService _account;
+	private readonly IClock _clock;
+	private readonly INavigationService _nav;
+	private readonly IDialogService _dialogs;
+	private readonly ISyncService _sync;
+	private IDispatcherTimer? _ticker;
+	private bool _visible;
+	private bool _dirty = true;
+
+	public FriendsViewModel(IFriendsService friends, IAccountService account, IClock clock,
+		INavigationService nav, IDialogService dialogs, ISyncService sync)
+	{
+		_friends = friends;
+		_account = account;
+		_clock = clock;
+		_nav = nav;
+		_dialogs = dialogs;
+		_sync = sync;
+		IsSignedIn = account.IsSignedIn;
+		_account.SignedInChanged += (_, _) => MainThread.BeginInvokeOnMainThread(OnAccountChanged);
+		// Živá změna (přítel začal/ukončil půst, nový přítel) → obnovit, pokud se na obrazovku zrovna díváš.
+		_friends.Changed += (_, _) => MainThread.BeginInvokeOnMainThread(() =>
+		{
+			_dirty = true;
+			if (_visible) _ = LoadAsync();
+		});
+	}
+
+	public ObservableCollection<FriendItem> Friends { get; } = [];
+
+	[ObservableProperty] public partial bool IsSignedIn { get; set; }
+	[ObservableProperty] public partial bool HasFriends { get; set; }
+	[ObservableProperty] public partial bool IsLoaded { get; set; }
+	[ObservableProperty] public partial bool IsRefreshing { get; set; }
+	[ObservableProperty] public partial bool IsBusy { get; set; }
+	[ObservableProperty] public partial string MyName { get; set; } = "";
+	[ObservableProperty] public partial string? InviteCode { get; set; }
+	[ObservableProperty] public partial string EnteredCode { get; set; } = "";
+	[ObservableProperty] public partial string? Message { get; set; }
+	[ObservableProperty] public partial string? Error { get; set; }
+
+	public bool HasInviteCode => !string.IsNullOrEmpty(InviteCode);
+	public bool ShowEmpty => IsLoaded && !HasFriends;
+	partial void OnIsLoadedChanged(bool value) => OnPropertyChanged(nameof(ShowEmpty));
+	partial void OnHasFriendsChanged(bool value) => OnPropertyChanged(nameof(ShowEmpty));
+	partial void OnInviteCodeChanged(string? value) => OnPropertyChanged(nameof(HasInviteCode));
+
+	public async Task OnAppearingAsync()
+	{
+		_visible = true;
+		if (!IsSignedIn) return;
+		_ = _friends.StartLiveAsync();
+		StartTicker();
+		if (_dirty) await LoadAsync();
+	}
+
+	public void OnDisappearing()
+	{
+		_visible = false;
+		_ticker?.Stop();
+	}
+
+	[RelayCommand]
+	private async Task RefreshAsync()
+	{
+		try { await LoadAsync(); }
+		finally { IsRefreshing = false; }
+	}
+
+	private async Task LoadAsync()
+	{
+		if (!IsSignedIn) return;
+		try
+		{
+			var list = await _friends.GetFriendsAsync();
+			var now = _clock.UtcNow;
+			Friends.Clear();
+			foreach (var f in list) Friends.Add(new FriendItem(f, now));
+			HasFriends = Friends.Count > 0;
+			if (string.IsNullOrEmpty(MyName)) MyName = await _friends.GetMyNameAsync();
+			_dirty = false;
+			Error = null;
+		}
+		catch (FriendsException ex) { Error = Text(ex); }
+		finally { IsLoaded = true; }
+	}
+
+	[RelayCommand]
+	private Task SignInAsync() => _nav.GoToSignInAsync();
+
+	[RelayCommand]
+	private async Task EditNameAsync()
+	{
+		var name = await _dialogs.PromptAsync(AppResources.Friends_YourName, AppResources.Friends_NamePrompt, MyName, MaxNameLength);
+		if (name is null || string.IsNullOrWhiteSpace(name) || name.Trim() == MyName) return;
+		await Busy(async () =>
+		{
+			await _friends.SetMyNameAsync(name);
+			MyName = name.Trim();
+		});
+	}
+
+	[RelayCommand]
+	private Task CreateCodeAsync() => Busy(async () => InviteCode = await _friends.CreateInviteCodeAsync());
+
+	[RelayCommand]
+	private async Task ShareCodeAsync()
+	{
+		if (InviteCode is not { } code) return;
+		await Share.Default.RequestAsync(new ShareTextRequest
+		{
+			Title = AppResources.Friends_InviteTitle,
+			Text = string.Format(AppResources.Friends_ShareMessage, code),
+		});
+	}
+
+	[RelayCommand]
+	private Task AddFriendAsync() => Busy(async () =>
+	{
+		var friend = await _friends.AcceptInviteCodeAsync(EnteredCode);
+		EnteredCode = "";
+		Message = string.IsNullOrWhiteSpace(friend.DisplayName)
+			? AppResources.Friends_AddedNoName
+			: string.Format(AppResources.Friends_Added, friend.DisplayName);
+		_sync.RequestSync(); // můj stav se tím zapíše znovu → nový přítel mě hned uvidí
+		await LoadAsync();
+	});
+
+	[RelayCommand]
+	private async Task FriendOptionsAsync(FriendItem item)
+	{
+		var choice = await _dialogs.ActionSheetAsync(item.Name, AppResources.Friends_Remove);
+		if (choice != AppResources.Friends_Remove) return;
+		var ok = await _dialogs.ConfirmAsync(AppResources.Friends_Remove,
+			string.Format(AppResources.Friends_RemoveConfirm, item.Name), AppResources.Friends_RemoveAccept);
+		if (!ok) return;
+		await Busy(async () =>
+		{
+			await _friends.RemoveFriendAsync(item.UserId);
+			Friends.Remove(item);
+			HasFriends = Friends.Count > 0;
+		});
+	}
+
+	private async Task Busy(Func<Task> action)
+	{
+		if (IsBusy) return;
+		IsBusy = true;
+		Error = null;
+		Message = null;
+		try { await action(); }
+		catch (FriendsException ex) { Error = Text(ex); }
+		finally { IsBusy = false; }
+	}
+
+	private void OnAccountChanged()
+	{
+		IsSignedIn = _account.IsSignedIn;
+		Friends.Clear();
+		HasFriends = false;
+		IsLoaded = false;
+		MyName = "";
+		InviteCode = null;
+		Message = Error = null;
+		_dirty = true;
+		if (_visible && IsSignedIn) _ = OnAppearingAsync();
+	}
+
+	private void StartTicker()
+	{
+		if (_ticker is null)
+		{
+			_ticker = Application.Current!.Dispatcher.CreateTimer();
+			_ticker.Interval = TimeSpan.FromSeconds(30);
+			_ticker.Tick += (_, _) =>
+			{
+				var now = _clock.UtcNow;
+				foreach (var f in Friends) f.Refresh(now);
+			};
+		}
+		_ticker.Start();
+	}
+
+	private static string Text(FriendsException ex) => ex.Error switch
+	{
+		FriendsError.InvalidCode => AppResources.Friends_ErrorInvalidCode,
+		FriendsError.OwnCode => AppResources.Friends_ErrorOwnCode,
+		FriendsError.Network => AppResources.SignIn_ErrorNetwork,
+		_ => AppResources.Friends_ErrorGeneric,
+	};
+}

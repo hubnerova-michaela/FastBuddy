@@ -1,9 +1,11 @@
 using FastBuddy.App.Services;
 using FastBuddy.App.Services.Account;
+using FastBuddy.App.Services.Friends;
 using FastBuddy.App.Services.Sync;
 using FastBuddy.App.ViewModels;
 using FastBuddy.App.Views;
 using FastBuddy.Core.Abstractions;
+using FastBuddy.Core.Friends;
 using FastBuddy.Core.Services;
 using FastBuddy.Core.Sync;
 using FastBuddy.Data;
@@ -57,6 +59,7 @@ public static class MauiProgram
 		s.AddSingleton<IRemoteFastStore, SupabaseFastStore>();
 		s.AddSingleton<SyncEngine>();
 		s.AddSingleton<ISyncService, SupabaseSyncService>();
+		s.AddSingleton<IFriendsService, SupabaseFriendsService>();
 
 		// --- doména ---
 		s.AddSingleton<FastService>();
@@ -77,11 +80,13 @@ public static class MauiProgram
 		s.AddTransient<SignInViewModel>();
 		s.AddSingleton<StagesViewModel>();
 		s.AddSingleton<SettingsViewModel>();
+		s.AddSingleton<FriendsViewModel>();
 
 		// Stránky jsou transient: po změně jazyka se Shell vytvoří znovu a stránky s novými texty.
 		s.AddTransient<TimerPage>();
 		s.AddTransient<HistoryPage>();
 		s.AddTransient<StatsPage>();
+		s.AddTransient<FriendsPage>();
 		s.AddTransient<EditFastPage>();
 		s.AddTransient<SignInPage>();
 		s.AddTransient<StagesPage>();

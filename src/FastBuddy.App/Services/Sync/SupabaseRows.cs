@@ -63,3 +63,20 @@ public sealed class StatusRemoteRow : BaseModel
 	[Column("current_streak")] public int CurrentStreak { get; set; }
 	[Column("updated_at")] public DateTimeOffset UpdatedAt { get; set; }
 }
+
+/// <summary>Řádek tabulky <c>public.profiles</c> (jen sloupce, které aplikace čte/mění).</summary>
+[Table("profiles")]
+public sealed class ProfileRemoteRow : BaseModel
+{
+	[PrimaryKey("id", false)] public Guid Id { get; set; }
+	[Column("display_name")] public string DisplayName { get; set; } = "";
+	[Column("updated_at")] public DateTimeOffset UpdatedAt { get; set; }
+}
+
+/// <summary>Řádek tabulky <c>public.friendships</c> (jen čtení; zakládá se přes RPC).</summary>
+[Table("friendships")]
+public sealed class FriendshipRemoteRow : BaseModel
+{
+	[Column("user_id")] public Guid UserId { get; set; }
+	[Column("friend_id")] public Guid FriendId { get; set; }
+}

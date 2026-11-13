@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:FastBuddy.App.Resources.Localization"
+             xmlns:vm="clr-namespace:FastBuddy.App.ViewModels"
+             x:Class="FastBuddy.App.Views.FriendsPage"
+             x:DataType="vm:FriendsViewModel"
+             Style="{StaticResource AppPage}"
+             Title="{x:Static res:AppResources.Tab_Friends}">
+
+    <RefreshView IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}" IsEnabled="{Binding IsSignedIn}">
+        <ScrollView>
+            <VerticalStackLayout Padding="16,12,16,32" Spacing="12">
+
+                <!-- Nepřihlášený uživatel -->
+                <Border Style="{StaticResource Card}" Padding="20" IsVisible="{Binding IsSignedIn, Converter={StaticResource Not}}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="👋" FontSize="40" HorizontalOptions="Center" />
+                        <Label Text="{x:Static res:AppResources.Friends_SignedOutTitle}" Style="{StaticResource Title}"
+                               HorizontalOptions="Center" />
+                        <Label Text="{x:Static res:AppResources.Friends_SignedOutText}" FontSize="16"
+                               HorizontalTextAlignment="Center" />
+                        <Button Text="{x:Static res:AppResources.Account_SignIn}" Command="{Binding SignInCommand}"
+                                HeightRequest="50" Margin="0,8,0,0" AutomationId="FriendsSignIn" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout Spacing="12" IsVisible="{Binding IsSignedIn}">
+
+                    <!-- Seznam přátel -->
+                    <Label Text="{x:Static res:AppResources.Friends_ListTitle}" Style="{StaticResource Caption}" Margin="4,0" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Friends}" Spacing="12">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FriendItem">
+                                <Border Style="{StaticResource Card}">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                        <Border WidthRequest="48" HeightRequest="48" StrokeThickness="0" StrokeShape="Ellipse"
+                                                VerticalOptions="Start"
+                                                BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceSoftLight}, Dark={StaticResource SurfaceSoftDark}}">
+                                            <Label Text="{Binding Initial}" FontSize="20" FontFamily="OpenSansSemibold"
+                                                   HorizontalOptions="Center" VerticalOptions="Center" Style="{StaticResource PrimaryText}" />
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" FontSize="17" FontFamily="OpenSansSemibold" />
+                                            <Label Text="{Binding StatusText}" Style="{StaticResource Caption}" />
+                                            <ProgressBar Progress="{Binding Progress}" IsVisible="{Binding IsFasting}" Margin="0,4,0,0" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="2" Spacing="2" VerticalOptions="Center">
+                                            <Label Text="{Binding StreakText}" FontSize="15" HorizontalOptions="End" />
+                                            <Button Text="•••" Style="{StaticResource LinkButton}" Padding="8,0" HeightRequest="36"
+                                                    Command="{Binding FriendOptionsCommand, Source={RelativeSource AncestorType={x:Type vm:FriendsViewModel}}, x:DataType=vm:FriendsViewModel}"
+                                                    CommandParameter="{Binding .}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <ActivityIndicator IsRunning="True" IsVisible="{Binding IsLoaded, Converter={StaticResource Not}}" />
+                    <Border Style="{StaticResource SoftBox}" IsVisible="{Binding ShowEmpty}">
+                        <Label Text="{x:Static res:AppResources.Friends_Empty}" FontSize="15" />
+                    </Border>
+
+                    <!-- Pozvánka -->
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="{x:Static res:AppResources.Friends_InviteTitle}" FontSize="17" FontFamily="OpenSansSemibold" />
+                            <Label Text="{x:Static res:AppResources.Friends_InviteText}" Style="{StaticResource Caption}" />
+                            <Border Style="{StaticResource SoftBox}" IsVisible="{Binding HasInviteCode}" Padding="12,14">
+                                <Label Text="{Binding InviteCode}" FontSize="34" FontFamily="OpenSansSemibold" CharacterSpacing="8"
+                                       HorizontalOptions="Center" Style="{StaticResource PrimaryText}" AutomationId="InviteCode" />
+                            </Border>
+                            <Button Text="{x:Static res:AppResources.Friends_ShareCode}" Command="{Binding ShareCodeCommand}"
+                                    IsVisible="{Binding HasInviteCode}" HeightRequest="48" />
+                            <Button Text="{x:Static res:AppResources.Friends_NewCode}" Command="{Binding CreateCodeCommand}"
+                                    IsVisible="{Binding HasInviteCode}" Style="{StaticResource LinkButton}" />
+                            <Button Text="{x:Static res:AppResources.Friends_CreateCode}" Command="{Binding CreateCodeCommand}"
+                                    IsVisible="{Binding HasInviteCode, Converter={StaticResource Not}}" HeightRequest="48"
+                                    AutomationId="CreateCode" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Přijetí kódu -->
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="{x:Static res:AppResources.Friends_HaveCode}" FontSize="17" FontFamily="OpenSansSemibold" />
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <Entry x:Name="CodeEntry" Text="{Binding EnteredCode}"
+                                       Placeholder="{x:Static res:AppResources.Friends_CodePlaceholder}"
+                                       MaxLength="8" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"
+                                       FontSize="18" ReturnType="Go" ReturnCommand="{Binding AddFriendCommand}"
+                                       AutomationId="FriendCodeEntry" />
+                                <Button Grid.Column="1" Text="{x:Static res:AppResources.Friends_Add}" Command="{Binding AddFriendCommand}"
+                                        Padding="20,0" AutomationId="AddFriend" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+                    <!-- Zprávy (výsledek přidání, chyby) -->
+                    <Label Text="{Binding Message}" IsVisible="{Binding Message, Converter={StaticResource HasText}}"
+                           HorizontalTextAlignment="Center" FontSize="15" Style="{StaticResource PrimaryText}" />
+                    <Label Text="{Binding Error}" IsVisible="{Binding Error, Converter={StaticResource HasText}}"
+                           HorizontalTextAlignment="Center" FontSize="15"
+                           TextColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}" />
+
+
+                    <!-- Moje jméno -->
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{x:Static res:AppResources.Friends_YourName}" Style="{StaticResource Caption}" />
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding MyName}" FontSize="17" VerticalOptions="Center" />
+                                <Button Grid.Column="1" Text="{x:Static res:AppResources.Friends_EditName}"
+                                        Command="{Binding EditNameCommand}" Style="{StaticResource LinkButton}" />
+                            </Grid>
+                            <Label Text="{x:Static res:AppResources.Friends_YourNameHint}" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

@@ -1,0 +1,76 @@
+namespace FastBuddy.Core.Friends;
+
+/// <summary>Veřejný stav přítele (tabulka statuses) – nikdy ne poznámky ani historie.</summary>
+public sealed record FriendStatus(
+    bool IsFasting,
+    DateTimeOffset? FastStartedAt,
+    int? TargetMinutes,
+    int CurrentStreakDays,
+    DateTimeOffset UpdatedAt)
+{
+    /// <summary>Jak dlouho už přítel drží půst (null = teď nedrží).</summary>
+    public TimeSpan? Elapsed(DateTimeOffset now) =>
+        IsFasting && FastStartedAt is { } start ? (now - start < TimeSpan.Zero ? TimeSpan.Zero : now - start) : null;
+
+    public bool GoalReached(DateTimeOffset now) =>
+        Elapsed(now) is { } e && TargetMinutes is > 0 and var t && e.TotalMinutes >= t;
+
+    /// <summary>Podíl splnění 0..1 (pro ukazatel), 0 když nedrží půst.</summary>
+    public double Progress(DateTimeOffset now) =>
+        Elapsed(now) is { } e && TargetMinutes is > 0 and var t ? Math.Min(1, e.TotalMinutes / t) : 0;
+}
+
+/// <summary>Přítel: id účtu, jméno, které si sám nastavil, a jeho stav (null = ještě se nesynchronizoval).</summary>
+public sealed record Friend(string UserId, string DisplayName, FriendStatus? Status);
+
+public sealed record Cheer(Guid Id, string FromUserId, string ToUserId, string Emoji, string? Message, DateTimeOffset SentAt);
+
+public enum FriendsError { InvalidCode, OwnCode, NotSignedIn, Network, Unknown }
+
+/// <summary>Chyba přátel; text pro uživatele dodá UI podle <see cref="Error"/>.</summary>
+public sealed class FriendsException(FriendsError error, Exception? inner = null)
+    : Exception(error.ToString(), inner)
+{
+    public FriendsError Error { get; } = error;
+}
+
+/// <summary>Kódy pozvánek: 6 znaků bez snadno zaměnitelných (0/O, 1/I).</summary>
+public static class InviteCode
+{
+    public const int Length = 6;
+    public const string Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+    /// <summary>Velká písmena, bez mezer a pomlček („ab3 k-7x“ → „AB3K7X“).</summary>
+    public static string Normalize(string? input) =>
+        new((input ?? "").Where(c => !char.IsWhiteSpace(c) && c != '-').Select(char.ToUpperInvariant).ToArray());
+
+    public static bool IsValid(string? input)
+    {
+        var code = Normalize(input);
+        return code.Length == Length && code.All(Alphabet.Contains);
+    }
+}
+
+/// <summary>Přátelé přes Supabase: pozvánky kódem, seznam, živý stav.</summary>
+public interface IFriendsService
+{
+    /// <summary>Změnil se seznam přátel nebo stav některého z nich (může přijít z vlákna na pozadí).</summary>
+    event EventHandler? Changed;
+
+    Task<IReadOnlyList<Friend>> GetFriendsAsync(CancellationToken ct = default);
+
+    /// <summary>Vytvoří nový kód (starý tím zneplatní). Platí 7 dní, použít jde jednou.</summary>
+    Task<string> CreateInviteCodeAsync(CancellationToken ct = default);
+
+    /// <summary>Přijme kód přítele; vrací nového přítele.</summary>
+    Task<Friend> AcceptInviteCodeAsync(string code, CancellationToken ct = default);
+
+    Task RemoveFriendAsync(string friendId, CancellationToken ct = default);
+
+    Task<string> GetMyNameAsync(CancellationToken ct = default);
+    Task SetMyNameAsync(string name, CancellationToken ct = default);
+
+    /// <summary>Zapne odběr živých změn (Realtime); opakované volání nevadí.</summary>
+    Task StartLiveAsync();
+    Task StopLiveAsync();
+}

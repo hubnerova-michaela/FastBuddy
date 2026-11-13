@@ -82,6 +82,96 @@
   <data name="Format_Time" xml:space="preserve">
     <value>H:mm</value>
   </data>
+  <data name="Friends_Add" xml:space="preserve">
+    <value>Přidat</value>
+  </data>
+  <data name="Friends_Added" xml:space="preserve">
+    <value>{0} je teď mezi tvými přáteli.</value>
+  </data>
+  <data name="Friends_AddedNoName" xml:space="preserve">
+    <value>Přidáno do přátel.</value>
+  </data>
+  <data name="Friends_CodePlaceholder" xml:space="preserve">
+    <value>Kód (6 znaků)</value>
+  </data>
+  <data name="Friends_CreateCode" xml:space="preserve">
+    <value>Vytvořit kód</value>
+  </data>
+  <data name="Friends_EditName" xml:space="preserve">
+    <value>Změnit</value>
+  </data>
+  <data name="Friends_Empty" xml:space="preserve">
+    <value>Zatím tu nikoho nemáš. Pozvi někoho pomocí kódu níže.</value>
+  </data>
+  <data name="Friends_ErrorGeneric" xml:space="preserve">
+    <value>Něco se nepovedlo. Zkus to znovu.</value>
+  </data>
+  <data name="Friends_ErrorInvalidCode" xml:space="preserve">
+    <value>Tenhle kód nefunguje. Možná vypršel nebo už byl použitý.</value>
+  </data>
+  <data name="Friends_ErrorOwnCode" xml:space="preserve">
+    <value>Tohle je tvůj vlastní kód. Pošli ho někomu dalšímu.</value>
+  </data>
+  <data name="Friends_HaveCode" xml:space="preserve">
+    <value>Máš kód?</value>
+  </data>
+  <data name="Friends_InviteText" xml:space="preserve">
+    <value>Vytvoř kód a pošli ho. Platí 7 dní a dá se použít jen jednou.</value>
+  </data>
+  <data name="Friends_InviteTitle" xml:space="preserve">
+    <value>Pozvi někoho</value>
+  </data>
+  <data name="Friends_ListTitle" xml:space="preserve">
+    <value>Přátelé</value>
+  </data>
+  <data name="Friends_NamePrompt" xml:space="preserve">
+    <value>Jak tě mají přátelé vidět?</value>
+  </data>
+  <data name="Friends_NewCode" xml:space="preserve">
+    <value>Nový kód</value>
+  </data>
+  <data name="Friends_NoName" xml:space="preserve">
+    <value>Bez jména</value>
+  </data>
+  <data name="Friends_Remove" xml:space="preserve">
+    <value>Odebrat z přátel</value>
+  </data>
+  <data name="Friends_RemoveAccept" xml:space="preserve">
+    <value>Odebrat</value>
+  </data>
+  <data name="Friends_RemoveConfirm" xml:space="preserve">
+    <value>Odebrat z přátel: {0}? Přestanete vidět, jak se vám daří.</value>
+  </data>
+  <data name="Friends_ShareCode" xml:space="preserve">
+    <value>Sdílet kód</value>
+  </data>
+  <data name="Friends_ShareMessage" xml:space="preserve">
+    <value>Pojď se se mnou postit ve FastBuddy! Můj kód: {0}</value>
+  </data>
+  <data name="Friends_SignedOutText" xml:space="preserve">
+    <value>Přihlas se a uvidíš, jak se daří přátelům. Můžete se navzájem povzbuzovat.</value>
+  </data>
+  <data name="Friends_SignedOutTitle" xml:space="preserve">
+    <value>Půst ve dvou</value>
+  </data>
+  <data name="Friends_StatusFasting" xml:space="preserve">
+    <value>Drží půst · {0} z {1}</value>
+  </data>
+  <data name="Friends_StatusGoalReached" xml:space="preserve">
+    <value>Cíl splněn · {0}</value>
+  </data>
+  <data name="Friends_StatusNotFasting" xml:space="preserve">
+    <value>Teď zrovna nedrží půst</value>
+  </data>
+  <data name="Friends_StatusUnknown" xml:space="preserve">
+    <value>Zatím bez aktivity</value>
+  </data>
+  <data name="Friends_YourName" xml:space="preserve">
+    <value>Tvoje jméno</value>
+  </data>
+  <data name="Friends_YourNameHint" xml:space="preserve">
+    <value>Tohle jméno uvidí přátelé.</value>
+  </data>
   <data name="History_DeleteMessage" xml:space="preserve">
     <value>Smazat půst z {0}?</value>
   </data>
@@ -267,6 +357,9 @@
   </data>
   <data name="Stats_Total" xml:space="preserve">
     <value>Celkem</value>
+  </data>
+  <data name="Tab_Friends" xml:space="preserve">
+    <value>Přátelé</value>
   </data>
   <data name="Tab_History" xml:space="preserve">
     <value>Historie</value>

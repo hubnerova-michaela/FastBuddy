@@ -82,6 +82,96 @@
   <data name="Format_Time" xml:space="preserve">
     <value>HH:mm</value>
   </data>
+  <data name="Friends_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Friends_Added" xml:space="preserve">
+    <value>You and {0} are now friends.</value>
+  </data>
+  <data name="Friends_AddedNoName" xml:space="preserve">
+    <value>Added to friends.</value>
+  </data>
+  <data name="Friends_CodePlaceholder" xml:space="preserve">
+    <value>6-character code</value>
+  </data>
+  <data name="Friends_CreateCode" xml:space="preserve">
+    <value>Create code</value>
+  </data>
+  <data name="Friends_EditName" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="Friends_Empty" xml:space="preserve">
+    <value>No one here yet. Invite someone with a code below.</value>
+  </data>
+  <data name="Friends_ErrorGeneric" xml:space="preserve">
+    <value>Something went wrong. Try again.</value>
+  </data>
+  <data name="Friends_ErrorInvalidCode" xml:space="preserve">
+    <value>That code doesn't work. It may have expired or already been used.</value>
+  </data>
+  <data name="Friends_ErrorOwnCode" xml:space="preserve">
+    <value>That's your own code. Send it to someone else.</value>
+  </data>
+  <data name="Friends_HaveCode" xml:space="preserve">
+    <value>Got a code?</value>
+  </data>
+  <data name="Friends_InviteText" xml:space="preserve">
+    <value>Create a code and send it. It's valid for 7 days and works once.</value>
+  </data>
+  <data name="Friends_InviteTitle" xml:space="preserve">
+    <value>Invite someone</value>
+  </data>
+  <data name="Friends_ListTitle" xml:space="preserve">
+    <value>Friends</value>
+  </data>
+  <data name="Friends_NamePrompt" xml:space="preserve">
+    <value>How should your friends see you?</value>
+  </data>
+  <data name="Friends_NewCode" xml:space="preserve">
+    <value>New code</value>
+  </data>
+  <data name="Friends_NoName" xml:space="preserve">
+    <value>No name</value>
+  </data>
+  <data name="Friends_Remove" xml:space="preserve">
+    <value>Remove friend</value>
+  </data>
+  <data name="Friends_RemoveAccept" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Friends_RemoveConfirm" xml:space="preserve">
+    <value>Remove {0} from friends? You'll stop seeing each other's progress.</value>
+  </data>
+  <data name="Friends_ShareCode" xml:space="preserve">
+    <value>Share code</value>
+  </data>
+  <data name="Friends_ShareMessage" xml:space="preserve">
+    <value>Let's fast together in FastBuddy! My code: {0}</value>
+  </data>
+  <data name="Friends_SignedOutText" xml:space="preserve">
+    <value>Sign in to see how your friends are doing and cheer each other on.</value>
+  </data>
+  <data name="Friends_SignedOutTitle" xml:space="preserve">
+    <value>Fast together</value>
+  </data>
+  <data name="Friends_StatusFasting" xml:space="preserve">
+    <value>Fasting · {0} of {1}</value>
+  </data>
+  <data name="Friends_StatusGoalReached" xml:space="preserve">
+    <value>Goal reached · {0}</value>
+  </data>
+  <data name="Friends_StatusNotFasting" xml:space="preserve">
+    <value>Not fasting right now</value>
+  </data>
+  <data name="Friends_StatusUnknown" xml:space="preserve">
+    <value>No activity yet</value>
+  </data>
+  <data name="Friends_YourName" xml:space="preserve">
+    <value>Your name</value>
+  </data>
+  <data name="Friends_YourNameHint" xml:space="preserve">
+    <value>This is the name your friends see.</value>
+  </data>
   <data name="History_DeleteMessage" xml:space="preserve">
     <value>Delete the fast from {0}?</value>
   </data>
@@ -267,6 +357,9 @@
   </data>
   <data name="Stats_Total" xml:space="preserve">
     <value>Total</value>
+  </data>
+  <data name="Tab_Friends" xml:space="preserve">
+    <value>Friends</value>
   </data>
   <data name="Tab_History" xml:space="preserve">
     <value>History</value>
