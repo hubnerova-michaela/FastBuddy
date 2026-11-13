@@ -38,7 +38,7 @@
     <value>Opravdu smazat tento půst? Akci nelze vrátit.</value>
   </data>
   <data name="Edit_NotePlaceholder" xml:space="preserve">
-    <value>Jak ses cítil(a)?</value>
+    <value>Jak to šlo?</value>
   </data>
   <data name="Edit_PickPlan" xml:space="preserve">
     <value>Vyber plán</value>
@@ -242,7 +242,7 @@
     <value>Ukončit</value>
   </data>
   <data name="Timer_EndCongrats" xml:space="preserve">
-    <value>Gratuluju! Postil(a) ses {0}.</value>
+    <value>Gratuluju! Půst trval {0}.</value>
   </data>
   <data name="Timer_EndEarly" xml:space="preserve">
     <value>Do cíle zbývá ještě {0}. Opravdu ukončit?</value>
@@ -278,7 +278,7 @@
     <value>Poznámka (nepovinné)</value>
   </data>
   <data name="Timer_ReadyTitle" xml:space="preserve">
-    <value>Připraven(a) na půst?</value>
+    <value>Jdeme na půst?</value>
   </data>
   <data name="Timer_Remaining" xml:space="preserve">
     <value>Zbývá {0}</value>
@@ -290,7 +290,7 @@
     <value>Začít půst</value>
   </data>
   <data name="Timer_StartedEarlier" xml:space="preserve">
-    <value>Začal(a) jsem už dříve</value>
+    <value>Půst už začal dřív</value>
   </data>
   <data name="Timer_Streak" xml:space="preserve">
     <value>🔥 Série: {0}</value>

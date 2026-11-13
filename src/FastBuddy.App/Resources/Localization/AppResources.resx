@@ -290,7 +290,7 @@
     <value>Start fast</value>
   </data>
   <data name="Timer_StartedEarlier" xml:space="preserve">
-    <value>I started earlier</value>
+    <value>My fast started earlier</value>
   </data>
   <data name="Timer_Streak" xml:space="preserve">
     <value>🔥 Streak: {0}</value>
