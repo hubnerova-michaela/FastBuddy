@@ -60,6 +60,7 @@ public static class MauiProgram
 		s.AddSingleton<SyncEngine>();
 		s.AddSingleton<ISyncService, SupabaseSyncService>();
 		s.AddSingleton<IFriendsService, SupabaseFriendsService>();
+		s.AddSingleton<CheerAlerts>();
 
 		// --- doména ---
 		s.AddSingleton<FastService>();

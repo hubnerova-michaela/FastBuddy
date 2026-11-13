@@ -19,6 +19,39 @@
   <data name="Account_SignedOutHint" xml:space="preserve">
     <value>Signing in backs up your fasts and connects you with friends.</value>
   </data>
+  <data name="Cheer_Clap" xml:space="preserve">
+    <value>Well done!</value>
+  </data>
+  <data name="Cheer_Fire" xml:space="preserve">
+    <value>You're on fire!</value>
+  </data>
+  <data name="Cheer_Heart" xml:space="preserve">
+    <value>Thinking of you</value>
+  </data>
+  <data name="Cheer_InboxTitle" xml:space="preserve">
+    <value>Cheers for you</value>
+  </data>
+  <data name="Cheer_NotificationTitle" xml:space="preserve">
+    <value>{0} sent you a cheer</value>
+  </data>
+  <data name="Cheer_Party" xml:space="preserve">
+    <value>Congrats on your goal!</value>
+  </data>
+  <data name="Cheer_Send" xml:space="preserve">
+    <value>Cheer</value>
+  </data>
+  <data name="Cheer_SendTitle" xml:space="preserve">
+    <value>Cheer on {0}</value>
+  </data>
+  <data name="Cheer_Sent" xml:space="preserve">
+    <value>Sent! {0} will see your cheer.</value>
+  </data>
+  <data name="Cheer_Strong" xml:space="preserve">
+    <value>Keep going!</value>
+  </data>
+  <data name="Cheer_Thanks" xml:space="preserve">
+    <value>Thanks!</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>

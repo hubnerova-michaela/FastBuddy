@@ -23,7 +23,14 @@ public sealed record FriendStatus(
 /// <summary>Přítel: id účtu, jméno, které si sám nastavil, a jeho stav (null = ještě se nesynchronizoval).</summary>
 public sealed record Friend(string UserId, string DisplayName, FriendStatus? Status);
 
-public sealed record Cheer(Guid Id, string FromUserId, string ToUserId, string Emoji, string? Message, DateTimeOffset SentAt);
+/// <summary>Přijaté povzbuzení (emoji; text k němu doplní UI v jazyce příjemce).</summary>
+public sealed record Cheer(Guid Id, string FromUserId, string FromName, string Emoji, DateTimeOffset SentAt);
+
+/// <summary>Nabídka povzbuzení. Posílá se jen emoji, aby si ho každý přečetl ve svém jazyce.</summary>
+public static class CheerKinds
+{
+    public static readonly IReadOnlyList<string> Emojis = ["💪", "🔥", "👏", "❤️", "🎉"];
+}
 
 public enum FriendsError { InvalidCode, OwnCode, NotSignedIn, Network, Unknown }
 
@@ -69,6 +76,16 @@ public interface IFriendsService
 
     Task<string> GetMyNameAsync(CancellationToken ct = default);
     Task SetMyNameAsync(string name, CancellationToken ct = default);
+
+    /// <summary>Přišlo nové povzbuzení (živě přes Realtime; může přijít z vlákna na pozadí).</summary>
+    event EventHandler<Cheer>? CheerReceived;
+
+    Task SendCheerAsync(string friendId, string emoji, CancellationToken ct = default);
+
+    /// <summary>Nepřečtená povzbuzení, nejnovější první.</summary>
+    Task<IReadOnlyList<Cheer>> GetUnseenCheersAsync(CancellationToken ct = default);
+
+    Task MarkCheersSeenAsync(IReadOnlyCollection<Guid> ids, CancellationToken ct = default);
 
     /// <summary>Zapne odběr živých změn (Realtime); opakované volání nevadí.</summary>
     Task StartLiveAsync();

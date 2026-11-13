@@ -1,5 +1,7 @@
 using FastBuddy.App.Services;
 using FastBuddy.App.Services.Account;
+using FastBuddy.App.Services.Friends;
+using FastBuddy.Core.Friends;
 using FastBuddy.Core.Services;
 using FastBuddy.Core.Sync;
 
@@ -10,10 +12,13 @@ public partial class App : Application
 	private readonly IFastNotifications _notifications;
 	private readonly IAccountService _account;
 	private readonly ISyncService _sync;
+	private readonly IFriendsService _friends;
 
 	public App(ILocalizationService localization, IThemeService theme, IFastNotifications notifications,
-		IAccountService account, FastService fasts, ISyncService sync)
+		IAccountService account, FastService fasts, ISyncService sync, IFriendsService friends,
+		CheerAlerts cheerAlerts) // vytvořením se napojí na příchozí povzbuzení
 	{
+		_friends = friends;
 		_notifications = notifications;
 		_account = account;
 		_sync = sync;
@@ -51,11 +56,16 @@ public partial class App : Application
 	{
 		await _account.InitializeAsync(); // obnoví přihlášení na pozadí
 		_sync.RequestSync();
+		await _friends.StartLiveAsync(); // živý stav přátel a povzbuzení
 	}
+
+	// V pozadí systém spojení stejně ukončí – zavřeme ho sami a po návratu otevřeme znovu.
+	protected override void OnSleep() => _ = _friends.StopLiveAsync();
 
 	protected override void OnResume()
 	{
 		_sync.RequestSync();
+		_ = _friends.StartLiveAsync();
 		_ = _notifications.RescheduleAsync();
 	}
 }

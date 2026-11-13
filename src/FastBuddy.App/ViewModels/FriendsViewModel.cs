@@ -51,6 +51,13 @@ public sealed partial class FriendItem : ObservableObject
 	}
 }
 
+/// <summary>Přijaté povzbuzení v seznamu.</summary>
+public sealed record CheerItem(Guid Id, string Text, string Detail)
+{
+	public static CheerItem From(Cheer c) => new(c.Id, CheerText.Full(c.Emoji),
+		$"{(string.IsNullOrWhiteSpace(c.FromName) ? AppResources.Friends_NoName : c.FromName)} · {Format.LocalTime(c.SentAt)}");
+}
+
 public sealed partial class FriendsViewModel : ObservableObject
 {
 	private const int MaxNameLength = 40;
@@ -82,12 +89,20 @@ public sealed partial class FriendsViewModel : ObservableObject
 			_dirty = true;
 			if (_visible) _ = LoadAsync();
 		});
+		_friends.CheerReceived += (_, cheer) => MainThread.BeginInvokeOnMainThread(() =>
+		{
+			if (Cheers.Any(c => c.Id == cheer.Id)) return;
+			Cheers.Insert(0, CheerItem.From(cheer));
+			HasCheers = true;
+		});
 	}
 
 	public ObservableCollection<FriendItem> Friends { get; } = [];
+	public ObservableCollection<CheerItem> Cheers { get; } = [];
 
 	[ObservableProperty] public partial bool IsSignedIn { get; set; }
 	[ObservableProperty] public partial bool HasFriends { get; set; }
+	[ObservableProperty] public partial bool HasCheers { get; set; }
 	[ObservableProperty] public partial bool IsLoaded { get; set; }
 	[ObservableProperty] public partial bool IsRefreshing { get; set; }
 	[ObservableProperty] public partial bool IsBusy { get; set; }
@@ -135,6 +150,10 @@ public sealed partial class FriendsViewModel : ObservableObject
 			Friends.Clear();
 			foreach (var f in list) Friends.Add(new FriendItem(f, now));
 			HasFriends = Friends.Count > 0;
+			var cheers = await _friends.GetUnseenCheersAsync();
+			Cheers.Clear();
+			foreach (var c in cheers) Cheers.Add(CheerItem.From(c));
+			HasCheers = Cheers.Count > 0;
 			if (string.IsNullOrEmpty(MyName)) MyName = await _friends.GetMyNameAsync();
 			_dirty = false;
 			Error = null;
@@ -185,6 +204,31 @@ public sealed partial class FriendsViewModel : ObservableObject
 	});
 
 	[RelayCommand]
+	private async Task SendCheerAsync(FriendItem item)
+	{
+		var options = CheerKinds.Emojis.Select(e => (Emoji: e, Label: CheerText.Full(e))).ToList();
+		var choice = await _dialogs.ActionSheetAsync(string.Format(AppResources.Cheer_SendTitle, item.Name), null,
+			options.Select(o => o.Label).ToArray());
+		var emoji = options.FirstOrDefault(o => o.Label == choice).Emoji;
+		if (emoji is null) return;
+		await Busy(async () =>
+		{
+			await _friends.SendCheerAsync(item.UserId, emoji);
+			Message = string.Format(AppResources.Cheer_Sent, item.Name);
+		});
+	}
+
+	[RelayCommand]
+	private async Task DismissCheersAsync()
+	{
+		var ids = Cheers.Select(c => c.Id).ToList();
+		Cheers.Clear();
+		HasCheers = false;
+		try { await _friends.MarkCheersSeenAsync(ids); }
+		catch (FriendsException) { } // nevadí – příště se ukážou znovu
+	}
+
+	[RelayCommand]
 	private async Task FriendOptionsAsync(FriendItem item)
 	{
 		var choice = await _dialogs.ActionSheetAsync(item.Name, AppResources.Friends_Remove);
@@ -215,7 +259,8 @@ public sealed partial class FriendsViewModel : ObservableObject
 	{
 		IsSignedIn = _account.IsSignedIn;
 		Friends.Clear();
-		HasFriends = false;
+		Cheers.Clear();
+		HasFriends = HasCheers = false;
 		IsLoaded = false;
 		MyName = "";
 		InviteCode = null;

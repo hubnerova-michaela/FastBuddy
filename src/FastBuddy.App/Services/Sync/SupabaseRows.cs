@@ -80,3 +80,16 @@ public sealed class FriendshipRemoteRow : BaseModel
 	[Column("user_id")] public Guid UserId { get; set; }
 	[Column("friend_id")] public Guid FriendId { get; set; }
 }
+
+/// <summary>Řádek tabulky <c>public.cheers</c> – povzbuzení mezi přáteli.</summary>
+[Table("cheers")]
+public sealed class CheerRemoteRow : BaseModel
+{
+	[PrimaryKey("id", true)] public Guid Id { get; set; }
+	[Column("from_user")] public Guid FromUser { get; set; }
+	[Column("to_user")] public Guid ToUser { get; set; }
+	[Column("emoji")] public string Emoji { get; set; } = "";
+	// Čas vytvoření nastaví server.
+	[Column("created_at", JsonIgnoreCondition.Never, true, true)] public DateTimeOffset CreatedAt { get; set; }
+	[Column("seen_at", JsonIgnoreCondition.Never)] public DateTimeOffset? SeenAt { get; set; }
+}

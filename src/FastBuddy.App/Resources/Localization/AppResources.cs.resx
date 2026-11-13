@@ -19,6 +19,39 @@
   <data name="Account_SignedOutHint" xml:space="preserve">
     <value>Přihlášení zálohuje tvoje půsty a propojí tě s přáteli.</value>
   </data>
+  <data name="Cheer_Clap" xml:space="preserve">
+    <value>Paráda!</value>
+  </data>
+  <data name="Cheer_Fire" xml:space="preserve">
+    <value>Jedeš!</value>
+  </data>
+  <data name="Cheer_Heart" xml:space="preserve">
+    <value>Myslím na tebe</value>
+  </data>
+  <data name="Cheer_InboxTitle" xml:space="preserve">
+    <value>Povzbuzení pro tebe</value>
+  </data>
+  <data name="Cheer_NotificationTitle" xml:space="preserve">
+    <value>{0} ti posílá povzbuzení</value>
+  </data>
+  <data name="Cheer_Party" xml:space="preserve">
+    <value>Gratuluju k cíli!</value>
+  </data>
+  <data name="Cheer_Send" xml:space="preserve">
+    <value>Povzbudit</value>
+  </data>
+  <data name="Cheer_SendTitle" xml:space="preserve">
+    <value>Povzbudit: {0}</value>
+  </data>
+  <data name="Cheer_Sent" xml:space="preserve">
+    <value>Odesláno! {0} uvidí tvoje povzbuzení.</value>
+  </data>
+  <data name="Cheer_Strong" xml:space="preserve">
+    <value>Vydrž!</value>
+  </data>
+  <data name="Cheer_Thanks" xml:space="preserve">
+    <value>Díky!</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Zrušit</value>
   </data>

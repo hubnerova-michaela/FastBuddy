@@ -27,6 +27,31 @@
 
                 <VerticalStackLayout Spacing="12" IsVisible="{Binding IsSignedIn}">
 
+                    <!-- Přijatá povzbuzení -->
+                    <Border Style="{StaticResource Card}" IsVisible="{Binding HasCheers}">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Offset="0" Color="{AppThemeBinding Light={StaticResource SurfaceSoftLight}, Dark={StaticResource SurfaceSoftDark}}" />
+                                <GradientStop Offset="1" Color="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="{x:Static res:AppResources.Cheer_InboxTitle}" FontSize="17" FontFamily="OpenSansSemibold" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Cheers}" Spacing="8">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:CheerItem">
+                                        <VerticalStackLayout Spacing="0">
+                                            <Label Text="{Binding Text}" FontSize="18" />
+                                            <Label Text="{Binding Detail}" Style="{StaticResource Caption}" />
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <Button Text="{x:Static res:AppResources.Cheer_Thanks}" Command="{Binding DismissCheersCommand}"
+                                    Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" Padding="20,0" HeightRequest="40" />
+                        </VerticalStackLayout>
+                    </Border>
+
                     <!-- Seznam přátel -->
                     <Label Text="{x:Static res:AppResources.Friends_ListTitle}" Style="{StaticResource Caption}" Margin="4,0" />
                     <VerticalStackLayout BindableLayout.ItemsSource="{Binding Friends}" Spacing="12">
@@ -45,11 +70,18 @@
                                             <Label Text="{Binding StatusText}" Style="{StaticResource Caption}" />
                                             <ProgressBar Progress="{Binding Progress}" IsVisible="{Binding IsFasting}" Margin="0,4,0,0" />
                                         </VerticalStackLayout>
-                                        <VerticalStackLayout Grid.Column="2" Spacing="2" VerticalOptions="Center">
+                                        <VerticalStackLayout Grid.Column="2" Spacing="4" VerticalOptions="Center">
                                             <Label Text="{Binding StreakText}" FontSize="15" HorizontalOptions="End" />
-                                            <Button Text="•••" Style="{StaticResource LinkButton}" Padding="8,0" HeightRequest="36"
-                                                    Command="{Binding FriendOptionsCommand, Source={RelativeSource AncestorType={x:Type vm:FriendsViewModel}}, x:DataType=vm:FriendsViewModel}"
-                                                    CommandParameter="{Binding .}" />
+                                            <HorizontalStackLayout Spacing="2" HorizontalOptions="End">
+                                                <Button Text="👏" FontSize="20" Style="{StaticResource SecondaryButton}" Padding="0"
+                                                        WidthRequest="44" HeightRequest="40" CornerRadius="20"
+                                                        SemanticProperties.Description="{x:Static res:AppResources.Cheer_Send}"
+                                                        Command="{Binding SendCheerCommand, Source={RelativeSource AncestorType={x:Type vm:FriendsViewModel}}, x:DataType=vm:FriendsViewModel}"
+                                                        CommandParameter="{Binding .}" AutomationId="CheerButton" />
+                                                <Button Text="•••" Style="{StaticResource LinkButton}" Padding="6,0" HeightRequest="40"
+                                                        Command="{Binding FriendOptionsCommand, Source={RelativeSource AncestorType={x:Type vm:FriendsViewModel}}, x:DataType=vm:FriendsViewModel}"
+                                                        CommandParameter="{Binding .}" />
+                                            </HorizontalStackLayout>
                                         </VerticalStackLayout>
                                     </Grid>
                                 </Border>
