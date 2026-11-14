@@ -36,7 +36,8 @@ public sealed record SyncResult(bool Skipped, int Pushed, int Pulled);
 /// Jedno kolo offline-first synchronizace:
 /// 1) nahraje lokální změny (Pending) a označí je jako Synced,
 /// 2) stáhne změny ze serveru od posledního checkpointu (last-write-wins podle UpdatedAt),
-/// 3) zveřejní můj stav pro přátele.
+/// 3) fyzicky odstraní smazané půsty, o jejichž smazání už server ví,
+/// 4) zveřejní můj stav pro přátele.
 /// Lokální SQLite zůstává zdrojem pravdy pro UI; síť je jen doplněk.
 /// </summary>
 public sealed class SyncEngine(
@@ -86,7 +87,11 @@ public sealed class SyncEngine(
         if (applied > 0)
             fasts.NotifyChangedExternally(); // UI se obnoví, další synchronizace se nevyvolá
 
-        // 3) Veřejný stav pro přátele
+        // 3) Úklid: smazané půsty, o kterých už server ví, odstranit z telefonu.
+        //    Až po stažení a posunu checkpointu, aby se je další stažení nepokusilo vrátit.
+        await repo.PurgeSyncedTombstonesAsync(me);
+
+        // 4) Veřejný stav pro přátele
         await remote.UpsertStatusAsync(await BuildStatusAsync(me), ct);
 
         return new SyncResult(false, pending.Count, applied);

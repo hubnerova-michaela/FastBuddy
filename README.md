@@ -51,10 +51,24 @@ Lokální SQLite je jediný zdroj dat pro UI, server je záloha a most k přáte
    který se během nahrávání znovu změnil,
 2. **pull** – stáhne záznamy se `server_updated_at` novějším než checkpoint
    (`sync_checkpoint:<userId>` v tabulce `meta`), přednost má novější `UpdatedAt`,
-3. **status** – zapíše veřejný stav (drží půst, začátek, cíl, série) do tabulky `statuses`.
+3. **úklid** – fyzicky smaže (`DELETE`) půsty označené jako smazané, o kterých už server ví,
+4. **status** – zapíše veřejný stav (drží půst, začátek, cíl, série) do tabulky `statuses`.
 
 Spouští se po změně (s debounce), po přihlášení, při startu a návratu aplikace do popředí
-a po obnovení připojení. ID záznamů generuje klient (GUID), mazání je měkké (`IsDeleted`).
+a po obnovení připojení. ID záznamů generuje klient (GUID).
+
+### CRUD nad místní databází
+
+| Operace | V aplikaci | SQLite |
+|---|---|---|
+| Create | zahájení půstu (i zpětně) | `INSERT` (`InsertAsync`) |
+| Read | časovač, historie, statistiky, detail | `SELECT` (`GetActiveAsync`, `GetHistoryAsync`, `GetAsync`) |
+| Update | ukončení, úprava plánu, časů a poznámky | `UPDATE` (`UpdateAsync`) |
+| Delete | smazání z historie nebo z úpravy | `DELETE` (`PurgeAsync`, `PurgeSyncedTombstonesAsync`) |
+
+**Mazání:** bez účtu se půst, který nikdy nebyl na serveru (`IsOnServer = 0`), smaže z databáze
+hned. Jinak se nejdřív jen označí (`IsDeleted`), aby se smazání dostalo na server, a řádek
+z telefonu odstraní synchronizace v kroku úklidu – jinak by ho další stažení vrátilo.
 
 ### Účet a identita
 

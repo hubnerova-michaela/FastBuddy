@@ -22,6 +22,7 @@ internal sealed class FastRow
     [Indexed] public long UpdatedAtUtc { get; set; }
     public bool IsDeleted { get; set; }
     [Indexed] public int SyncState { get; set; }
+    public bool IsOnServer { get; set; }
 
     public static FastRow From(Fast f) => new()
     {
@@ -36,6 +37,7 @@ internal sealed class FastRow
         UpdatedAtUtc = f.UpdatedAt.UtcTicks,
         IsDeleted = f.IsDeleted,
         SyncState = (int)f.SyncState,
+        IsOnServer = f.IsOnServer,
     };
 
     public Fast ToModel() => new()
@@ -51,6 +53,7 @@ internal sealed class FastRow
         UpdatedAt = Utc(UpdatedAtUtc),
         IsDeleted = IsDeleted,
         SyncState = (SyncState)SyncState,
+        IsOnServer = IsOnServer,
     };
 
     private static DateTimeOffset Utc(long ticks) => new(ticks, TimeSpan.Zero);

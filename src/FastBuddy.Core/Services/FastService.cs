@@ -87,9 +87,21 @@ public sealed class FastService(IFastRepository repo, IClock clock, ICurrentUser
         return fast;
     }
 
+    /// <summary>
+    /// Smaže půst. Bez účtu a pokud půst nikdy nebyl na serveru, zmizí z databáze hned.
+    /// Jinak se nejdřív jen označí jako smazaný (aby se smazání dostalo na server)
+    /// a z telefonu ho fyzicky odstraní až synchronizace, viz <see cref="SyncEngine"/>.
+    /// </summary>
     public async Task DeleteAsync(Guid id)
     {
         var fast = await LoadOwnedAsync(id);
+        if (!user.IsAuthenticated && !fast.IsOnServer)
+        {
+            await repo.PurgeAsync(fast.Id);
+            OnChanged();
+            return;
+        }
+
         fast.IsDeleted = true;
         Touch(fast, clock.UtcNow);
         await repo.UpdateAsync(fast);

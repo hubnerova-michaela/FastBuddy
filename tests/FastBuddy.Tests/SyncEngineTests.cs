@@ -25,8 +25,12 @@ internal sealed class FakeRemote : IRemoteFastStore
     public int UpsertCalls { get; private set; }
     public IReadOnlyCollection<RemoteFast> Rows => _rows.Values;
 
+    /// <summary>Simulace výpadku sítě – nahrávání selže.</summary>
+    public bool Offline { get; set; }
+
     public Task UpsertAsync(IReadOnlyList<Fast> fasts, CancellationToken ct)
     {
+        if (Offline) throw new HttpRequestException("offline");
         UpsertCalls++;
         foreach (var f in fasts) Put(f);
         return Task.CompletedTask;
@@ -207,5 +211,80 @@ public class SyncEngineTests
 
         Assert.Null(await t.Repo.GetAsync(mine.Id));
         Assert.NotNull(await t.Repo.GetAsync(other.Id));
+    }
+
+    [Fact]
+    public async Task Deleted_fast_is_uploaded_then_removed_from_the_phone()
+    {
+        await using var t = new TestDb();
+        var (engine, svc, remote) = Create(t);
+        var fast = await svc.StartAsync(FastPlan.SixteenEight);
+        await engine.SyncAsync();
+
+        t.Clock.Advance(TimeSpan.FromMinutes(5));
+        await svc.DeleteAsync(fast.Id);
+        Assert.NotNull(await t.Repo.GetAsync(fast.Id)); // zatím jen označený
+
+        await engine.SyncAsync();
+
+        Assert.True(Assert.Single(remote.Rows).Fast.IsDeleted); // server o smazání ví
+        Assert.Null(await t.Repo.GetAsync(fast.Id));            // a z telefonu zmizel
+
+        await engine.SyncAsync(); // další kolo ho nevrátí
+        Assert.Null(await t.Repo.GetAsync(fast.Id));
+    }
+
+    [Fact]
+    public async Task Deleted_fast_stays_marked_while_offline()
+    {
+        await using var t = new TestDb();
+        var (engine, svc, remote) = Create(t);
+        var fast = await svc.StartAsync(FastPlan.SixteenEight);
+        await engine.SyncAsync();
+        t.Clock.Advance(TimeSpan.FromMinutes(5));
+        await svc.DeleteAsync(fast.Id);
+
+        remote.Offline = true;
+        await Assert.ThrowsAsync<HttpRequestException>(() => engine.SyncAsync());
+        Assert.True((await t.Repo.GetAsync(fast.Id))!.IsDeleted);
+
+        remote.Offline = false;
+        await engine.SyncAsync();
+        Assert.True(Assert.Single(remote.Rows).Fast.IsDeleted);
+        Assert.Null(await t.Repo.GetAsync(fast.Id));
+    }
+
+    [Fact]
+    public async Task Deletion_from_another_device_removes_the_fast_here()
+    {
+        await using var t = new TestDb();
+        var (engine, svc, remote) = Create(t);
+        var fast = await svc.StartAsync(FastPlan.SixteenEight);
+        await engine.SyncAsync();
+
+        var deleted = FakeRemote.Clone(fast, updatedAt: fast.UpdatedAt.AddMinutes(10));
+        deleted.IsDeleted = true;
+        remote.Put(deleted);
+        await engine.SyncAsync();
+
+        Assert.Null(await t.Repo.GetAsync(fast.Id));
+    }
+
+    [Fact]
+    public async Task Full_download_after_sign_in_does_not_keep_deleted_fasts()
+    {
+        await using var t = new TestDb();
+        var (engine, _, remote) = Create(t);
+        var gone = new Fast
+        {
+            Id = Guid.NewGuid(), OwnerId = Me, PlanType = FastPlanType.SixteenEight, TargetMinutes = 960,
+            StartedAt = t.Clock.UtcNow.AddDays(-2), EndedAt = t.Clock.UtcNow.AddDays(-1),
+            CreatedAt = t.Clock.UtcNow.AddDays(-2), UpdatedAt = t.Clock.UtcNow.AddDays(-1), IsDeleted = true,
+        };
+        remote.Put(gone);
+
+        await engine.SyncAsync(); // bez checkpointu = stáhne všechno
+
+        Assert.Null(await t.Repo.GetAsync(gone.Id));
     }
 }

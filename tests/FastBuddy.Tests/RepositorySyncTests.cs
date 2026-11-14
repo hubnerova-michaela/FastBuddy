@@ -34,8 +34,48 @@ public class RepositorySyncTests
         await svc.UpdateAsync(fast.Id, FastPlan.EighteenSix, fast.StartedAt, null, "změna během uploadu");
         await t.Repo.MarkSyncedAsync(fast.Id, sentVersion);
 
-        Assert.Equal(SyncState.Pending, (await t.Repo.GetAsync(fast.Id))!.SyncState);
+        var loaded = (await t.Repo.GetAsync(fast.Id))!;
+        Assert.Equal(SyncState.Pending, loaded.SyncState);
+        Assert.True(loaded.IsOnServer); // nahraný byl, jen ve starší verzi
     }
+
+    [Fact]
+    public async Task Upgrading_from_schema_1_marks_synced_and_account_fasts_as_on_server()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"fastbuddy-migration-{Guid.NewGuid():N}.db3");
+        try
+        {
+            // Databáze ve tvaru verze 1 (bez sloupce IsOnServer).
+            using (var old = new SQLite.SQLiteConnection(path))
+            {
+                old.Execute("""
+                    CREATE TABLE fasts (Id varchar(36) primary key not null, OwnerId varchar not null,
+                      PlanType integer, TargetMinutes integer, StartedAtUtc bigint, EndedAtUtc bigint, Note varchar(2000),
+                      CreatedAtUtc bigint, UpdatedAtUtc bigint, IsDeleted integer, SyncState integer)
+                    """);
+                void Insert(Guid id, string owner, int syncState) => old.Execute(
+                    "INSERT INTO fasts VALUES (?, ?, 0, 960, 1, NULL, NULL, 1, 1, 0, ?)", id.ToString(), owner, syncState);
+                Insert(LocalNew, "local:abc", 0);
+                Insert(LocalSynced, "local:abc", 1);
+                Insert(AccountPending, "account-1", 0);
+                old.Execute("PRAGMA user_version = 1");
+            }
+
+            var db = new AppDatabase(path);
+            var repo = new SqliteFastRepository(db);
+            Assert.False((await repo.GetAsync(LocalNew))!.IsOnServer);
+            Assert.True((await repo.GetAsync(LocalSynced))!.IsOnServer);
+            Assert.True((await repo.GetAsync(AccountPending))!.IsOnServer);
+            await db.DisposeAsync();
+        }
+        finally
+        {
+            foreach (var f in new[] { path, path + "-wal", path + "-shm" })
+                if (File.Exists(f)) File.Delete(f);
+        }
+    }
+
+    private static readonly Guid LocalNew = Guid.NewGuid(), LocalSynced = Guid.NewGuid(), AccountPending = Guid.NewGuid();
 
     [Fact]
     public async Task Local_user_id_is_stable()

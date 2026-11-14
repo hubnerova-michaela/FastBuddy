@@ -86,7 +86,7 @@ public class FastServiceTests
     }
 
     [Fact]
-    public async Task Delete_is_soft_and_hidden_from_queries_but_pending_for_sync()
+    public async Task Delete_without_account_removes_the_row_from_the_database()
     {
         await using var t = new TestDb();
         var svc = t.Service();
@@ -97,6 +97,37 @@ public class FastServiceTests
         await svc.DeleteAsync(fast.Id);
 
         Assert.Empty(await svc.GetHistoryAsync());
+        Assert.Null(await t.Repo.GetAsync(fast.Id));
+        Assert.Empty(await t.Repo.GetPendingSyncAsync());
+    }
+
+    [Fact]
+    public async Task Delete_of_a_fast_already_on_the_server_keeps_a_tombstone_until_uploaded()
+    {
+        // Např. po odhlášení ze strany serveru: půsty účtu přejdou na lokálního uživatele,
+        // ale server je má – smazání se mu musí po dalším přihlášení oznámit.
+        await using var t = new TestDb();
+        var svc = t.Service();
+        var fast = await svc.StartAsync(FastPlan.SixteenEight);
+        await t.Repo.MarkSyncedAsync(fast.Id, fast.UpdatedAt);
+
+        await svc.DeleteAsync(fast.Id);
+
+        Assert.Null(await svc.GetActiveAsync());
+        var pending = await t.Repo.GetPendingSyncAsync();
+        Assert.Contains(pending, f => f.Id == fast.Id && f.IsDeleted);
+    }
+
+    [Fact]
+    public async Task Delete_when_signed_in_keeps_a_tombstone_for_sync()
+    {
+        await using var t = new TestDb();
+        var svc = new FastService(t.Repo, t.Clock, new SignedInUser("account-1"), t.Sync);
+        var fast = await svc.StartAsync(FastPlan.SixteenEight);
+
+        await svc.DeleteAsync(fast.Id);
+
+        Assert.Null(await svc.GetActiveAsync());
         var pending = await t.Repo.GetPendingSyncAsync();
         Assert.Contains(pending, f => f.Id == fast.Id && f.IsDeleted);
     }

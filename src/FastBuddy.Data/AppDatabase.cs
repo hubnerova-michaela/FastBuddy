@@ -9,7 +9,7 @@ namespace FastBuddy.Data;
 /// </summary>
 public sealed class AppDatabase : IAsyncDisposable, IKeyValueStore
 {
-    public const int SchemaVersion = 1;
+    public const int SchemaVersion = 2;
 
     private readonly SQLiteAsyncConnection _db;
     private readonly Lazy<Task> _init;
@@ -33,7 +33,16 @@ public sealed class AppDatabase : IAsyncDisposable, IKeyValueStore
         await _db.CreateTablesAsync(CreateFlags.None, typeof(FastRow), typeof(MetaRow)).ConfigureAwait(false);
 
         var version = await _db.ExecuteScalarAsync<int>("PRAGMA user_version").ConfigureAwait(false);
-        // Budoucí migrace: if (version < 2) { ... }
+        if (version < 2)
+        {
+            // Nový sloupec IsOnServer (CreateTables ho přidal, u starých řádků je NULL).
+            // Synchronizované půsty a půsty účtu na serveru jsou; u lokálních to nevíme jistě,
+            // a tak ty předtím synchronizované (SyncState = 1) bereme také jako nahrané.
+            await _db.ExecuteAsync(
+                "UPDATE fasts SET IsOnServer = CASE WHEN SyncState = 1 OR OwnerId NOT LIKE 'local:%' THEN 1 ELSE 0 END")
+                .ConfigureAwait(false);
+        }
+        // Další migrace: if (version < 3) { ... }
         if (version != SchemaVersion)
             await _db.ExecuteAsync($"PRAGMA user_version = {SchemaVersion}").ConfigureAwait(false);
     }

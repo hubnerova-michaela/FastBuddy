@@ -51,7 +51,16 @@ public sealed class SqliteFastRepository(AppDatabase database) : IFastRepository
     public async Task PurgeAsync(Guid id)
     {
         var db = await database.GetAsync();
-        await db.DeleteAsync<FastRow>(id);
+        await db.ExecuteAsync("DELETE FROM fasts WHERE Id = ?", id);
+    }
+
+    public async Task<int> PurgeSyncedTombstonesAsync(string ownerId)
+    {
+        var db = await database.GetAsync();
+        // Jen smazané a zároveň synchronizované – server o smazání už ví, řádek v telefonu je zbytečný.
+        return await db.ExecuteAsync(
+            "DELETE FROM fasts WHERE OwnerId = ? AND IsDeleted = 1 AND SyncState = ?",
+            ownerId, (int)SyncState.Synced);
     }
 
     public async Task<IReadOnlyList<Fast>> GetPendingSyncAsync()
@@ -65,10 +74,10 @@ public sealed class SqliteFastRepository(AppDatabase database) : IFastRepository
     public async Task MarkSyncedAsync(Guid id, DateTimeOffset updatedAt)
     {
         var db = await database.GetAsync();
-        // Jen pokud se záznam mezitím lokálně nezměnil.
+        // Na serveru je záznam teď vždy; Synced ale jen pokud se mezitím lokálně nezměnil.
         await db.ExecuteAsync(
-            "UPDATE fasts SET SyncState = ? WHERE Id = ? AND UpdatedAtUtc = ?",
-            (int)SyncState.Synced, id, updatedAt.UtcTicks);
+            "UPDATE fasts SET IsOnServer = 1, SyncState = CASE WHEN UpdatedAtUtc = ? THEN ? ELSE SyncState END WHERE Id = ?",
+            updatedAt.UtcTicks, (int)SyncState.Synced, id);
     }
 
     public async Task<int> AdoptAsync(string fromOwnerId, string toOwnerId)
@@ -94,10 +103,19 @@ public sealed class SqliteFastRepository(AppDatabase database) : IFastRepository
         {
             var local = conn.Find<FastRow>(remote.Id);
             if (local is not null && local.UpdatedAtUtc >= remote.UpdatedAt.UtcTicks)
-                return; // lokální verze je stejná nebo novější
+            {
+                // Lokální verze je stejná nebo novější – jen si poznamenat, že záznam na serveru je.
+                if (!local.IsOnServer)
+                {
+                    local.IsOnServer = true;
+                    conn.Update(local);
+                }
+                return;
+            }
 
             var row = FastRow.From(remote);
             row.SyncState = (int)SyncState.Synced;
+            row.IsOnServer = true;
             conn.InsertOrReplace(row);
             applied = true;
         });

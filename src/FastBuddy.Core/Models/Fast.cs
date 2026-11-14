@@ -26,6 +26,11 @@ public sealed class Fast
     /// <summary>Měkké smazání (tombstone) – aby se smazání propsalo i na server.</summary>
     public bool IsDeleted { get; set; }
     public SyncState SyncState { get; set; } = SyncState.Pending;
+    /// <summary>
+    /// Záznam už aspoň jednou byl na serveru (nahraný nebo stažený). Dokud ne,
+    /// jde ho bez účtu smazat z telefonu rovnou – server o něm neví.
+    /// </summary>
+    public bool IsOnServer { get; set; }
 
     // --- odvozené hodnoty ---
     public FastPlan Plan => FastPlan.From(PlanType, TargetMinutes);
