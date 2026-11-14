@@ -80,6 +80,12 @@ public sealed class SqliteFastRepository(AppDatabase database) : IFastRepository
             toOwnerId, (int)SyncState.Pending, fromOwnerId);
     }
 
+    public async Task<int> DeleteOwnedAsync(string ownerId)
+    {
+        var db = await database.GetAsync();
+        return await db.ExecuteAsync("DELETE FROM fasts WHERE OwnerId = ?", ownerId);
+    }
+
     public async Task<bool> UpsertFromRemoteAsync(Fast remote)
     {
         var db = await database.GetAsync();

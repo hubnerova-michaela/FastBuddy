@@ -11,7 +11,7 @@
     <value>Odhlásit se</value>
   </data>
   <data name="Account_SignOutConfirm" xml:space="preserve">
-    <value>Odhlásit se? Půsty zůstanou v telefonu i v účtu.</value>
+    <value>Odhlásit se? Půsty zůstanou bezpečně v tvém účtu a po dalším přihlášení se zase objeví.</value>
   </data>
   <data name="Account_SignedInAs" xml:space="preserve">
     <value>Účet: {0}</value>
@@ -322,6 +322,9 @@
   <data name="SignIn_Intro" xml:space="preserve">
     <value>Pošleme ti e-mailem 6místný kód. Žádné heslo není potřeba.</value>
   </data>
+  <data name="SignIn_IntroRegister" xml:space="preserve">
+    <value>Zadej svůj e-mail a pošleme ti 6místný kód. Žádné heslo není potřeba.</value>
+  </data>
   <data name="SignIn_Resend" xml:space="preserve">
     <value>Poslat znovu</value>
   </data>
@@ -334,8 +337,29 @@
   <data name="SignIn_Title" xml:space="preserve">
     <value>Přihlášení</value>
   </data>
+  <data name="SignIn_TitleRegister" xml:space="preserve">
+    <value>Založit účet</value>
+  </data>
   <data name="SignIn_Verify" xml:space="preserve">
     <value>Přihlásit se</value>
+  </data>
+  <data name="SignOut_Anyway" xml:space="preserve">
+    <value>Odhlásit a přijít o neuložené změny</value>
+  </data>
+  <data name="SignOut_BackupFailed" xml:space="preserve">
+    <value>Půsty nejde zálohovat – telefon asi není online.</value>
+  </data>
+  <data name="SignOut_EndFastAccept" xml:space="preserve">
+    <value>Ukončit a odhlásit</value>
+  </data>
+  <data name="SignOut_EndFastMessage" xml:space="preserve">
+    <value>Než tě odhlásíme, půst teď ukončíme a uložíme do tvého účtu.</value>
+  </data>
+  <data name="SignOut_EndFastTitle" xml:space="preserve">
+    <value>Ještě ti běží půst</value>
+  </data>
+  <data name="SignOut_Retry" xml:space="preserve">
+    <value>Zkusit znovu</value>
   </data>
   <data name="Stages_CurrentlyIn" xml:space="preserve">
     <value>Právě jsi ve fázi {0}.</value>
@@ -487,6 +511,12 @@
   <data name="Timer_WhatHappens" xml:space="preserve">
     <value>Co se v těle děje během půstu? ›</value>
   </data>
+  <data name="Welcome_CreateAccount" xml:space="preserve">
+    <value>Založit účet</value>
+  </data>
+  <data name="Welcome_HaveAccount" xml:space="preserve">
+    <value>Mám účet – přihlásit se</value>
+  </data>
   <data name="Welcome_Hint" xml:space="preserve">
     <value>Přihlásit se můžeš kdykoli později v Nastavení.</value>
   </data>
@@ -498,9 +528,6 @@
   </data>
   <data name="Welcome_PointLocal" xml:space="preserve">
     <value>Časovač, fáze půstu a statistiky fungují hned, i bez účtu.</value>
-  </data>
-  <data name="Welcome_SignIn" xml:space="preserve">
-    <value>Přihlásit se nebo založit účet</value>
   </data>
   <data name="Welcome_Skip" xml:space="preserve">
     <value>Pokračovat bez účtu</value>

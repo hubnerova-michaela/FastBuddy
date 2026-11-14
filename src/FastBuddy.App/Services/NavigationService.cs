@@ -13,6 +13,8 @@ public sealed class ShellNavigationService : INavigationService
 	public const string EditRoute = "edit";
 	public const string StagesRoute = "stages";
 	public const string SignInRoute = "signin";
+	/// <summary>Stejná stránka jako přihlášení, jen s textem pro založení účtu.</summary>
+	public const string RegisterRoute = "signin?mode=register";
 
 	public Task GoToSignInAsync() => Shell.Current.GoToAsync(SignInRoute);
 

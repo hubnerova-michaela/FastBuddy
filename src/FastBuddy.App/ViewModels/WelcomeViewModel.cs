@@ -5,7 +5,8 @@ namespace FastBuddy.App.ViewModels;
 
 /// <summary>
 /// Uvítání při úplně prvním spuštění: nabídne přihlášení (záloha, přátelé), ale nenutí ho.
-/// Ukáže se jen jednou a jen tomu, kdo ještě není přihlášený.
+/// Ukáže se při spuštění tomu, kdo není přihlášený a nezvolil „pokračovat bez účtu“
+/// (tedy nováčkům a po odhlášení).
 /// </summary>
 public sealed partial class WelcomeViewModel(IPreferences preferences)
 {
@@ -15,22 +16,29 @@ public sealed partial class WelcomeViewModel(IPreferences preferences)
 		!isSignedIn && !preferences.Get(DoneKey, false);
 
 	[RelayCommand]
-	private void SignIn() => Finish(signIn: true);
+	private void SignIn() => Finish(ShellNavigationService.SignInRoute);
 
 	[RelayCommand]
-	private void Skip() => Finish(signIn: false);
+	private void CreateAccount() => Finish(ShellNavigationService.RegisterRoute);
 
-	private void Finish(bool signIn)
+	/// <summary>Host: uvítání už se neukáže (dokud se někdo nepřihlásí a zase neodhlásí).</summary>
+	[RelayCommand]
+	private void Skip()
 	{
 		preferences.Set(DoneKey, true);
+		Finish(route: null);
+	}
+
+	private static void Finish(string? route)
+	{
 		var shell = new AppShell();
-		if (signIn)
+		if (route is not null)
 		{
 			// Na přihlášení přejdeme, až je Shell v okně (dřív navigace nefunguje).
 			void OnLoaded(object? sender, EventArgs e)
 			{
 				shell.Loaded -= OnLoaded;
-				_ = shell.GoToAsync(ShellNavigationService.SignInRoute);
+				_ = shell.GoToAsync(route);
 			}
 			shell.Loaded += OnLoaded;
 		}

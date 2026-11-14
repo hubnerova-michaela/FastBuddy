@@ -53,6 +53,7 @@ public static class MauiProgram
 		s.AddSingleton<IAccountService, AccountService>();
 		// Doména pracuje s účtem, pokud je přihlášen, jinak s lokálním id zařízení.
 		s.AddSingleton<ICurrentUser, AppUser>();
+		s.AddSingleton<SignOutBackup>();
 
 		// --- synchronizace se Supabase (offline-first: SQLite zůstává zdrojem pravdy) ---
 		s.AddSingleton<IKeyValueStore>(sp => sp.GetRequiredService<AppDatabase>());

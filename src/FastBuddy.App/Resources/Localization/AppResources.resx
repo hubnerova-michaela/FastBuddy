@@ -11,7 +11,7 @@
     <value>Sign out</value>
   </data>
   <data name="Account_SignOutConfirm" xml:space="preserve">
-    <value>Sign out? Your fasts stay on this phone and in your account.</value>
+    <value>Sign out? Your fasts stay safe in your account and come back when you sign in again.</value>
   </data>
   <data name="Account_SignedInAs" xml:space="preserve">
     <value>Account: {0}</value>
@@ -322,6 +322,9 @@
   <data name="SignIn_Intro" xml:space="preserve">
     <value>We'll email you a 6-digit code. No password needed.</value>
   </data>
+  <data name="SignIn_IntroRegister" xml:space="preserve">
+    <value>Enter your email and we'll send you a 6-digit code. No password needed.</value>
+  </data>
   <data name="SignIn_Resend" xml:space="preserve">
     <value>Send again</value>
   </data>
@@ -334,8 +337,29 @@
   <data name="SignIn_Title" xml:space="preserve">
     <value>Sign in</value>
   </data>
+  <data name="SignIn_TitleRegister" xml:space="preserve">
+    <value>Create account</value>
+  </data>
   <data name="SignIn_Verify" xml:space="preserve">
     <value>Sign in</value>
+  </data>
+  <data name="SignOut_Anyway" xml:space="preserve">
+    <value>Sign out and lose unsaved changes</value>
+  </data>
+  <data name="SignOut_BackupFailed" xml:space="preserve">
+    <value>Can't back up your fasts – the phone seems to be offline.</value>
+  </data>
+  <data name="SignOut_EndFastAccept" xml:space="preserve">
+    <value>End and sign out</value>
+  </data>
+  <data name="SignOut_EndFastMessage" xml:space="preserve">
+    <value>Before signing out, we'll end your fast now and save it to your account.</value>
+  </data>
+  <data name="SignOut_EndFastTitle" xml:space="preserve">
+    <value>Your fast is still running</value>
+  </data>
+  <data name="SignOut_Retry" xml:space="preserve">
+    <value>Try again</value>
   </data>
   <data name="Stages_CurrentlyIn" xml:space="preserve">
     <value>Current stage: {0}</value>
@@ -487,6 +511,12 @@
   <data name="Timer_WhatHappens" xml:space="preserve">
     <value>What happens in your body while fasting? ›</value>
   </data>
+  <data name="Welcome_CreateAccount" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
+  <data name="Welcome_HaveAccount" xml:space="preserve">
+    <value>I have an account – sign in</value>
+  </data>
   <data name="Welcome_Hint" xml:space="preserve">
     <value>You can sign in any time later in Settings.</value>
   </data>
@@ -498,9 +528,6 @@
   </data>
   <data name="Welcome_PointLocal" xml:space="preserve">
     <value>Timer, fasting stages and statistics work right away, no account needed.</value>
-  </data>
-  <data name="Welcome_SignIn" xml:space="preserve">
-    <value>Sign in or create an account</value>
   </data>
   <data name="Welcome_Skip" xml:space="preserve">
     <value>Continue without an account</value>

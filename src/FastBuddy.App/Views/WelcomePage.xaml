@@ -40,10 +40,12 @@
         </ScrollView>
 
         <VerticalStackLayout Grid.Row="1" Spacing="10" Margin="0,16,0,0">
-            <Button Text="{x:Static res:AppResources.Welcome_SignIn}" Command="{Binding SignInCommand}"
+            <Button Text="{x:Static res:AppResources.Welcome_HaveAccount}" Command="{Binding SignInCommand}"
                     HeightRequest="52" AutomationId="WelcomeSignIn" />
+            <Button Text="{x:Static res:AppResources.Welcome_CreateAccount}" Command="{Binding CreateAccountCommand}"
+                    HeightRequest="52" AutomationId="WelcomeCreateAccount" />
             <Button Text="{x:Static res:AppResources.Welcome_Skip}" Command="{Binding SkipCommand}"
-                    Style="{StaticResource SecondaryButton}" HeightRequest="52" AutomationId="WelcomeSkip" />
+                    Style="{StaticResource LinkButton}" HeightRequest="48" AutomationId="WelcomeSkip" />
             <Label Text="{x:Static res:AppResources.Welcome_Hint}" Style="{StaticResource Caption}"
                    HorizontalTextAlignment="Center" FontSize="13" />
         </VerticalStackLayout>

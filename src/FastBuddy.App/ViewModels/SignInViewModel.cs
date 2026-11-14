@@ -8,8 +8,20 @@ using FastBuddy.App.Services.Account;
 namespace FastBuddy.App.ViewModels;
 
 /// <summary>Přihlášení ve dvou krocích: e-mail → 6místný kód.</summary>
-public sealed partial class SignInViewModel(IAccountService account, INavigationService nav) : ObservableObject
+public sealed partial class SignInViewModel(IAccountService account, INavigationService nav)
+	: ObservableObject, IQueryAttributable
 {
+	// Přihlášení i založení účtu je stejný krok (kód e-mailem); liší se jen nadpis a úvodní text.
+	[ObservableProperty] public partial string PageTitle { get; set; } = AppResources.SignIn_Title;
+	[ObservableProperty] public partial string Intro { get; set; } = AppResources.SignIn_Intro;
+
+	public void ApplyQueryAttributes(IDictionary<string, object> query)
+	{
+		var register = query.TryGetValue("mode", out var mode) && mode as string == "register";
+		PageTitle = register ? AppResources.SignIn_TitleRegister : AppResources.SignIn_Title;
+		Intro = register ? AppResources.SignIn_IntroRegister : AppResources.SignIn_Intro;
+	}
+
 	private const int ResendSeconds = 60;
 	private IDispatcherTimer? _timer;
 	private int _resendLeft;

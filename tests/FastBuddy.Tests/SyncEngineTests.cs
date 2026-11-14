@@ -195,4 +195,17 @@ public class SyncEngineTests
         Assert.Equal(SyncState.Pending, moved.SyncState);
         Assert.Equal(0, await t.Repo.AdoptAsync(Me, Me));
     }
+
+    [Fact]
+    public async Task Deleting_owned_fasts_keeps_other_owners()
+    {
+        await using var t = new TestDb();
+        var mine = await new FastService(t.Repo, t.Clock, new FakeUser(Me), t.Sync).StartAsync(FastPlan.SixteenEight);
+        var other = await new FastService(t.Repo, t.Clock, new FakeUser("local:abc"), t.Sync).StartAsync(FastPlan.SixteenEight);
+
+        Assert.Equal(1, await t.Repo.DeleteOwnedAsync(Me));
+
+        Assert.Null(await t.Repo.GetAsync(mine.Id));
+        Assert.NotNull(await t.Repo.GetAsync(other.Id));
+    }
 }

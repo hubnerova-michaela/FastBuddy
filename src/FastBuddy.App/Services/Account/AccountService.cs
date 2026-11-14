@@ -1,5 +1,6 @@
 using FastBuddy.App.Resources.Localization;
 using FastBuddy.Core.Abstractions;
+using FastBuddy.Core.Sync;
 using FastBuddy.Data;
 using Microsoft.Extensions.Logging;
 using Supabase.Gotrue;
@@ -24,6 +25,11 @@ public interface IAccountService
 
 	Task SendCodeAsync(string email);
 	Task VerifyCodeAsync(string email, string code);
+
+	/// <summary>
+	/// Odhlásí a smaže z telefonu data účtu (zůstávají na serveru, po přihlášení se stáhnou).
+	/// Zálohu před odhlášením řeší volající.
+	/// </summary>
 	Task SignOutAsync();
 }
 
@@ -32,23 +38,28 @@ public sealed class SignInException(string message, Exception? inner = null) : E
 
 /// <summary>
 /// Přihlášení e-mailem s 6místným kódem (Supabase Auth, OTP).
-/// Při přihlášení se lokální půsty převedou na účet (a pak se nahrají),
-/// při odhlášení zpět na lokálního uživatele – v telefonu tak data nikdy „nezmizí“.
+/// Při přihlášení se lokální půsty převedou na účet (a pak se nahrají).
+/// Při odhlášení se data účtu z telefonu smažou (telefon je pak čistý pro jiný účet).
+/// Když server přihlášení zruší sám (vypršení), půsty se naopak převedou na lokálního
+/// uživatele, aby se neztratily neodeslané změny.
 /// </summary>
 public sealed class AccountService : IAccountService
 {
 	private readonly Supabase.Client _client;
 	private readonly IFastRepository _repo;
 	private readonly LocalUser _local;
+	private readonly IKeyValueStore _store;
 	private readonly ILogger<AccountService> _log;
 	private readonly SemaphoreSlim _gate = new(1, 1);
 	private string? _userId;
 
-	public AccountService(Supabase.Client client, IFastRepository repo, LocalUser local, ILogger<AccountService> log)
+	public AccountService(Supabase.Client client, IFastRepository repo, LocalUser local, IKeyValueStore store,
+		ILogger<AccountService> log)
 	{
 		_client = client;
 		_repo = repo;
 		_local = local;
+		_store = store;
 		_log = log;
 
 		// Uložené přihlášení načteme hned (bez sítě), aby UI od začátku ukazovalo data účtu.
@@ -94,9 +105,11 @@ public sealed class AccountService : IAccountService
 
 	public async Task SignOutAsync()
 	{
+		// Nejdřív smazat data účtu z telefonu, teprve pak odhlásit u serveru – odhlášení vyvolá
+		// událost SignedOut, která by jinak stihla půsty převést na lokálního uživatele.
+		await ApplyUserAsync(null, forgetPrevious: true);
 		try { await _client.Auth.SignOut(); }
-		catch (Exception ex) { _log.LogInformation(ex, "Remote sign-out failed; signing out locally"); }
-		await ApplyUserAsync(null);
+		catch (Exception ex) { _log.LogInformation(ex, "Remote sign-out failed; signed out locally"); }
 	}
 
 	private async void OnAuthStateChanged(IGotrueClient<User, Session> sender, AuthState state)
@@ -109,8 +122,11 @@ public sealed class AccountService : IAccountService
 		catch (Exception ex) { _log.LogError(ex, "Handling auth state {State} failed", state); }
 	}
 
-	/// <summary>Přepne aktivního uživatele a převede k němu lokální půsty.</summary>
-	private async Task ApplyUserAsync(string? newUserId)
+	/// <summary>
+	/// Přepne aktivního uživatele a převede k němu lokální půsty.
+	/// <paramref name="forgetPrevious"/>: data předchozího účtu z telefonu smazat místo převodu.
+	/// </summary>
+	private async Task ApplyUserAsync(string? newUserId, bool forgetPrevious = false)
 	{
 		await _gate.WaitAsync();
 		try
@@ -118,9 +134,19 @@ public sealed class AccountService : IAccountService
 			if (newUserId == _userId) return;
 			var from = _userId ?? _local.UserId;
 			var to = newUserId ?? _local.UserId;
-			var moved = await _repo.AdoptAsync(from, to);
+			if (forgetPrevious && _userId is { } previous)
+			{
+				var removed = await _repo.DeleteOwnedAsync(previous);
+				// Bez checkpointu se po dalším přihlášení stáhne celá historie znovu.
+				await _store.SetAsync(SyncEngine.CheckpointKey(previous), null);
+				_log.LogInformation("Signed out; {Count} fasts removed from this phone", removed);
+			}
+			else
+			{
+				var moved = await _repo.AdoptAsync(from, to);
+				_log.LogInformation("Account changed; {Count} fasts moved", moved);
+			}
 			_userId = newUserId;
-			_log.LogInformation("Account changed; {Count} fasts moved", moved);
 		}
 		finally { _gate.Release(); }
 		SignedInChanged?.Invoke(this, EventArgs.Empty);

@@ -28,4 +28,10 @@ public interface IFastRepository
     /// (lokální uživatel → účet po přihlášení a zpět po odhlášení). Vrací počet záznamů.
     /// </summary>
     Task<int> AdoptAsync(string fromOwnerId, string toOwnerId);
+
+    /// <summary>
+    /// Smaže z telefonu všechny záznamy vlastníka (po odhlášení – data zůstávají v účtu na serveru).
+    /// Vrací počet smazaných záznamů.
+    /// </summary>
+    Task<int> DeleteOwnedAsync(string ownerId);
 }

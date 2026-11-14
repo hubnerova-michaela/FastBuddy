@@ -5,6 +5,7 @@ using FastBuddy.App.Resources.Localization;
 using FastBuddy.App.Services;
 using FastBuddy.App.Services.Account;
 using FastBuddy.Core.Localization;
+using FastBuddy.Core.Services;
 using FastBuddy.Core.Notifications;
 
 namespace FastBuddy.App.ViewModels;
@@ -39,11 +40,18 @@ public sealed partial class SettingsViewModel : ObservableObject
 	private readonly IAccountService _account;
 	private readonly INavigationService _nav;
 	private readonly IDialogService _dialogs;
+	private readonly FastService _fasts;
+	private readonly SignOutBackup _backup;
+	private readonly IPreferences _preferences;
 	private bool _loadingNotifications;
 
 	public SettingsViewModel(ILocalizationService localization, IThemeService theme, IFastNotifications notifications,
-		IAccountService account, INavigationService nav, IDialogService dialogs)
+		IAccountService account, INavigationService nav, IDialogService dialogs, FastService fasts,
+		SignOutBackup backup, IPreferences preferences)
 	{
+		_fasts = fasts;
+		_backup = backup;
+		_preferences = preferences;
 		_localization = localization;
 		_theme = theme;
 		_notifications = notifications;
@@ -98,12 +106,36 @@ public sealed partial class SettingsViewModel : ObservableObject
 	[RelayCommand]
 	private Task SignInAsync() => _nav.GoToSignInAsync();
 
+	/// <summary>
+	/// Odhlášení: běžící půst se (po potvrzení) ukončí, vše se zazálohuje na server
+	/// a teprve pak se data účtu z telefonu smažou. Bez internetu nabídne zkusit znovu.
+	/// </summary>
 	[RelayCommand]
 	private async Task SignOutAsync()
 	{
-		if (!await _dialogs.ConfirmAsync(AppResources.Account_SignOut, AppResources.Account_SignOutConfirm, AppResources.Account_SignOut))
-			return;
+		var active = await _fasts.GetActiveAsync();
+		var confirmed = active is not null
+			? await _dialogs.ConfirmAsync(AppResources.SignOut_EndFastTitle, AppResources.SignOut_EndFastMessage,
+				AppResources.SignOut_EndFastAccept)
+			: await _dialogs.ConfirmAsync(AppResources.Account_SignOut, AppResources.Account_SignOutConfirm,
+				AppResources.Account_SignOut);
+		if (!confirmed) return;
+
+		if (active is not null)
+			await _fasts.EndAsync(active.Id);
+
+		while (!await _backup.TryAsync())
+		{
+			var choice = await _dialogs.ActionSheetAsync(AppResources.SignOut_BackupFailed,
+				AppResources.SignOut_Anyway, AppResources.SignOut_Retry);
+			if (choice == AppResources.SignOut_Retry) continue;
+			if (choice == AppResources.SignOut_Anyway) break;
+			return; // zrušeno – zůstává přihlášený(á), nic se nesmaže
+		}
+
 		await _account.SignOutAsync();
+		// Po odhlášení se při dalším spuštění znovu nabídne přihlášení (uvítací obrazovka).
+		_preferences.Remove(WelcomeViewModel.DoneKey);
 	}
 
 	// ---------- upozornění ----------
