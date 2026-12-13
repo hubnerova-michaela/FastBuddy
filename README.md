@@ -4,6 +4,8 @@ Aplikace pro přerušovaný půst s kamarádem (.NET MAUI, iOS + Android). Fungu
 připojení a bez účtu. S účtem se půsty zálohují na server a můžeš vidět, jak se daří
 kamarádovi, a poslat mu povzbuzení.
 
+Podrobný popis s ukázkami kódu a snímky obrazovek je na [wiki](https://github.com/hubnerova-michaela/FastBuddy/wiki).
+
 ## Co aplikace umí
 
 - **Půst:** plány 16:8, 18:6, 24 h a vlastní délka (1 h – 7 dní). Začátek i se zpětným
@@ -45,7 +47,7 @@ Lokální SQLite je jediný zdroj dat pro UI, server je záloha a most k přáte
 
 ### Synchronizace (offline-first)
 
-`SyncEngine` (Core) dělá tři kroky:
+`SyncEngine` (Core) dělá čtyři kroky:
 
 1. **push** – odešle záznamy ve stavu `Pending`; `MarkSyncedAsync` ignoruje záznam,
    který se během nahrávání znovu změnil,
