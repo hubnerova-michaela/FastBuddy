@@ -27,7 +27,7 @@
             <VerticalStackLayout Spacing="16" IsVisible="{Binding IsCodeStep}">
                 <Label Text="{Binding CodeSentText}" FontSize="16" />
                 <Border Style="{StaticResource Card}" Padding="16,4">
-                    <Entry Text="{Binding Code}" Placeholder="{x:Static res:AppResources.SignIn_CodePlaceholder}"
+                    <Entry x:Name="CodeEntry" Text="{Binding Code}" Placeholder="{x:Static res:AppResources.SignIn_CodePlaceholder}"
                            Keyboard="Numeric" MaxLength="6" FontSize="24" CharacterSpacing="6"
                            HorizontalTextAlignment="Center" ReturnType="Go" ReturnCommand="{Binding VerifyCommand}"
                            AutomationId="CodeEntry" />

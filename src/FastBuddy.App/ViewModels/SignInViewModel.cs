@@ -26,6 +26,10 @@ public sealed partial class SignInViewModel(IAccountService account, INavigation
 	private IDispatcherTimer? _timer;
 	private int _resendLeft;
 
+	// Adresa, na kterou kód opravdu odešel. Pole s e-mailem se v kroku s kódem jen skryje
+	// a klávesnice do něj může dál psát, proto se při ověření nečte znovu z něj.
+	private string _sentTo = "";
+
 	[ObservableProperty, NotifyPropertyChangedFor(nameof(IsEmailStep))]
 	public partial bool IsCodeStep { get; set; }
 
@@ -54,9 +58,16 @@ public sealed partial class SignInViewModel(IAccountService account, INavigation
 			Error = AppResources.SignIn_ErrorEmail;
 			return;
 		}
-		if (await RunAsync(() => account.SendCodeAsync(Email!)))
+		await SendCodeToAsync(Email!.Trim());
+	}
+
+	private async Task SendCodeToAsync(string email)
+	{
+		Error = null;
+		if (await RunAsync(() => account.SendCodeAsync(email)))
 		{
-			CodeSentText = string.Format(AppResources.SignIn_CodeSent, Email!.Trim());
+			_sentTo = email;
+			CodeSentText = string.Format(AppResources.SignIn_CodeSent, email);
 			Code = null;
 			IsCodeStep = true;
 			StartResendCountdown();
@@ -73,17 +84,18 @@ public sealed partial class SignInViewModel(IAccountService account, INavigation
 			Error = AppResources.SignIn_ErrorCode;
 			return;
 		}
-		if (await RunAsync(() => account.VerifyCodeAsync(Email!, code)))
+		if (await RunAsync(() => account.VerifyCodeAsync(_sentTo, code)))
 			await nav.GoBackAsync();
 	}
 
 	[RelayCommand(CanExecute = nameof(CanResend))]
-	private Task ResendAsync() => SendCodeAsync();
+	private Task ResendAsync() => SendCodeToAsync(_sentTo);
 
 	[RelayCommand]
 	private void ChangeEmail()
 	{
 		Error = null;
+		Email = _sentTo;
 		IsCodeStep = false;
 	}
 
